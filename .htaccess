@@ -1,0 +1,10 @@
+ErrorDocument 404 /404.html
+Redirect 301 /autoctonos/ /catalogo/
+Redirect 301 /fichas/ /catalogo/
+Redirect 301 /ejemplares2/ /ejemplares/
+Redirect 301 /empresa-import/ /empresa/
+<IfModule mod_headers.c>
+<FilesMatch "\.(webp|jpg|png|svg|css|js|woff)$">
+Header set Cache-Control "public, max-age=31536000"
+</FilesMatch>
+</IfModule>

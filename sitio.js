@@ -1,0 +1,648 @@
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const WA={ventas:'5492227520020',comex:'5492227533094'};
+const wa=(k,t)=>'https://wa.me/'+(k==='exp'?WA.comex:WA.ventas)+'?text='+encodeURIComponent(t);
+const CATS=['Árboles','Coníferas','Arbustos','Frutales','Herbáceas','Palmeras','Trepadoras','Bambúes'];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ficha escrita a mano + datos de referencia (Vannucci): mandan porte, crecimiento e íconos de la referencia */
+const mergeF=(m,a)=>!a?m:!m?a:Object.assign({},a,m,{h:a.h||m.h,cp:a.cp||m.cp,cr:a.cr||m.cr,ic:a.ic,src:a.src});
+const SP=(window.SPECIES||[]).map(([n,c,cm,g],i)=>{const sci=n,com=cm||'',k=norm(n+' '+com);return{i,n,sci,com,c,g:!!g,k,sl:norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),f:mergeF((window.FICHAS||{})[sci.replace(/ árbol$/,'')],(window.FICHAS_AUTO||{})[n]),p:(window.FOTOS||{})[n]}});
+let lang=window.VDL_PUB&&/^\/en(\/|$)/.test(location.pathname)?'en':'es';const L=(es,en)=>lang==='en'?en:es;
+
+/* ---- direcciones: en el prototipo la ruta va en el hash (#/catalogo). En el sitio publicado (armar-sitio.py define window.VDL_PUB)
+   cada página tiene su dirección real (/catalogo/, /arboles/, /especie/acer-palmatum/) y su versión en inglés bajo /en/.
+   Por dentro todo sigue hablando en formato hash; toPath y fromPath convierten en los bordes. ---- */
+const PUB=window.VDL_PUB||null,LIM=PUB||window.VDL_VOLCADO?1e9:48,BR=' | Vivero de Lobos';
+const CSL=[['arboles','trees'],['coniferas','conifers'],['arbustos','shrubs'],['frutales','fruit-trees'],['herbaceas','perennials'],['palmeras','palms'],['trepadoras','climbers'],['bambues','bamboos']];
+const GSL={min:['clientes-minoristas','retail'],pro:['proyectos-y-desarrollos','projects'],ofi:['organismos-oficiales','public-sector'],exp:['comex','export']};
+const PSL={catalogo:['catalogo','catalogue'],ejemplares:['ejemplares','specimen-trees'],empresa:['empresa','about'],contacto:['contacto','contact'],blog:['blog','blog'],especie:['especie','species'],clientes:['clientes','clients']};
+function toPath(h,l=lang){const [path,qs]=h.replace(/^#\/?/,'').split('?'),[pg,slug]=path.split('/'),p=new URLSearchParams(qs||''),e=l==='en'?1:0;let u=e?'/en/':'/';
+  if(pg==='catalogo'&&CSL[p.get('c')]){u+=CSL[p.get('c')][e]+'/';p.delete('c')}
+  else if(pg==='clientes'){u+=(GSL[p.get('s')]||PSL.clientes)[e]+'/';p.delete('s')}
+  else if(PSL[pg])u+=PSL[pg][e]+'/'+(slug?slug+'/':'');
+  const q=p.toString();return u+(q?'?'+q:'')}
+function fromPath(){const s=location.pathname.split('/').filter(Boolean),e=s[0]==='en'?1:0;if(e)s.shift();const a=s[0],p=new URLSearchParams(location.search);let h='inicio';
+  if(a){const i=CSL.findIndex(x=>x[e]===a),g=Object.keys(GSL).find(k=>GSL[k][e]===a),pg=Object.keys(PSL).find(k=>PSL[k][e]===a);
+    if(i>=0){h='catalogo';p.set('c',i)}else if(g){h='clientes';p.set('s',g)}else if(pg)h=pg+(s[1]?'/'+s[1]:'')}
+  const q=p.toString();return h+(q?'?'+q:'')}
+const here=()=>window.VDL_RUTA||(PUB?fromPath():location.hash.slice(2)||'inicio'); /* VDL_RUTA: la fija armar-sitio.py al recorrer las rutas */
+function go(h,rep,quiet){if(PUB){history[rep?'replaceState':'pushState'](null,'',toPath(h));quiet||route()}else if(quiet)history.replaceState(null,'',h);else if(rep)location.replace(h);else location.hash=h}
+const IMG=u=>PUB?'/'+u:u;if(PUB)Object.values(window.FOTOS||{}).forEach(p=>{p.t='/'+p.t;p.g=p.g.map(u=>'/'+u);if(p.d)p.d=p.d.map(u=>'/'+u)});
+let TR=s=>s;const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
+
+/* ---- SEO: título y descripción de cada página. En el sitio publicado van además escritos en el HTML de cada dirección. ---- */
+const MD=$('meta[name="description"]');
+const canon=l=>{const [path,qs]=here().split('?'),p=new URLSearchParams(qs||''),k=new URLSearchParams();if(path==='catalogo'&&CSL[p.get('c')])k.set('c',p.get('c'));if(path==='clientes'&&GSL[p.get('s')])k.set('s',p.get('s'));const q=k.toString();return toPath('#/'+path+(q?'?'+q:''),l)};
+function seo(t,d){document.title=t;MD.content=d;if(PUB)[['link[rel=canonical]',lang],['link[hreflang=es]','es'],['link[hreflang=en]','en'],['link[hreflang=x-default]','es']].forEach(([q,l])=>{const e=$(q);if(e)e.href=PUB.origen+canon(l)})}
+const SEOT={
+ inicio:[['Vivero de Lobos | Árboles y ejemplares envasados desde 1947','Vivero productor en Lobos, Buenos Aires, desde 1947. Árboles, palmeras, coníferas y arbustos de producción propia y ejemplares envasados listos para plantar.'],
+         ['Vivero de Lobos | Tree nursery in Argentina since 1947','Grower nursery in Lobos, Buenos Aires, since 1947. Trees, palms, conifers and shrubs grown on site, container-grown specimen trees and export since 1992.']],
+ ejemplares:[['Ejemplares envasados: árboles grandes listos para plantar','Árboles y palmeras en tamaño adulto, cultivados en envase y con raíces bien desarrolladas. Ahorrás años de crecimiento y lográs un impacto visual inmediato.'],
+         ['Container-grown specimen trees, ready to plant | Vivero de Lobos','Mature trees and palms grown in containers with a well-developed root system. Save years of growth and get immediate visual impact in your project.']],
+ empresa:[['Sobre Vivero de Lobos: vivero productor desde 1947','Cultivamos plantas de pequeño, mediano y gran porte desde 1947, con profesionales de Ingeniería Agronómica y Forestal. Diseño, plantación y posventa.'],
+         ['About Vivero de Lobos: growers since 1947','We have grown small, medium and large plants since 1947, with agronomy and forestry professionals. Landscape design, planting and after-sales support.']],
+ contacto:[['Contacto, horarios y cómo llegar | Vivero de Lobos','Ruta 205 y Turdó, Lobos, Buenos Aires. Lunes a viernes de 9 a 17 y sábados de 9 a 13. Pedí tu presupuesto por WhatsApp al +54 9 2227 52-0020.'],
+         ['Contact, opening hours and directions | Vivero de Lobos','Ruta 205 and Turdó, Lobos, Buenos Aires, Argentina. Monday to Friday 9 am to 5 pm, Saturday 9 am to 1 pm. Ask for a quote on WhatsApp: +54 9 2227 52-0020.']],
+ blog:[['Blog: guías de plantación, riego y novedades | Vivero de Lobos','Guías y tutoriales para elegir, plantar y cuidar árboles, escritos por un vivero productor, y las novedades de Vivero de Lobos.'],
+         ['Blog: planting and watering guides, nursery news | Vivero de Lobos','Guides and tutorials to choose, plant and care for trees, written by a grower nursery, plus news from Vivero de Lobos.']]
+};
+const SEOC=[['Clientes: jardines, proyectos y obra pública | Vivero de Lobos','Cuatro formas de trabajar con el vivero: clientes minoristas, proyectos y desarrollos, organismos oficiales y comercio exterior. Cada caso tiene su equipo y su forma de presupuestar.'],
+  ['Who we work with: gardens, projects, export | Vivero de Lobos','Four ways to work with the nursery: retail clients, projects and developments, public bodies and export. Each case has its own team and its own way of quoting.']];
+const SEOG={
+ min:[['Venta de árboles y plantas al público | Vivero de Lobos','Te esperamos en el vivero, en Lobos, para asesorarte y elegir árboles, palmeras, coníferas y arbustos según tu clima, suelo y presupuesto. Envíos a toda la Argentina.'],
+      ['Trees and plants for home gardens | Vivero de Lobos','Visit our nursery in Lobos, Buenos Aires, for direct advice on trees, palms, conifers and shrubs to suit your climate, soil and budget. Delivery across Argentina.']],
+ pro:[['Árboles para proyectos, barrios y desarrollos | Vivero de Lobos','Vivero mayorista para desarrollos inmobiliarios, paisajistas, bodegas y estancias: diseño, provisión y plantación llave en mano en grandes superficies.'],
+      ['Trees for developments and landscape projects | Vivero de Lobos','Wholesale grower for property developments, landscape architects, wineries and estates: design, supply and turnkey planting on large sites.']],
+ ofi:[['Forestación y arbolado público para organismos | Vivero de Lobos','Provisión y plantación para reparticiones nacionales, provincias y municipios: arbolado urbano, plazas y obra pública, desde el pliego hasta la ejecución.'],
+      ['Trees for public bodies and street planting | Vivero de Lobos','Supply and planting for national, provincial and municipal bodies in Argentina: street trees, squares and public works, from tender specifications to delivery.']],
+ exp:[['Plant export from Argentina since 1992 | Vivero de Lobos','Argentine nursery exporting trees and palms to Asia, Europe and South America since 1992, with SENASA phytosanitary controls and loading at our own facilities.']]
+};
+/* categorías del catálogo: complemento del título y texto de presentación (español, inglés); {n} es la cantidad de especies */
+const CATX=[
+ ['para parques y jardines','for parks and gardens','{n} especies de árboles de sombra, de flor y de alineación, de producción propia: arces, fresnos, robles, sauces, álamos y acacias, entre otros. Cada especie tiene su ficha técnica con altura adulta, follaje, resistencia a heladas y usos.','{n} species of shade, flowering and street trees grown in our nursery, including maples, ashes, oaks, willows, poplars and acacias. Each species has a technical sheet with mature height, foliage, frost hardiness and uses.'],
+ ['para cercos y parques','for hedges and parks','{n} coníferas de producción propia: cipreses, juníperos, pinos, tuyas, cedros y araucarias, para cercos, cortinas rompeviento y ejemplares aislados. Cada una con su ficha técnica.','{n} conifers grown in our nursery: cypresses, junipers, pines, thujas, cedars and araucarias, for hedges, windbreaks and specimen planting. Each with its technical sheet.'],
+ ['para cercos y canteros','for hedges and borders','{n} arbustos de producción propia para cercos, borduras y canteros: salvias, viburnos, abelias, buxus, cotoneaster, laureles de flor y más. Cada uno con su ficha técnica.','{n} shrubs grown in our nursery for hedges, edging and borders: salvias, viburnums, abelias, box, cotoneasters, oleanders and more. Each with its technical sheet.'],
+ ['para el jardín y la quinta','for gardens and orchards','{n} frutales de producción propia: cítricos, olivos, nogales, paltos, higueras, ciruelos, durazneros y más. Cada uno con su ficha técnica.','{n} fruit trees grown in our nursery: citrus, olives, walnuts, avocados, figs, plums, peaches and more. Each with its technical sheet.'],
+ ['y gramíneas ornamentales','and ornamental grasses','{n} herbáceas, gramíneas y helechos: formios, pennisetum, agapantos, carex, miscanthus, hemerocallis y más, para canteros y borduras. Cada una con su ficha técnica.','{n} perennials, ornamental grasses and ferns: phormiums, pennisetums, agapanthus, sedges, miscanthus, daylilies and more, for beds and borders. Each with its technical sheet.'],
+ ['de exterior','for outdoor planting','{n} palmeras y plantas de porte palmiforme de producción propia: butiá, fénix, washingtonia, palmito y pindó, entre otras. Cada una con su ficha técnica.','{n} palms and palm-like plants grown in our nursery: butia, phoenix, washingtonia, European fan palm and queen palm, among others. Each with its technical sheet.'],
+ ['y enredaderas','and vines','{n} trepadoras y enredaderas de producción propia: bignonias, jazmines, santa ritas, hiedras, rosales trepadores y madreselvas, para pérgolas, muros y cercos. Cada una con su ficha técnica.','{n} climbers and vines grown in our nursery: bignonias, jasmines, bougainvilleas, ivies, climbing roses and honeysuckles, for pergolas, walls and fences. Each with its technical sheet.'],
+ ['y cañas','and canes','{n} especies de bambú de producción propia, para cercos y pantallas verdes. Cada una con su ficha técnica.','{n} bamboo species grown in our nursery, for hedges and green screens. Each with its technical sheet.']];
+const CATEN=['Trees','Conifers','Shrubs','Fruit trees','Perennials','Palms','Climbers','Bamboos'];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---- medición (Google Analytics 4): visitas por página y consultas. Corre solo en el sitio publicado y en su dominio;
+   el ID de medición se pone en armar-sitio.py (GA4) y con el ID vacío no se carga nada. Eventos: page_view, pedido_presupuesto
+   (medio: formulario, lista o ficha), clic_whatsapp, clic_telefono, clic_mail, como_llegar y sumar_a_lista. ---- */
+const sinW=h=>h.replace(/^www\./,''),GA=PUB&&PUB.ga4&&sinW(location.hostname)===sinW(new URL(PUB.origen).hostname)?PUB.ga4:'';
+function gtag(){dataLayer.push(arguments)}
+const medir=(ev,p)=>{if(GA)gtag('event',ev,p||{})};
+let vista='';const medirVista=()=>{if(!GA||vista===location.pathname)return;vista=location.pathname;gtag('event','page_view',{page_location:location.href,page_title:document.title})};
+if(GA){window.dataLayer=window.dataLayer||[];
+  /* en Europa no se guardan cookies (el sitio no tiene cartel de consentimiento): la visita se cuenta sin identificar a la persona */
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',
+    region:'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' ')});
+  gtag('js',new Date());gtag('config',GA,{send_page_view:false}); /* las vistas las manda medirVista() en cada cambio de página */
+  const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(s);
+  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    const h=a.href,lugar=a.closest('.dock')?'barra':a.closest('footer')?'pie':'pagina';
+    if(/\/\/(wa\.me|api\.whatsapp\.com)\//.test(h)){
+      if(a.id==='l-send')medir('pedido_presupuesto',{medio:'lista',segmento:seg,especies:list.length});
+      else if(a.id==='f-wa')medir('pedido_presupuesto',{medio:'ficha',especie:cur?cur.n:''});
+      else medir('clic_whatsapp',{lugar})}
+    else if(/^tel:/.test(h))medir('clic_telefono',{lugar});
+    else if(/^mailto:/.test(h))medir('clic_mail',{lugar});
+    else if(/google\.[a-z.]+\/maps|maps\.app\.goo\.gl/.test(h))medir('como_llegar',{lugar})},true)}
+
+/* ---- tema ---- */
+
+/* ---- menú ---- */
+const menu=$('#menu'),burger=$('#burger');
+const closeMenu=()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded','false')};
+burger.onclick=()=>burger.setAttribute('aria-expanded',menu.classList.toggle('open'));
+
+/* ---- toast ---- */
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)};
+
+/* ---- lista de presupuesto ---- */
+let list=store.get('vdl-list',[]).filter(x=>SP.some(s=>s.n===x.n));let seg=store.get('vdl-seg','min');
+const inList=n=>list.find(x=>x.n===n);
+function saveList(){store.set('vdl-list',list);const n=list.length;$('#badge').hidden=!n;$('#badge').textContent=n;$('#dock-list').textContent=n?'Mi lista ('+n+')':'Mi lista';drawList();$$('.add').forEach(b=>mark(b))}
+function mark(b){const on=!!inList(SP[b.dataset.i].n);b.classList.toggle('in-list',on);b.textContent=on?'✓':'+';b.setAttribute('aria-label',(on?'Quitar de':'Sumar a')+' mi lista')}
+function toggle(n,q=1){const x=inList(n);if(x){list=list.filter(y=>y!==x);toast('Quitada de tu lista')}else{list.push({n,q});toast('Sumada a tu lista');medir('sumar_a_lista',{especie:n})}saveList()}
+const SEGN={min:'mi jardín',pro:'un proyecto',ofi:'un organismo oficial',exp:'exportación'},SEGN_EN={min:'my garden',pro:'a project',ofi:'a public body',exp:'export'};const segN=()=>(lang==='en'?SEGN_EN:SEGN)[seg];
+function listMsg(){return L('Hola! Quiero presupuesto para ','Hello! I would like a quote for ')+segN()+':\n'+list.map(x=>'• '+x.q+' × '+x.n).join('\n')}
+function drawList(){$('#l-items').innerHTML=list.map((x,i)=>`<div class="li"><div><b>${esc(x.n.replace(/\s*\(.+\)$/,''))}</b><small>${esc((x.n.match(/\((.+)\)$/)||['',''])[1])}</small></div><div class="qty"><button data-li="${i}" data-d="-1" aria-label="Menos">−</button><output>${x.q}</output><button data-li="${i}" data-d="1" aria-label="Más">+</button></div><button class="rm" data-rm="${i}" aria-label="Quitar">✕</button></div>`).join('');
+  $('#l-empty').hidden=!!list.length;$('#l-send').style.display=$('#l-clear').style.display=list.length?'':'none';$('#l-send').href=wa(seg,listMsg());
+  $('#form-list').textContent=list.length?'Se adjuntan las '+list.length+' especies de tu lista.':''}
+$('#l-items').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.rm)list.splice(+b.dataset.rm,1);else{const x=list[+b.dataset.li];x.q=Math.max(1,x.q+ +b.dataset.d)}saveList()};
+$('#l-clear').onclick=()=>{list=[];saveList()};
+const openList=()=>{closeMenu();$('#lista').showModal()};$('#open-list').onclick=$('#dock-list').onclick=openList;
+function tabs(el,cb){$$('button',el).forEach(b=>b.onclick=()=>cb(b.dataset.k))}
+function setSeg(k){seg=k;store.set('vdl-seg',k);[$('#l-tabs'),$('#form-tabs')].forEach(el=>$$('button',el).forEach(b=>b.classList.toggle('on',b.dataset.k===k)));
+  const F={min:['Localidad','¿Qué especies o qué espacio tenés en mente?'],pro:['Tipo de proyecto y superficie','Contanos el proyecto: ubicación, plazos y especies'],ofi:['Organismo o repartición','Detalle del pliego o del requerimiento'],exp:['País de destino','Especies, cantidades y puerto de destino']}[k];
+  $('#f-extra').textContent=F[0];$('#f-msg').textContent=F[1];drawList()}
+tabs($('#l-tabs'),setSeg);tabs($('#form-tabs'),setSeg);
+$('#form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);let t=L('Hola! Soy ','Hello! I am ')+f.get('nombre')+L('. Consulta para ','. Enquiry for ')+segN()+'.';if(f.get('extra'))t+='\n'+$('#f-extra').textContent+': '+f.get('extra');t+='\n'+f.get('msg');if(list.length)t+=L('\n\nMi lista:\n','\n\nMy list:\n')+list.map(x=>'• '+x.q+' × '+x.n).join('\n');medir('pedido_presupuesto',{medio:'formulario',segmento:seg,especies:list.length});open(wa(seg,t),'_blank','noopener')};
+
+/* ---- ficha ---- */
+let cur=null,fq=1;
+const LV={ri:{'Bajo':1,'Medio':2,'Medio-alto':3,'Alto':4},he:{'Baja':1,'Media':2,'Alta':3},cr:{'Lento':1,'Medio':2,'Rápido':3,'Muy rápido':4},sa:{'Baja':1,'Media':2,'Alta':3}};
+const meter=(v,k,max)=>{const n=LV[k][v]||0;return n?'<span class="mt" aria-hidden="true">'+'<i class="on"></i>'.repeat(n)+'<i></i>'.repeat(max-n)+'</span>':''};
+const row=(k,v,m='')=>v?`<div><span>${k}</span><b>${m}${esc(v)}</b></div>`:'';
+const mt=v=>v>=1?String(v).replace('.',','):Math.round(v*100);
+const rng=a=>!a?'':a[1]<1?(a[0]===a[1]?mt(a[0]):mt(a[0])+'–'+mt(a[1]))+' cm':a[0]<1?mt(a[0])+' cm–'+mt(a[1])+' m':(a[0]===a[1]?mt(a[0]):mt(a[0])+'–'+mt(a[1]))+' m';
+const REFS={
+ jp:['Jardines pequeños','<path d="M3 20h18M5 20v-6l4-3 4 3v6"/><circle cx="17" cy="11" r="3"/><path d="M17 14v6"/>'],
+ pq:['Parques y jardines grandes','<circle cx="8.5" cy="9" r="4.5"/><circle cx="16.5" cy="11.5" r="3.5"/><path d="M8.5 13.500V20M16.500 15v5M3 20h18"/>'],
+ ve:['Arbolado de veredas','<circle cx="12" cy="8" r="4.500"/><path d="M12 12.500V17M3 17h18M3 20.500h4M10 20.500h4M17 20.500h4"/>'],
+ ca:['Alineación en calles y avenidas','<circle cx="7" cy="8" r="4"/><circle cx="17" cy="8" r="4"/><path d="M7 12v6M17 12v6M2 18h20"/>'],
+ pz:['Plazas y espacios públicos','<path d="M4 14h16M6.500 14v5M17.500 14v5M5 9.500h14V14"/>'],
+ ma:['Macetas y contenedores','<path d="M6.500 11h11L16 20H8zM5 11h14M12 11V6.500M12 6.500c0-2 1.800-3.200 4-3.200 0 2-1.800 3.200-4 3.200zM12 8c0-1.600-1.500-2.600-3.500-2.600C8.500 7 10 8 12 8z"/>'],
+ se:['Setos y cercos','<rect x="3" y="8" width="18" height="9" rx="2.500"/><path d="M3 20h18M7.500 17v3M16.500 17v3"/>'],
+ cv:['Cortinas rompeviento','<path d="M2.500 8h6a2 2 0 1 0-2-2M2.500 12h4M2.500 16h6a2 2 0 1 1-2 2"/><path d="M17 3c2 3 3.200 7 3.200 10 0 3-1.400 5-3.200 5s-3.200-2-3.200-5c0-3 1.200-7 3.200-10zM17 18v3"/>'],
+ ag:['Bordes de agua','<path d="M12 3c2.500 3 4 5 4 7a4 4 0 0 1-8 0c0-2 1.500-4 4-7zM3 19c2-1.500 4-1.500 6 0s4 1.500 6 0 4-1.500 6 0"/>'],
+ so:['Buena sombra','<path d="M3 12.500a9 8 0 0 1 18 0zM12 12.500V20M8.500 20h7"/>'],
+ ot:['Color de otoño','<path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14zM5 19l8.500-8.500M9 15h4M11 13V9.500"/>'],
+ fl:['Floración vistosa','<circle cx="12" cy="12" r="2.300"/><path d="M12 9.700c-2-2-2-4.700 0-6.200 2 1.500 2 4.200 0 6.200zM12 14.300c2 2 2 4.700 0 6.200-2-1.500-2-4.200 0-6.200zM9.700 12c-2 2-4.700 2-6.200 0 1.500-2 4.200-2 6.200 0zM14.300 12c2-2 4.700-2 6.200 0-1.500 2-4.200 2-6.200 0z"/>'],
+ fp:['Flores perfumadas','<circle cx="12" cy="15" r="1.800"/><path d="M12 13.200c-1.500-1.500-1.500-3.400 0-4.700 1.500 1.300 1.500 3.200 0 4.700zM12 16.800c1.500 1.500 1.500 3.400 0 4.700-1.500-1.300-1.500-3.200 0-4.700zM10.200 15c-1.500 1.500-3.400 1.500-4.700 0 1.300-1.500 3.200-1.500 4.700 0zM13.800 15c1.500-1.500 3.400-1.500 4.700 0-1.300 1.500-3.200 1.500-4.700 0zM8 5.500c0-1.200 1-1.200 1-2.500M12 5.500c0-1.200 1-1.200 1-2.500M16 5.500c0-1.200 1-1.200 1-2.500"/>'],
+ me:['Planta melífera','<ellipse cx="12" cy="14.500" rx="3.800" ry="5.500"/><path d="M8.600 12.500h6.800M8.400 15.500h7.200M10.500 9.500C7.500 9 5.500 7 6 4.500c2.200 0 4 1.700 5 4M13.500 9.500c3-.5 5-2.500 4.500-5-2.200 0-4 1.700-5 4"/>'],
+ pa:['Atrae pájaros','<path d="M3 12.500c3-5 8-6.500 12-4.500l5-2.500-2 5c0 5-4 8-9 8l-4.500 2 1.500-4c-2-1-3-2.300-3-4z"/><path d="M14.200 10.800h.1"/>'],
+ na:['Especie nativa','<path d="M12 3l2.600 5.700 6.100.7-4.500 4.200 1.200 6-5.400-3-5.400 3 1.200-6L3.300 9.400l6.100-.7z"/>'],
+ he:['Resiste heladas fuertes','<path d="M12 3v18M4.200 7.500l15.600 9M19.800 7.500l-15.600 9M9.500 4.500L12 7l2.500-2.500M9.500 19.500L12 17l2.500 2.500"/>'],
+ sq:['Tolera sequía','<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/>'],
+ an:['Tolera suelos anegados','<path d="M3 15c2-1.500 4-1.500 6 0s4 1.500 6 0 4-1.500 6 0M3 19.500c2-1.500 4-1.500 6 0s4 1.500 6 0 4-1.500 6 0M12 3v7.500M9 7.500l3 3 3-3"/>'],
+ vi:['Resiste el viento','<path d="M3 8h9.500A2.500 2.500 0 1 0 10 5.500M3 12h14.500a2.500 2.500 0 1 1-2.500 2.500M3 16h7.500a2 2 0 1 1-2 2"/>'],
+ po:['Tolera ambiente urbano','<path d="M3 20h18M5 20V10h5v10M10 20V5h5v15M15 20v-8h4v8M12 8.500h1M12 12h1M12 15.500h1"/>'],
+ ph:['Prefiere suelos ácidos','<text x="12" y="16" text-anchor="middle">pH</text>'],
+ sol:['Pleno sol','<circle cx="12" cy="12" r="4.500"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700"/>'],
+ ms:['Media sombra','<circle cx="12" cy="12" r="4.500"/><path d="M12 7.500v9M12 2.500v2.500M12 19v2.500M19 12h2.500M17 17l1.700 1.700M17 7l1.700-1.700M12 9.500l3.500 3.500M12 13l2.500 2.500" />'],
+ ro:['Jardines rocosos','<path d="M2.5 19l3.500-7 3.500 3 3.500-8 4.500 6 2 2.500 2 3.500z"/>'],
+ ta:['Taludes y pendientes','<path d="M3 20h18M3 20L20 8"/><circle cx="12" cy="6" r="2.500"/><path d="M12 8.500v5"/>'],
+ cs:['Cubresuelo','<path d="M3 18.500h18M4 18.500c0-4 2.500-6 5-6M9.500 18.500c0-4.500 2.500-7 5.500-7M15.500 18.500c0-3.500 2-5.500 4.500-5.500"/>'],
+ ai:['Ejemplar aislado','<circle cx="12" cy="9" r="5.500"/><path d="M12 14.500V20M8 20h8"/>'],
+ gr:['Plantación en grupos','<circle cx="7" cy="11" r="3.500"/><circle cx="17" cy="11" r="3.500"/><circle cx="12" cy="7" r="3.500"/><path d="M7 14.500V20M17 14.500V20M12 10.500V20M3 20h18"/>'],
+ bq:['Macizos y bosquecitos','<circle cx="6.500" cy="10" r="3"/><circle cx="12" cy="8" r="3.500"/><circle cx="17.500" cy="10" r="3"/><circle cx="9.500" cy="13" r="3"/><circle cx="14.500" cy="13" r="3"/><path d="M3 20h18M9.500 16v4M14.500 16v4"/>'],
+ bo:['Borduras','<path d="M3 19h18M6 19v-4M12 19v-4M18 19v-4"/><circle cx="6" cy="12.500" r="2.300"/><circle cx="12" cy="12.500" r="2.300"/><circle cx="18" cy="12.500" r="2.300"/>'],
+ sl:['Setos libres y floridos','<path d="M3 17c0-5 3-7 5-5 1-4 6-4 7 0 3-2 6 0 6 5zM3 20h18"/>'],
+ mar:['Resiste el aire de mar','<path d="M3 16c2-1.500 4-1.500 6 0s4 1.500 6 0 4-1.500 6 0M3 20c2-1.500 4-1.500 6 0s4 1.500 6 0 4-1.500 6 0M11 4v8.500h6.500z"/>'],
+ as:['Soporta el asfalto','<path d="M4 20L9 4M20 20L15 4M12 6v2.500M12 11v3M12 16.500v3"/>'],
+ hp:['Hojas perfumadas','<path d="M5 20c0-7 3.500-11 11-11 0 7-3.500 11-11 11zM5 20l7-7M8 5.500c0-1.200 1-1.200 1-2.500M12 5.500c0-1.200 1-1.200 1-2.500"/>'],
+ fc:['Flor de corte','<circle cx="12" cy="7" r="3"/><path d="M12 10v10M12 15c-2 0-3.500-1-4-3M6 21l12-3"/>'],
+ sb:['Sombra','<path d="M17 14.500A7.500 7.500 0 1 1 9.500 4a6 6 0 0 0 7.500 10.500z"/>']
+};
+const USO={'Jardín pequeño':'jp','Parque':'pq','Vereda':'ve','Alineación':'ca','Plaza / espacio público':'pz','Maceta / contenedor':'ma','Seto / cerco':'se','Cortina rompeviento':'cv','Borde de agua':'ag','Punto focal de otoño':'ot'};
+const VIC={a:'jp',b:'pq',c:'ro',d:'ta',e:'cs',f:'ma',g:'ai',h:'gr',i:'bq',j:'bo',k:'se',l:'sl',m:'cv',n:'ca',o:'ve',p:'vi',q:'po',r:'mar',s:'as',t:'fp',M:'fp',u:'hp',v:'me',w:'pa',x:'ph',A:'sol',B:'ms',C:'sb',H:'fc'};
+const EXPO=/^(sol|ms|sb)$/;
+function refsHTML(f){if(f.ic){const k=[...f.ic].map(c=>VIC[c]).filter(Boolean).sort((a,b)=>EXPO.test(b)-EXPO.test(a));(f.rf||'').split(' ').forEach(x=>x&&k.push(x));const ic=g=>`<svg viewBox="0 0 24 24" aria-hidden="true">${g}</svg>`;
+    return (f.z?`<div class="z">${ic(`<text x="12" y="16" text-anchor="middle">${esc(f.z)}</text>`)}<span>Zona de rusticidad ${esc(f.z)}</span></div>`:'')+[...new Set(k)].filter(x=>REFS[x]).map(x=>`<div>${ic(REFS[x][1])}<span>${REFS[x][0]}</span></div>`).join('')}
+  const k=f.ex?[norm(f.ex).startsWith('sol pleno')?'sol':/media/i.test(f.ex)?'ms':'sb']:[];(f.us||[]).forEach(u=>USO[u]&&k.push(USO[u]));
+  if(f.co&&f.co!=='Poco relevante')k.push('ot');if(f.fv&&!f.fv.startsWith('Poco'))k.push('fl');if(f.he==='Alta')k.push('he');(f.rf||'').split(' ').forEach(x=>x&&k.push(x));
+  const ic=g=>`<svg viewBox="0 0 24 24" aria-hidden="true">${g}</svg>`;
+  return (f.z?`<div class="z">${ic(`<text x="12" y="16" text-anchor="middle">${esc(f.z)}</text>`)}<span>Zona de rusticidad ${esc(f.z)}</span></div>`:'')+[...new Set(k)].filter(x=>REFS[x]).map(x=>`<div>${ic(REFS[x][1])}<span>${REFS[x][0]}</span></div>`).join('')}
+function treeSVG(f){const H=f.h[1],W=f.cp[1],sc=178/Math.max(H,6),g=214,th=H*sc,cw=Math.min(W*sc,220),cx=160,top=g-th,ch=th*.76,tw=Math.max(4,th*.04),fc=norm(f.fc0||f.fc||'');let c;
+  if(fc.startsWith('piramidal')||fc==='columnar')c=`<path d="M${cx} ${top}Q${cx+cw*.62} ${top+ch*.8} ${cx+cw/2} ${top+ch}Q${cx} ${top+ch*1.1} ${cx-cw/2} ${top+ch}Q${cx-cw*.62} ${top+ch*.8} ${cx} ${top}Z"/>`;
+  else if(fc==='llorona')c=`<path d="M${cx-cw/2} ${g-th*.12}Q${cx-cw*.56} ${top} ${cx} ${top}Q${cx+cw*.56} ${top} ${cx+cw/2} ${g-th*.12}Q${cx+cw*.3} ${top+ch*.7} ${cx} ${top+ch*.62}Q${cx-cw*.3} ${top+ch*.7} ${cx-cw/2} ${g-th*.12}Z"/>`;
+  else c=`<ellipse cx="${cx}" cy="${top+ch/2}" rx="${cw/2}" ry="${ch/2}"/>`;
+  const ph=1.7*sc,px=Math.min(cx+cw/2+30,330),r=ph*.1;
+  return `<svg viewBox="0 0 360 232" role="img" aria-label="Porte adulto: hasta ${H} m de altura y ${W} m de copa, comparado con una persona"><rect x="${cx-tw/2}" y="${top+ch*.55}" width="${tw}" height="${g-top-ch*.55}" rx="${tw/3}" fill="currentColor" opacity=".55"/><g fill="var(--mint)" opacity=".9">${c}</g><circle cx="${px}" cy="${g-ph+r}" r="${r}" fill="currentColor"/><rect x="${px-ph*.11}" y="${g-ph+r*2.2}" width="${ph*.22}" height="${ph-r*2.2}" rx="${ph*.08}" fill="currentColor"/><path d="M8 ${g}H352M22 ${top}V${g}M17 ${top}h10" stroke="currentColor" stroke-width="1.2" fill="none" opacity=".6"/><text x="32" y="${top+11}" font-size="13" font-weight="600" fill="currentColor">${H} m</text></svg>`}
+const esArbol=f=>!f.src||/Árbol|Conífera|Frutal|Palmera/.test(f.fm||'');
+/* preguntas frecuentes de la ficha: los mismos datos de la tabla, dichos en oraciones (así los encuentra quien busca "¿resiste heladas?") */
+function faqHTML(f,s,t){const e=lang==='en',V=x=>e?TR(x):x,R=a=>V(rng(a)),A=esArbol(f),q=[];
+  if(f.h)q.push(e?['How big does it get?',`It reaches ${R(f.h)} in height${f.cp?` and ${R(f.cp)} in ${A?'crown spread':'width'}`:''} when mature.`]:['¿Qué tamaño alcanza de adulto?',`Alcanza ${R(f.h)} de altura${f.cp?` y ${R(f.cp)} de ${A?'diámetro de copa':'ancho'}`:''} en su tamaño adulto.`]);
+  if(f.fo)q.push(e?['Is it deciduous or evergreen?',`${V(f.fo)} foliage.${f.co?` Autumn colour: ${lc(V(f.co))}.`:''}`]:['¿Es de hoja caduca o perenne?',`Follaje ${lc(f.fo)}.${f.co?` Color en otoño: ${lc(f.co)}.`:''}`]);
+  if(f.he)q.push(e?['Is it frost hardy?',`Frost hardiness: ${lc(V(f.he))}${f.tm?`; it tolerates lows of about ${f.tm}`:''}${f.z?` (USDA zone ${f.z})`:''}.`]:['¿Resiste las heladas?',`Resistencia a heladas: ${lc(f.he)}${f.tm?`; soporta mínimas de alrededor de ${f.tm}`:''}${f.z?` (zona de rusticidad ${f.z} USDA)`:''}.`]);
+  if(f.ex||f.ri)q.push(e?['What sun, water and soil does it need?',[f.ex&&`Exposure: ${lc(V(f.ex))}.`,f.ri&&`Watering: ${lc(V(f.ri))}.`,f.su&&`Soil: ${lc(f.su)}.`,f.ph&&`Soil pH: ${lc(V(f.ph))}.`,f.ca&&f.ca!=='Tolera'&&'Sensitive to chalky soils.'].filter(Boolean).join(' ')]:['¿Qué sol, riego y suelo necesita?',[f.ex&&`Exposición: ${lc(f.ex)}.`,f.ri&&`Riego: ${lc(f.ri)}.`,f.su&&`Suelo: ${lc(f.su)}.`,f.ph&&`pH: ${lc(f.ph)}.`,f.ca&&f.ca!=='Tolera'&&'Sensible a los suelos calcáreos.'].filter(Boolean).join(' ')]);
+  if(f.cr)q.push(e?['How fast does it grow?',`Growth rate: ${lc(V(f.cr))}.`]:['¿Qué tan rápido crece?',`Crecimiento ${lc(f.cr)}.`]);
+  if(f.ve)q.push(e?['Is it suitable as a street tree?',`${f.ve}.`]:['¿Se puede plantar en la vereda?',`${f.ve}.`]);
+  if(f.ra){const ag=/agresiva|invasora/.test(norm(f.ra0||f.ra))&&!/no agresiva/.test(norm(f.ra0||f.ra));q.push(e?['What are its roots like?',`Root system: ${lc(f.ra)}.${ag?' Plant it away from pipes, paving and buildings.':''}`]:['¿Cómo son sus raíces?',`Sistema radicular: ${lc(f.ra)}.${ag?' Conviene plantarlo lejos de cañerías, veredas y construcciones.':''}`])}
+  if(f.fe)q.push(e?['When does it flower?',`Flowering season: ${lc(V(f.fe))}.${f.fv?` Flowering: ${lc(V(f.fv))}.`:''}`]:['¿Cuándo florece?',`Época de floración: ${lc(f.fe)}.${f.fv?` Floración ${lc(f.fv)}.`:''}`]);
+  return q.length?`<section class="fx-card w6 fx-faq"><h2>${esc(t)}: ${e?'frequently asked questions':'preguntas frecuentes'}</h2>${q.map(x=>`<details><summary>${x[0]}</summary><p>${esc(x[1])}</p></details>`).join('')}</section>`:''}
+/* especies relacionadas: primero las del mismo género y después las vecinas de la misma categoría (enlaces internos entre fichas) */
+function relHTML(s){const g=s.sci.split(' ')[0],r=SP.filter(x=>x!==s&&x.sci.split(' ')[0]===g).slice(0,6);
+  for(let d=1;r.length<6&&d<SP.length;d++)[SP[s.i-d],SP[s.i+d]].forEach(x=>{if(x&&x.c===s.c&&!r.includes(x)&&r.length<6)r.push(x)});
+  return r.length?`<section class="fx-card w6 fx-relc"><h2>${lang==='en'?'Related species':'Especies relacionadas'}</h2><div class="fx-rel">${r.map(x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||CATS[x.c])}</span></a>`).join('')}</div></section>`:''}
+/* herbáceas y gramíneas (categoría 4) no son de producción propia: en sus páginas no se afirma */
+const PROPIA=s=>s.c!==4,SINF=s=>(PROPIA(s)?'Producción propia en nuestro vivero de Lobos. ':'')+'Consultanos tamaños, envases y disponibilidad.';
+function seoFicha(s,f,t){const e=lang==='en',V=x=>e?TR(x):x,c=t.split(' · ')[0],nm=c===s.sci?s.sci:e?s.sci+' ('+c+')':c+' ('+s.sci+')',x1=e?': size, hardiness and care':': ficha técnica y cuidados',x2=e?': plant profile':': ficha técnica';
+  const ti=[nm+x1+BR,nm+x1,nm+x2,nm].find((x,i)=>x.length<=62||i===3);
+  let d=f?f.d:(e?(PROPIA(s)?'Grown in our own nursery in Lobos, Argentina. ':'')+'Ask us about sizes, containers and availability.':SINF(s));
+  if(f){let x='';[f.h&&(e?'mature height ':'altura adulta ')+V(rng(f.h)),f.fo&&(e?lc(V(f.fo))+' foliage':'follaje '+lc(f.fo)),f.ex&&lc(V(f.ex)),f.he&&(e?'frost hardiness '+lc(V(f.he)):'resistencia a heladas '+lc(f.he))].filter(Boolean).every(y=>{const n=x?x+', '+y:y;if((d+' '+n+'.').length>158)return false;x=n;return true});
+    if(x)d+=' '+x.charAt(0).toUpperCase()+x.slice(1)+'.'}
+  seo(ti,d)}
+function fichaHTML(f,s,t){const sil=f.h&&f.cp&&esArbol(f),ve=f.ve||'',us=f.us||[],v0=f.ve0||ve,vk=v0.startsWith('Apto')?'ok':v0.startsWith('No')?'no':'';
+  return `<div class="fx-grid">
+  <section class="fx-card w6"><h2>Referencias</h2><div class="refs">${refsHTML(f)}</div></section>
+  ${sil?`<section class="fx-card fx-scale"><h2>Porte adulto</h2>${treeSVG(f)}<small>Tamaño máximo estimado junto a una persona de 1,70 m.${f.fc?' Copa '+esc((f.fc0||f.fc).toLowerCase())+'.':''}</small></section>`:''}
+  <section class="fx-card"><h2>Comportamiento y sitio</h2><div class="facts">${row('Crecimiento',f.cr,meter(f.cr,'cr',4))}${row('Exposición',f.ex)}${row('Riego',f.ri,meter(f.ri,'ri',4))}${row('Resistencia a heladas',f.he,meter(f.he,'he',3))}${row('Temperatura mínima',f.tm)}${row('Zona de rusticidad',f.z?'Zona '+f.z+' (USDA)':'')}${row('Sistema radicular',f.ra)}</div></section>
+  <section class="fx-card"><h2>${f.fe||f.fv||f.co?'Floración y follaje':'Follaje y porte'}</h2><div class="facts">${row('Follaje',f.fo)}${row('Época de floración',f.fe)}${row('Floración',f.fv)}${row('Color en otoño',f.co)}${row('Época de esplendor',f.es)}${sil?'':row('Porte',f.fc)+row('Altura adulta',rng(f.h))+row('Ancho adulto',rng(f.cp))}</div></section>
+  ${f.su||f.to||f.ps?`<section class="fx-card"><h2>Suelo y tolerancias</h2><div class="facts">${row('Suelo',f.su)}${row('Profundidad de suelo',f.ps)}${row('Humedad del suelo',f.hs)}${row('pH del suelo',f.ph)}${row('Suelo calcáreo',f.ca)}${row('Tolerancia a salinidad',f.sa,meter(f.sa,'sa',3))}${row('Tolerancias',f.to)}</div></section>`:''}
+  ${ve||us.length?`<section class="fx-card"><h2>Aptitud urbana y usos</h2>${ve?`<div class="facts"><div><span>Vereda</span><b><span class="vb ${vk}">${esc(ve)}</span></b></div></div>`:''}<div class="fx-usos">${us.map(u=>'<span>'+esc(u)+'</span>').join('')}</div></section>`:''}
+  <section class="fx-card fx-solo-print"><h2>Presentación comercial</h2><div class="facts">${row('Formato',f.fm)}${row('Clases de tamaño',f.cl||'')}${row('Disponibilidad','Consultá con tu asesor')}</div></section>
+  ${f.dl?`<section class="fx-card w6"><h2>Descripción</h2><p>${esc(f.dl)}</p></section>`:''}
+  ${faqHTML(f,s,t)}${relHTML(s)}
+  </div><p class="fx-note">${f.src==='v'?'Porte, rusticidad y usos según bibliografía de referencia europea; pueden variar en la región pampeana.':'Valores orientativos para la región pampeana.'} El desarrollo de cada planta depende del suelo, el clima y el manejo; ante la duda, consultá a nuestro equipo técnico.</p>`}
+function showFicha(sl){const s=SP.find(x=>x.sl===sl);if(!s)return false;cur=s;fq=inList(s.n)?.q||1;const en=lang==='en'&&(window.FICHAS_EN||{})[s.n],f=s.f&&en?Object.assign({},s.f,en,{fc0:s.f.fc,ve0:s.f.ve,ra0:s.f.ra}):s.f,t=f?.nc||s.com||s.sci;
+  $('#f-com').textContent=t;$('#f-sci').textContent=t===s.sci?'':s.sci;
+  $('#f-lead').textContent=f?f.d:SINF(s);
+  /* panel lateral: lo principal del árbol de un vistazo (el detalle completo va en las tarjetas de abajo); sin ficha, solo lo comercial */
+  {const ve=f&&f.ve||'',v0=f&&f.ve0||ve,vk=v0.startsWith('Apto')?'ok':v0.startsWith('No')?'no':'';
+   $('#f-lbl').textContent='Sumala a tu presupuesto';
+   $('#f-key').innerHTML=(f?row('Formato',f.fm):'')+row('Tamaños',f&&f.cl||'A confirmar según stock')+(PROPIA(s)?row('Producción','Propia, en Lobos'):'')+row('Disponibilidad','Consultá con tu asesor')}
+  /* fotos: el árbol entero en vertical y, al lado, cuadrados con los detalles de flor, hoja o fruto y las demás fotos; cada una se abre entera */
+  {const p=s.p,nom=t===s.sci?t:t+' ('+s.sci+')',fs=p?[{u:p.g[0],alt:nom,o:p.o},...(p.d||[]).map(u=>({u,alt:L('Detalle de ','Detail of ')+nom})),...p.g.slice(1).map(u=>({u,alt:nom}))].slice(0,3):[];
+   $('#f-fotos').innerHTML=fs.map((x,i)=>`<button type="button" class="${i?'q':'v'}"><img ${i?'loading="lazy"':'fetchpriority="high"'} src="${x.u}" alt="${esc(x.alt)}"${x.o?` style="object-position:${x.o}"`:''}></button>`).join('');
+   $$('#f-fotos button').forEach((b,i)=>b.onclick=()=>visor(fs.map(x=>({src:x.u,alt:x.alt,ar:'auto'})),i,b))}
+  $('#f-stats').innerHTML=f?[['Altura adulta',rng(f.h)],[esArbol(f)?'Diámetro de copa':'Ancho adulto',rng(f.cp)],['Follaje',f.fo],f.es?['Esplendor',f.es]:['Crecimiento',f.cr]].filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join(''):'';
+  $('#f-body').innerHTML=f?fichaHTML(f,s,t):'<div class="fx-grid"><section class="fx-card w6" style="display:block"><h2>Ficha técnica en preparación</h2><p>Todavía no publicamos la ficha de esta especie. Escribinos y nuestro equipo te pasa porte, cuidados y tamaños disponibles.</p></section>'+relHTML(s)+'</div>';
+  $('#f-crumb').textContent=CATS[s.c];$('#f-crumb').setAttribute('href','#/catalogo?c='+s.c);seoFicha(s,f,t);drawFicha();return true}
+$('#f-print').onclick=()=>print();
+function drawFicha(){$('#f-q').textContent=fq;$('#f-add').textContent=inList(cur.n)?'Quitar de mi lista':'Sumar a mi lista';$('#f-wa').href=wa('min',L('Hola! Quiero consultar por ','Hello! I would like to ask about ')+fq+' × '+cur.n+'.')}
+$('#ficha').onclick=e=>{const b=e.target.closest('[data-q]');if(b){fq=Math.max(1,fq+ +b.dataset.q);const x=inList(cur.n);if(x){x.q=fq;saveList()}drawFicha()}};
+$('#f-add').onclick=()=>{toggle(cur.n,fq);drawFicha()};
+$$('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()})});
+
+/* ---- catálogo ---- */
+const st={c:'all',q:'',vis:48,f:new Set()};
+/* estaciones (hemisferio sur) y si la época de esplendor de una ficha («Primavera», «Verano a otoño», «Otoño e invierno»…) incluye la estación e */
+const EST=['primavera','verano','otoño','invierno'],estHoy=()=>[1,1,2,2,2,3,3,3,0,0,0,1][new Date().getMonth()];
+const enEst=(f,e)=>{const t=norm(f.es||''),ix=EST.map((x,i)=>[t.indexOf(norm(x)),i]).filter(a=>a[0]>=0).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
+  if(ix.length===2&&/ a /.test(t)){for(let i=ix[0];;i=(i+1)%4){if(i===e)return true;if(i===ix[1])return false}}return ix.includes(e)};
+/* filtros por atributos de la ficha: clave, etiqueta (es, en) y condición sobre la ficha de la especie */
+const FILT=[['sol','Pleno sol','Full sun',f=>/^Sol pleno/.test(f.ex||'')],['som','Tolera sombra','Shade tolerant',f=>/sombra/i.test(f.ex||'')],
+ ['hel','Resiste heladas','Frost hardy',f=>f.he==='Alta'],['ver','Apta para vereda','Street tree',f=>/^Apto/.test(f.ve||'')],
+ ['per','Hoja perenne','Evergreen',f=>f.fo==='Perenne'],['cad','Hoja caduca','Deciduous',f=>f.fo==='Caducifolio'],
+ ['esp','En esplendor ahora','At its best now',f=>enEst(f,estHoy())],['rap','Crecimiento rápido','Fast growing',f=>/ápido/.test(f.cr||'')],['chi','Hasta 6 m de alto','Up to 6 m tall',f=>!!f.h&&f.h[1]<=6]];
+const chipHTML=(on)=>['<a class="chip'+(on==='all'?' on':'')+'" href="#/catalogo">Todas</a>','<a class="chip'+(on==='p'?' on':'')+'" href="#/catalogo?c=p" rel="nofollow">Con foto</a>'].concat(CATS.map((c,i)=>i>5?'':`<a class="chip${on==i?' on':''}" href="#/catalogo?c=${i}">${c}</a>`)).join(''); /* sin Trepadoras ni Bambúes: siguen en «Todas» y en el buscador */
+/* encabezado del catálogo: general o el de la categoría elegida (cada categoría es una página propia en el sitio publicado) */
+function catHead(){const e=lang==='en'?1:0,x=CATX[st.c],k=st.c+lang;if(catHead.k===k)return;catHead.k=k;const n=SP.length;
+  if(!x){$('#c-h').innerHTML=e?'Species <span class="it">catalogue</span>':'<span class="it">Catálogo de</span> especies';$('#c-p').textContent='Buscá por nombre científico o común, sumá especies a tu lista y pedí el presupuesto en un solo mensaje.';
+    seo(...(e?['Plant catalogue: trees, shrubs and conifers | Vivero de Lobos',n+' species from a grower nursery: trees, conifers, shrubs, fruit trees, palms and climbers, each with its technical sheet. Ask for a quote.']:['Catálogo de árboles, arbustos y plantas | Vivero de Lobos',n+' especies en el catálogo de un vivero productor: árboles, coníferas, arbustos, frutales, palmeras y trepadoras, cada una con su ficha técnica. Pedí tu presupuesto.']));return}
+  const c=e?CATEN[st.c]:CATS[st.c],p=x[2+e].replace('{n}',SP.filter(s=>s.c==st.c).length);$('#c-h').innerHTML=c+' <span class="it">'+x[e]+'</span>';$('#c-p').textContent=p;seo(c+' '+x[e]+BR,p.length>160?p.slice(0,p.lastIndexOf('.',p.length-2)+1):p)}
+function drawCat(){const q=norm(st.q.trim()),fs=FILT.filter(x=>st.f.has(x[0]));const r=SP.filter(s=>(st.c==='all'||(st.c==='p'?s.p:s.c==st.c))&&s.k.includes(q)&&fs.every(x=>s.f&&x[3](s.f))).sort((a,b)=>!!b.p-!!a.p);
+  catHead();$('#cats').innerHTML=chipHTML(st.c);
+  $('#fils').innerHTML=FILT.map(x=>`<button type="button" class="chip${st.f.has(x[0])?' on':''}" data-f="${x[0]}" aria-pressed="${st.f.has(x[0])}">${L(x[1],x[2])}</button>`).join('');
+  $('#ftog').textContent=L('Filtros','Filters')+(st.f.size?' · '+st.f.size:'');$('#ftog').classList.toggle('on',!!st.f.size);
+  $('#res').innerHTML=r.length+' '+L(r.length===1?'especie':'especies','species')+(st.f.size||q?` <button type="button" id="clr">${L('Borrar filtros','Clear filters')}</button>`:'');
+  /* en el sitio publicado se escriben todas las tarjetas (para que Google vea todos los enlaces) y las que pasan de la tanda quedan ocultas */
+  $('#grid').innerHTML=r.slice(0,LIM>48?LIM:st.vis).map((s,i)=>`<article class="sp"${i>=st.vis?' hidden':''}>${s.p?`<img class="pic" loading="lazy" src="${s.p.t}" alt="${esc(s.com||(s.f&&s.f.nc)||s.sci)}">`:""}<span class="cat">${CATS[s.c]}</span><a class="sci" href="#/especie/${s.sl}">${esc(s.sci)}</a><span class="com">${esc(s.com||(s.f&&s.f.nc)||"")}</span><button class="add" data-i="${s.i}"></button></article>`).join('');
+  $$('#grid .add').forEach(mark);$('#count').textContent=r.length+' de '+SP.length;$('#empty').hidden=!!r.length;$('#more').parentElement.hidden=r.length<=st.vis}
+$('#q').oninput=e=>{st.q=e.target.value;st.vis=48;drawCat()};
+$('#more').onclick=()=>{st.vis+=48;drawCat()};
+$('#ftog').onclick=e=>{const o=$('#fils').hidden;$('#fils').hidden=!o;e.currentTarget.setAttribute('aria-expanded',o)};
+$('#fils').onclick=e=>{const b=e.target.closest('[data-f]');if(b){st.f.has(b.dataset.f)?st.f.delete(b.dataset.f):st.f.add(b.dataset.f);st.vis=48;drawCat()}};
+$('#res').onclick=e=>{if(e.target.id==='clr'){st.f.clear();st.q='';$('#q').value='';st.vis=48;drawCat()}};
+$('#grid').onclick=e=>{const a=e.target.closest('.add');if(a)toggle(SP[a.dataset.i].n)};
+
+/* ---- inicio ---- */
+$('#n-sp').textContent=SP.length;$$('.tipos [data-n]').forEach(e=>e.textContent=SP.filter(s=>s.c==e.dataset.n).length);
+/* visor de fotos en grande: recibe la lista ({src, alt, ar = proporción}), la posición y desde dónde se abrió */
+const visor=(()=>{const v=$('#vis'),vi=v.querySelector('img');let L=[],n=0,antes=null;
+ const ver=i=>{n=(i+L.length)%L.length;vi.style.aspectRatio=L[n].ar||'3/4';vi.src=L[n].src;vi.alt=L[n].alt},
+  cerrar=()=>{v.hidden=true;document.documentElement.style.overflow='';vi.removeAttribute('src');antes&&antes.focus()};
+ v.onclick=e=>{const b=e.target.closest('[data-v]');if(b)ver(n+ +b.dataset.v);else if(e.target!==vi)cerrar()};
+ addEventListener('keydown',e=>{if(v.hidden)return;if(e.key==='Escape')cerrar();else if(e.key==='ArrowLeft')ver(n-1);else if(e.key==='ArrowRight')ver(n+1)});
+ /* en el teléfono, las fotos se pasan deslizando el dedo */
+ let tx=null,ty=0;v.addEventListener('touchstart',e=>{tx=e.touches.length===1?e.touches[0].clientX:null;ty=e.touches[0].clientY},{passive:true});
+ v.addEventListener('touchend',e=>{if(tx===null||L.length<2)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)ver(n+(dx<0?1:-1))},{passive:true});
+ return(lista,i,desde)=>{L=lista;antes=desde||null;$$('.vis-a',v).forEach(b=>b.hidden=L.length<2);ver(i);v.hidden=false;document.documentElement.style.overflow='hidden';v.querySelector('.vis-x').focus()}})();
+/* carruseles (galería del inicio e historias de clientes): flechas a los costados, que se esconden al llegar a cada punta,
+   y arrastre con el mouse; con el dedo la tira se desliza sola. Se puede llamar de nuevo al volver a dibujar la tira */
+function carrusel(f){if(f._est){f._est();return}
+ const nb=$$('.car-b',f.parentNode);let x0=null,s0=0,mov=false;
+ const est=f._est=()=>{nb[0].disabled=f.scrollLeft<4;nb[1].disabled=f.clientWidth>0&&f.scrollLeft>f.scrollWidth-f.clientWidth-4};
+ nb.forEach(b=>b.onclick=()=>f.scrollBy({left:+b.dataset.g*f.clientWidth*.8,behavior:'smooth'}));
+ f.addEventListener('scroll',est,{passive:true});addEventListener('resize',est);
+ f.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.button){x0=e.clientX;s0=f.scrollLeft;mov=false}});
+ f.addEventListener('pointermove',e=>{if(x0===null)return;const d=e.clientX-x0;if(!mov&&Math.abs(d)>6){mov=true;f.classList.add('drag');f.setPointerCapture(e.pointerId)}if(mov)f.scrollLeft=s0-d});
+ const fin=()=>{x0=null;if(mov){f.classList.remove('drag');setTimeout(()=>mov=false)}};f.addEventListener('pointerup',fin);f.addEventListener('pointercancel',fin);
+ f.addEventListener('dragstart',e=>e.preventDefault());f.addEventListener('click',e=>{if(mov){e.preventDefault();e.stopPropagation()}},true);
+ est();requestAnimationFrame(est)}
+/* galería del inicio: cada foto se abre en grande */
+{const g=$('#gal'),fs=[...g.querySelectorAll('.gf')];carrusel(g);
+ fs.forEach((b,i)=>b.onclick=()=>visor(fs.map(x=>{const im=x.firstElementChild;return{src:im.getAttribute('src').replace('.webp','-grande.webp'),alt:im.alt}}),i,b))}
+/* cinta de nombres del inicio: solo árboles que se ofrecen como semiejemplar o ejemplar (g) */
+
+/* ---- clientes ---- */
+const SEG={
+ min:{t:'<span class="it">Clientes</span> minoristas',te:'Retail <span class="it">clients</span>',l:'Te esperamos en nuestro vivero para asesorarte y mostrarte las plantas más adecuadas para lo que estás buscando.',h:'Asesoramiento y venta de plantas',p1:'Cada terreno es distinto. Nuestro equipo te asesora de forma directa para que elijas las especies según tu clima, tipo de suelo y presupuesto, desde la idea inicial hasta la plantación.',p2:'Tenemos stock permanente de árboles, palmeras, coníferas, arbustos y plantas autóctonas, y nos encargamos de que lleguen en perfectas condiciones a cualquier punto de Argentina.',c:'Pedir asesoramiento',img:'img/vivero-de-lobos-plantas.webp',o:[['Ejemplares adultos envasados','Árboles y palmeras en tamaño adulto: ahorrás años de crecimiento.'],['Variedad y stock permanente','De árboles y coníferas a frutales y autóctonas, todo en un solo lugar.'],['Diseño y paisajismo a medida','Te ayudamos a planificar tu espacio.']]},
+ pro:{t:'Proyectos <span class="it">y</span> desarrollos',te:'Projects <span class="it">and</span> developments',l:'Asesoramos en diseño, proveemos e implantamos todas las plantas para proyectos en grandes superficies.',h:'Provisión para grandes proyectos',p1:'Como productores mayoristas te acompañamos desde el diseño paisajístico hasta la plantación final. Con el servicio llave en mano nos encargamos del stock, la logística y la plantación.',p2:'El trabajo no termina en la obra: te capacitamos en los primeros cuidados y damos soporte posventa continuo.',c:'Presupuestar un proyecto',img:'img/vivero-de-lobos-vista-aerea.webp',o:[['Desarrollos inmobiliarios','Barrios cerrados, loteos, countries y complejos. Stock para etapas múltiples.'],['Paisajistas y arquitectos','Plantas y soporte técnico de clima, suelo y riego para ejecutar tu diseño.'],['Bodegas y viñedos','Diseño y provisión de especies para bodegas de todo el país.'],['Campos, haras y estancias','Soluciones verdes para el sector agropecuario.']]},
+ ofi:{t:'<span class="it">Organismos</span> oficiales',te:'Public <span class="it">sector</span>',l:'Asesoramos en diseño, proveemos y plantamos para cualquier repartición nacional, provincial o municipal.',h:'Provisión para obra pública',p1:'Trabajamos de forma directa con municipios y provincias, y junto a empresas constructoras adjudicatarias de obra pública en todo el país.',p2:'Te acompañamos desde la planificación inicial, colaborando en el armado de pliegos y especificaciones técnicas antes de la licitación, hasta la ejecución final.',c:'Consultar por una licitación',img:'img/arboles-vivero-de-lobos.webp',o:[['Reparticiones nacionales','Ministerios, vialidad, parques nacionales y obras de infraestructura.'],['Gobiernos provinciales','Logística y volumen para planes de forestación y parquización.'],['Arbolado público municipal','Calles, plazas, bulevares y espacios comunes.'],['Empresas constructoras','Trabajo conjunto con adjudicatarias de obra pública.']]},
+ exp:{t:'International <span class="it">sales</span>',l:'We are a nursery in Argentina, dedicated to the cultivation of small, medium and large plants since 1947.',h:'Let’s start growing together',p1:'We are pioneers, and the only nursery in Argentina, to offer packaged tree and palm specimens and semi-specimens, ready to implant on site.',p2:'SENASA carries out exhaustive phytosanitary controls of our export production. Each order is conditioned, prepared and loaded in our facilities. We have been exporting since 1992 to Asia, Europe and South America.',c:'Contact our export team',img:'img/vivero-de-lobos-palmeras.webp',o:[['Since 1992','Exporting plants to several countries.'],['Phytosanitary control','SENASA-supervised treatments for each destination.'],['Prepared on site','Conditioned and loaded by our own trained team.']]}
+};
+/* Proyectos reales y historias de clientes. Solo se ve lo que esté cargado acá: con las listas vacías, las secciones no aparecen.
+   OBRAS      {s:'pro' o 'min', n:'nombre del proyecto', l:'lugar · año', f:['img/proyecto-….webp', …]}   fotos apaisadas 4:3 (1200×900)
+   HISTORIAS  {f: foto img/historia-cliente-(número).webp, alt:'qué se ve'}   capturas verticales 9:16: 360×640 para la tira y, con el mismo nombre terminado en -grande, 720×1280 para verla en grande */
+const OBRAS=[],HISTORIAS=[
+ {f:'img/historia-cliente-49.webp',alt:'Olivo recién plantado frente a una casa'},
+ {f:'img/historia-cliente-48.webp',alt:'Plantación de ejemplares en otoño'},
+ {f:'img/historia-cliente-47.webp',alt:'Visita al vivero entre hileras de árboles en otoño'},
+ {f:'img/historia-cliente-46.webp',alt:'Ejemplares con terrón llegando a Pinamar'},
+ {f:'img/historia-cliente-45.webp',alt:'Plantación de un ejemplar con hidrogrúa'},
+ {f:'img/historia-cliente-44.webp',alt:'Árboles en flor llegando en camión'},
+ {f:'img/historia-cliente-43.webp',alt:'Traslado de plantas por un balcón en altura'},
+ {f:'img/historia-cliente-42.webp',alt:'Cerco de Viburnum lucidum junto a una pileta'},
+ {f:'img/historia-cliente-41.webp',alt:'Crespones plantados en la vereda de un colegio'},
+ {f:'img/historia-cliente-40.webp',alt:'Crespón en flor junto a una pileta'},
+ {f:'img/historia-cliente-39.webp',alt:'Hidrogrúa descargando un ejemplar'},
+ {f:'img/historia-cliente-38.webp',alt:'Ceibo con terrón listo para plantar'},
+ {f:'img/historia-cliente-37.webp',alt:'Árboles y arbustos distribuidos en un jardín antes de plantar'},
+ {f:'img/historia-cliente-36.webp',alt:'Cantero con plantas recién colocadas junto a un ventanal'},
+ {f:'img/historia-cliente-35.webp',alt:'Plantas en maceta listas para plantar en una galería'},
+ {f:'img/historia-cliente-34.webp',alt:'Gaura en flor junto a una casa'},
+ {f:'img/historia-cliente-33.webp',alt:'Forestación con liquidámbar en un polo educativo'},
+ {f:'img/historia-cliente-32.webp',alt:'Árboles recién llegados para plantar'},
+ {f:'img/historia-cliente-31.webp',alt:'Plantación de un árbol en un parque'},
+ {f:'img/historia-cliente-30.webp',alt:'Árboles con terrón frente a una casa en construcción'},
+ {f:'img/historia-cliente-29.webp',alt:'Árbol recién plantado junto a una casa en obra'},
+ {f:'img/historia-cliente-28.webp',alt:'Plantación de árboles con terrón en un parque'},
+ {f:'img/historia-cliente-27.webp',alt:'Laureles de flor recién llegados'},
+ {f:'img/historia-cliente-26.webp',alt:'Cupressus sempervirens ‘Stricta’ recién plantado'},
+ {f:'img/historia-cliente-25.webp',alt:'Pino llevado en carretilla a una obra en Costa Esmeralda'},
+ {f:'img/historia-cliente-24.webp',alt:'Traslado de un pino con terrón en Costa Esmeralda'},
+ {f:'img/historia-cliente-23.webp',alt:'Pino ejemplar a contraluz en Costa Esmeralda'},
+ {f:'img/historia-cliente-22.webp',alt:'Castaño de Indias en flor'},
+ {f:'img/historia-cliente-21.webp',alt:'Primera entrega de coníferas en una obra del Club de Campo Hacoaj'},
+ {f:'img/historia-cliente-20.webp',alt:'Canteros con plantas junto a un piso de adoquines'},
+ {f:'img/historia-cliente-19.webp',alt:'Ejemplares y bolsas de sustrato recién descargados en un jardín'},
+ {f:'img/historia-cliente-18.webp',alt:'Palo borracho en Gardens by the Bay, Singapur'},
+ {f:'img/historia-cliente-17.webp',alt:'Ejemplar joven con cerco de protección, con sierras al fondo'},
+ {f:'img/historia-cliente-16.webp',alt:'Descarga de árboles en una vereda'},
+ {f:'img/historia-cliente-15.webp',alt:'Camioneta con crespones multitronco'},
+ {f:'img/historia-cliente-14.webp',alt:'Palmeras recién plantadas a lo largo de un camino'},
+ {f:'img/historia-cliente-13.webp',alt:'Descarga de un ejemplar con hidrogrúa en Greenville'},
+ {f:'img/historia-cliente-12.webp',alt:'Plantación de una palmera con minicargadora'},
+ {f:'img/historia-cliente-11.webp',alt:'Palmera vista por la ventana de una casa en obra'},
+ {f:'img/historia-cliente-10.webp',alt:'Acacia caven recién plantados'},
+ {f:'img/historia-cliente-09.webp',alt:'Traslado de un Acacia caven con máquina'},
+ {f:'img/historia-cliente-08.webp',alt:'Grúa colocando una palmera junto a una casa en obra'},
+ {f:'img/historia-cliente-07.webp',alt:'Phoenix canariensis recién plantadas'},
+ {f:'img/historia-cliente-06.webp',alt:'Plantación de una avenida de aguaribay'},
+ {f:'img/historia-cliente-05.webp',alt:'Camión cargado de árboles en General Galarza, Entre Ríos'},
+ {f:'img/historia-cliente-04.webp',alt:'Camiones con árboles llegando a un campo en General Galarza, Entre Ríos'},
+ {f:'img/historia-cliente-03.webp',alt:'Día de plantación: árboles con terrón listos para plantar'},
+ {f:'img/historia-cliente-02.webp',alt:'Ejemplar recién plantado en un jardín, con cipreses al fondo'},
+ {f:'img/historia-cliente-01.webp',alt:'Descarga de un árbol ejemplar frente a una casa'},
+];
+function drawObras(k){const ob=OBRAS.filter(o=>o.s===k),hi=k==='min'||k==='pro'?HISTORIAS:[];
+  $('#seg-obras').hidden=!ob.length;
+  $('#obras-g').innerHTML=ob.map((o,i)=>`<figure class="ob"><button type="button" data-o="${i}"><img loading="lazy" src="${IMG(o.f[0])}" alt="${esc(o.n)}" width="1200" height="900"></button><figcaption><b>${esc(o.n)}</b><span>${esc(o.l)}</span></figcaption></figure>`).join('');
+  $$('#obras-g button').forEach(b=>b.onclick=()=>{const o=ob[b.dataset.o];visor(o.f.map(f=>({src:IMG(f),alt:o.n,ar:'4/3'})),0,b)});
+  histTira($('#seg-hist'),hi)}
+/* tira de historias de clientes: la misma pieza en el inicio y en la página de Clientes */
+function histTira(caja,hi){const f=$('.hist-f',caja);caja.hidden=!hi.length;
+  f.innerHTML=hi.map((h,i)=>`<button type="button" class="hs" data-h="${i}"><img loading="lazy" src="${IMG(h.f)}" alt="${esc(h.alt)}" width="360" height="640"></button>`).join('');
+  $$('.hs',f).forEach(b=>b.onclick=()=>visor(hi.map(h=>({src:IMG(h.f).replace('.webp','-grande.webp'),alt:h.alt,ar:'9/16'})),+b.dataset.h,b));
+  f.scrollLeft=0;carrusel(f)}
+histTira($('#home-hist'),HISTORIAS);
+function setClient(k){k=SEG[k]?k:'';const s=SEG[k];$('#seg-det').hidden=!s;$('#seg-tabs').classList.toggle('ab',!!s);$$('#seg-tabs a').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)});
+  if(!s){$('#seg-title').innerHTML='<span class="it">Cuatro formas de</span> trabajar juntos';$('#seg-lead').textContent='Del jardín de casa a la obra pública y la exportación. Cada caso tiene su equipo y su forma de presupuestar.';seo(...SEOC[lang==='en'?1:0]);return}
+  drawObras(k);$('#seg-title').innerHTML=lang==='en'&&s.te||s.t;$('#seg-lead').textContent=s.l;$('#seg-h').textContent=s.h;$('#seg-p1').textContent=s.p1;$('#seg-p2').textContent=s.p2;$('#seg-cta-t').textContent=s.c;$('#seg-cta').setAttribute('href','#/contacto?s='+k);$('#seg-img').src=IMG(s.img);$('#seg-img').alt=s.h;seo(...(SEOG[k][lang==='en'?1:0]||SEOG[k][0]));
+  $('#seg-offer').innerHTML=s.o.map(o=>`<div><h3>${o[0]}</h3><p>${o[1]}</p></div>`).join('')}
+/* tocar una tarjeta abre su información sin saltar arriba (y cambia la dirección); tocar la abierta la cierra */
+$('#seg-tabs').addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const k=a.classList.contains('on')?'':a.dataset.k;
+  go('#/clientes'+(k?'?s='+k:''),0,1);setClient(k);medirVista();if(k)requestAnimationFrame(()=>scrollTo({top:$('#seg-tabs').getBoundingClientRect().top+scrollY-104,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))});
+
+/* ---- aparición ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.1});
+$$('.rv').forEach(e=>io.observe(e));
+
+/* ---- blog: dibuja el listado y cada nota a partir de blog.js ---- */
+const POSTS=(window.POSTS||[]).filter(p=>p.es&&!((PUB||window.VDL_VOLCADO)&&p.borrador)),BCAT={noticias:'Noticia',guias:'Guía',tutoriales:'Tutorial'},bl={c:'all',slug:null},
+ MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],MESEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const bdate=f=>{if(!f)return'';const [y,m]=f.split('-'),n=MES[m-1];return L(n[0].toUpperCase()+n.slice(1),MESEN[m-1])+' '+y};
+const bmeta=(p,k)=>`<div class="bl-meta">${k?`<span class="kicker">${BCAT[p.c]}</span>`:`<b>${BCAT[p.c]}</b>`}${p.f?`<span>${k?'':'· '}${bdate(p.f)}</span>`:''}${p.borrador?'<em class="bl-draft">Borrador</em>':''}</div>`;
+const bcard=(p,big)=>{const t=p[lang]||p.es;return `<a class="bl-card c-${p.c}${big?' big':''}" href="#/blog/${p.sl}"><div class="bl-cv"${p.img?` style="background-image:url('${IMG(p.img)}')"`:''}>${p.img?'':esc(L(p.k,p.ke||p.k))}</div>${bmeta(p)}<h3>${esc(t.t)}</h3><p>${esc(t.x)}</p><span class="bl-go">Leer nota →</span></a>`};
+function drawBlog(slug){bl.slug=slug||null;const p=slug&&POSTS.find(x=>x.sl===slug);$('#bl-list').hidden=!!p;$('#bl-post').hidden=!p;
+  if(!p){$('#bl-grid').innerHTML=POSTS.filter(x=>bl.c==='all'||x.c===bl.c).map((x,i)=>bcard(x,!i&&bl.c==='all')).join('');$$('#bl-cats .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===bl.c));return}
+  const t=p[lang]||p.es;seo(t.t+BR,t.x);
+  $('#bl-head').innerHTML=bmeta(p,1)+`<h1>${esc(t.t)}</h1><p>${esc(t.x)}</p>`;
+  $('#bl-cover').hidden=!p.img;$('#bl-cover').innerHTML=p.img?`<img src="${IMG(p.img)}" alt="${esc(t.t)}">`:'';$('#bl-body').innerHTML=t.b;
+  $('#bl-falta').hidden=!p.borrador;$('#bl-falta').innerHTML=p.borrador?`<h4>Borrador</h4><p>Esta nota todavía no se publica. Datos que faltan para completarla:</p><ul>${(p.falta||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  $('#bl-more').innerHTML=POSTS.filter(x=>x!==p).slice(0,3).map(x=>bcard(x)).join('')}
+$('#bl-cats').onclick=e=>{const b=e.target.closest('.chip');if(b){bl.c=b.dataset.c;drawBlog()}};
+
+/* ---- rutas ---- */
+const PAGES=['inicio','catalogo','ejemplares','clientes','empresa','contacto','especie','blog'];
+let prev='';
+function route(first){const [path,qs]=here().split('?');const [pg,slug]=path.split('/');const page=PAGES.includes(pg)?pg:'inicio';if(page==='especie'&&!showFicha(slug)){go('#/catalogo',1);return}if(page==='blog'&&slug&&!POSTS.some(x=>x.sl===slug)){go('#/blog',1);return}const p=new URLSearchParams(qs||'');
+  const vis=page==='blog'&&slug?'nota':page; /* la nota del blog tiene su propio <main> */
+  const run=()=>{$$('[data-page]').forEach(e=>e.hidden=e.dataset.page!==vis);$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===(page==='especie'?'catalogo':page)));
+    if(page==='catalogo'){st.c=p.get('c')??'all';st.q=p.get('q')||'';st.vis=48;$('#q').value=st.q;drawCat()}
+    if(SEOT[page]&&!(page==='blog'&&slug))seo(...SEOT[page][lang==='en'?1:0]);
+    if(page==='clientes')setClient(p.get('s'));
+    if(page==='blog')drawBlog(slug);
+    if(page==='contacto'&&p.get('s')&&SEGN[p.get('s')])setSeg(p.get('s'));
+    scrollTo(0,0)};
+  closeMenu();run();if(!first&&vis!==prev){const m=$('[data-page="'+vis+'"]');m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter')}prev=vis;medirVista();dispatchEvent(new Event('vdl-ruta'))}
+addEventListener(PUB?'popstate':'hashchange',()=>route());
+/* sitio publicado: los enlaces internos se escriben como direcciones reales y se navega sin recargar la página */
+if(PUB){const fix=()=>$$('a[href^="#/"]').forEach(a=>a.setAttribute('href',toPath(a.getAttribute('href'))));
+  new MutationObserver(fix).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['href']});fix();
+  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;const h=a.getAttribute('href');
+    if(h.startsWith('#/')){e.preventDefault();go(h)}
+    else if(h[0]==='/'&&h[1]!=='/'&&!/\.[a-z0-9]+$/i.test(h.split('?')[0])&&/^\/en(\/|$)/.test(h)===(lang==='en')){e.preventDefault();history.pushState(null,'',h);route()}})}
+setSeg(SEGN[seg]?seg:'min');saveList();route(true);
+
+/* ---- videos con controles (reel de Ejemplares): se pausan al cambiar de sección y esconden su etiqueta al reproducir ---- */
+$$('video[controls]').forEach(v=>{v.addEventListener('play',()=>v.parentNode.classList.add('on'));addEventListener('vdl-ruta',()=>{if(v.closest('main').hidden)v.pause()})});
+/* ---- video de YouTube: se ve la portada y el reproductor se carga recién al pasar por el video (sin sonido, que es lo que
+        dejan los navegadores) o al dar play (con sonido). Se pausa al salir de pantalla, sigue al volver y al cambiar de sección
+        vuelve a la portada. No arranca solo con ahorro de datos, conexión lenta ni movimiento reducido.
+        Abierto como archivo suelto, YouTube no deja incrustarlo: ahí el botón abre el video en YouTube ---- */
+$$('.yt').forEach(y=>{const a=$('.yt-play',y),c=navigator.connection||{},O='https://www.youtube-nocookie.com',archivo=location.protocol==='file:';let f=null,st=null,salio=false;
+  const solo=!archivo&&'IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!c.saveData&&!/2g/.test(c.effectiveType||'');
+  const orden=x=>f.contentWindow&&f.contentWindow.postMessage(JSON.stringify({event:'command',func:x,args:[]}),O);
+  const poner=mudo=>{f=document.createElement('iframe');f.src=O+'/embed/'+y.dataset.yt+'?autoplay=1&rel=0&playsinline=1&enablejsapi=1'+(mudo?'&mute=1':'');f.title=a.getAttribute('aria-label');
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+    f.onload=()=>f&&f.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}',O);y.append(f);y.classList.add('on')};
+  a.onclick=e=>{if(archivo)return;e.preventDefault();f||poner(false)};
+  addEventListener('message',e=>{if(!f||e.source!==f.contentWindow)return;try{const d=JSON.parse(e.data);if(d.info&&d.info.playerState!=null)st=d.info.playerState}catch(x){}});
+  addEventListener('vdl-ruta',()=>{if(f&&y.closest('main').hidden){f.remove();f=null;st=null;salio=false;y.classList.remove('on')}});
+  if(solo)new IntersectionObserver(([x])=>{
+    if(x.intersectionRatio>=.25){if(!f)poner(true);else if(salio){orden('playVideo');salio=false}}
+    else if(x.intersectionRatio<.1&&f&&(st===null||st===1||st===3)){orden('pauseVideo');salio=true}},{threshold:[0,.1,.25]}).observe(y)});
+
+/* ---- video aéreo del encabezado: primero se ve la foto; el video se carga después y solo si conviene
+   (no con movimiento reducido, ahorro de datos ni conexión lenta) y se pausa al salir de pantalla ---- */
+{const v=$('.hero-vid'),b=$('.hero-pausa'),c=navigator.connection||{};
+ if(v&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!c.saveData&&!/2g/.test(c.effectiveType||'')){
+  let manual=false,visto=false,cargado=false,listo=document.readyState==='complete';
+  const act=()=>{if(listo&&visto&&!manual&&!document.hidden&&!v.closest('main').hidden){
+     if(!cargado){cargado=true;v.src=matchMedia('(max-width:760px)').matches?v.dataset.movilSrc:v.dataset.src}v.play().catch(()=>{})}else if(cargado)v.pause()};
+  v.addEventListener('playing',()=>{v.classList.add('on');b.hidden=false},{once:true});
+  v.addEventListener('error',()=>{v.remove();b.remove()});
+  new IntersectionObserver(e=>{visto=e[0].isIntersecting;act()},{threshold:.15}).observe(v);
+  addEventListener('vdl-ruta',act);document.addEventListener('visibilitychange',act);if(!listo)addEventListener('load',()=>{listo=true;act()});
+  b.onclick=()=>{manual=!manual;b.classList.toggle('p',manual);b.setAttribute('aria-label',manual?'Reproducir el video':'Pausar el video');act()}}}
+
+/* ---- Ejemplares: time lapse de raíces. Es una ilustración: dos escenas dibujadas en canvas con el mismo árbol,
+   envasado y en terrón, del vivero al año de plantado. T va de 0 a 3 (una unidad por etapa de .rz-et).
+   Avanza sola mientras se ve; se frena al elegir una etapa, al salir de pantalla o con movimiento reducido ---- */
+{const sim=$('.rz-sim');if(sim&&$('canvas',sim).getContext){
+ const cmp=sim.closest('.rz-cmp'),bs=$$('.rz-et button',cmp),pp=$('.tl-pp',sim),filas=$$('.rz-row ol',cmp),red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const RN=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,rg=(T,a,b)=>{const v=cl((T-a)/(b-a));return v*v*(3-2*v)},PI=Math.PI;
+ const G0=.68,MH=96,MA=58,MB=46,PX=62,PY=88;   // copa al plantar · maceta: alto, medio ancho arriba y abajo · pan de terrón: medio ancho y hondo
+ const enPan=(px,py)=>py>=0&&(px/PX)**2+(py/PY)**2<1;
+
+ /* el árbol, igual en las dos escenas: tramos [x1,y1,x2,y2,grosor,g,nivel] y hojas [x,y,radio,giro,tono,g,tanda de color]; g = momento de crecimiento (0 a 1) en que aparece */
+ const COL=[];for(let b=0;b<24;b++){const t=((b/3|0)+.5)/8,lz=(b%3-1)*.7;COL.push(`hsl(${86+t*16-lz*5},${27+t*9}%,${15+t*19+lz*7}%)`)}
+ const AR=(()=>{const r=RN(11),sg=[],hj=[];
+   const hoja=(px,py,g)=>{const t=r(),lz=cl((-px*.5-(py+140))/150,-1,1);hj.push([px,py,2.5+r()*2.1,r()*PI,t,g,(t*8|0)*3+(lz<-.33?0:lz<.33?1:2)])};
+   const rama=(px,py,a,len,w,g,dg,d)=>{const n=Math.max(3,Math.round(len/9)),p=len/n;
+     for(let i=0;i<n;i++){a+=(r()-.5)*.34+(-PI/2-a)*.04;const nx=px+Math.cos(a)*p,ny=py+Math.sin(a)*p,gi=g+dg*i/n,wi=w*(1-.72*i/n);
+       sg.push([px,py,nx,ny,wi,gi,d]);
+       if(d<2&&i>0&&r()<.5)rama(nx,ny,a+(r()<.5?-1:1)*(.5+r()*.5),len*(1-i/n)*.62+12,wi*.6,gi+.02,dg*.6,d+1);
+       for(let j=0;j<(d>1?6:4);j++)hoja(nx+(r()-.5)*19,ny+(r()-.5)*19,gi+r()*.07);
+       px=nx;py=ny}};
+   const H=215,N=24;let px=0,py=0;
+   for(let i=0;i<N;i++){const h=(i+1)/N*H,gi=h<150?h/150*.5:.5+(h-150)/65*.5,a=-PI/2+(r()-.5)*.1,nx=px+Math.cos(a)*H/N,ny=py+Math.sin(a)*H/N,w=11*(1-.82*i/N)+1;
+     sg.push([px,py,nx,ny,w,gi-.02,0]);
+     if(h>64)for(const s of[-1,1])if(r()<.86){const f=Math.sin(cl((h-55)/(H-55))*PI*.82+.3);rama(nx,ny,-PI/2+s*(1+r()*.4),34+f*62,w*.5,gi+.02,.4,1)}
+     if(h>92)for(let j=0;j<7;j++)hoja(nx+(r()-.5)*22,ny+(r()-.5)*14,gi+.03+r()*.05);
+     px=nx;py=ny}
+   for(let j=0;j<10;j++)hoja((r()-.5)*14,-H-r()*8,.97);
+   hj.sort((p,q)=>p[6]-q[6]);return{sg,hj}})();
+
+ /* raíces: tramos [x1,y1,x2,y2,grosor,nace,termina], con los tiempos en unidades de T */
+ const raiz=(out,r,px,py,a,len,w,t0,vel,d,gr,ram=.4,lejos=0)=>{const n=Math.max(2,Math.round(len/8)),p=len/n;let t=t0;
+   for(let i=0;i<n;i++){a+=(r()-.5)*.55+(PI/2-a)*gr*r();const nx=px+Math.cos(a)*p,ny=Math.max(2.5,py+Math.sin(a)*p),wi=w*(1-.8*i/n)+.22;
+     out.push([px,py,nx,ny,wi,t,t+p*vel]);t+=p*vel;
+     if(d<2&&r()<ram*(lejos&&!d?cl(i/n*3.2-.5):1))raiz(out,r,nx,ny,a+(r()<.5?-1:1)*(.5+r()*.7),len*(.3+r()*.3),wi*.5,t,vel,d+1,gr,ram);
+     px=nx;py=ny}};
+ /* envasado: el pan de la maceta, tomado por las raíces, y las que salen al suelo nuevo desde el día de plantación */
+ const EN=(()=>{const r=RN(23),pan=[],sal=[],per=[];
+   for(let i=0;i<330;i++){let px=(r()-.5)*104,py=2+r()*92,a=r()*7;const w=.35+r()*.75;
+     for(let j=0;j<8+r()*8;j++){a+=(r()-.5)*.8;const nx=px+Math.cos(a)*4.5,ny=py+Math.sin(a)*4.5;pan.push([px,py,nx,ny,w,-1,-1]);px=nx;py=ny}}
+   for(let i=0;i<22;i++){const s=i%2?1:-1,k=1+r()*7;let py=4+r()*40,px=s*(MA-(MA-MB)*py/MH-k);const w=1+r()*1.6,fin=-s*(8+r()*34);
+     while(py<MH-k-3){const ny=py+7,nx=s*(MA-(MA-MB)*ny/MH-k)+(r()-.5)*2.4;pan.push([px,py,nx,ny,w,-1,-1]);px=nx;py=ny}
+     while(s*(px-fin)>0){const nx=px-s*7,ny=MH-k-1+(r()-.5)*2.4;pan.push([px,py,nx,ny,w,-1,-1]);px=nx;py=ny}}
+   for(let i=0;i<70;i++)per.push([(r()-.5)*112,r()*MH,.5+r()*.8]);
+   for(let i=0;i<30;i++){const t0=1.03+r()*.75,len=50+r()*105,v=(3-t0)/len*(.55+r()*.45);
+     if(i<20){const s=i%2?1:-1,py=8+r()*84;raiz(sal,r,s*(MA-(MA-MB)*py/MH),py,(s>0?.3:PI-.3)+(r()-.5)*.9,len,2.2+r(),t0,v,0,.07)}
+     else raiz(sal,r,(r()-.5)*84,MH,PI/2+(r()-.5)*1.2,len*.75,2.2+r(),t0,v,0,.07)}
+   return{pan,sal,per}})();
+ /* terrón: las raíces del campo, los cortes en el borde del pan y lo poco que rebrota de cada corte */
+ const TE=(()=>{const r=RN(41),cam=[],reb=[],cor=[];
+   [.1,.34,.7,1.2,PI-.1,PI-.34,PI-.7,PI-1.2,1.62].forEach(a=>raiz(cam,r,(r()-.5)*8,4,a,108+r()*44,6.5+r()*2.5,-1,0,0,.02,.42,1));
+   cam.forEach(q=>{if(q[4]>1.5&&enPan(q[0],q[1])&&!enPan(q[2],q[3]))cor.push([(q[0]+q[2])/2,(q[1]+q[3])/2,q[4],Math.atan2(q[3]-q[1],q[2]-q[0])])});
+   cor.forEach(c=>{for(let j=0;j<2+(c[2]>4?1:0);j++){const t0=1.55+r()*1.15,len=10+r()*30;raiz(reb,r,c[0],c[1],c[3]+(r()-.5)*1.5,len,.9+r()*.5,t0,(3-t0)/len*(.9+r()*.6),1,.05)}});
+   return{cam,reb,cor}})();
+
+ const tramos=(x,l,T,s)=>{x.lineCap='round';
+   for(let pasada=0;pasada<3;pasada++)for(const q of l){if(T<=q[5])continue;const w=q[4];if(pasada===2&&w<3||pasada===0&&w<1.3)continue;
+     const f=q[6]>q[5]?cl((T-q[5])/(q[6]-q[5])):1,ex=q[0]+(q[2]-q[0])*f,ey=q[1]+(q[3]-q[1])*f,o=pasada===2?-w*.2:0;
+     x.strokeStyle=pasada===0?'rgba(26,15,7,.55)':pasada===2?'rgba(246,226,186,.3)':q[5]>0&&T-q[6]<.1?'#F1E8D2':w>4?'#8F6B45':w>1.6?'#B8935F':w>.8?'#D3BB8E':'#E2D2AE';
+     x.lineWidth=pasada===0?w+1/s:pasada===2?w*.3:w;x.beginPath();x.moveTo(q[0]+o,q[1]+o);x.lineTo(ex+o,ey+o);x.stroke()}};
+ /* G: crecimiento de la copa · den: parte de las hojas que conserva · tam: tamaño de las hojas. Las hojas van por tandas de un mismo color */
+ const arbol=(x,G,den,tam)=>{x.lineCap='round';
+   for(let pasada=0;pasada<2;pasada++)for(const q of AR.sg){if(q[5]>=G)continue;const f=cl((G-q[5])/.03),w=q[4]*cl(.5+(G-q[5])*1.1,0,1.15);if(pasada&&w<1.6)continue;
+     x.strokeStyle=pasada?'rgba(160,134,104,.55)':q[6]?'#43362B':'#4A3B2E';x.lineWidth=pasada?w*.32:w;const o=pasada?-w*.2:0;
+     x.beginPath();x.moveTo(q[0]+o,q[1]);x.lineTo(q[0]+(q[2]-q[0])*f+o,q[1]+(q[3]-q[1])*f);x.stroke()}
+   x.fillStyle='rgba(26,44,22,.3)';x.beginPath();AR.sg.forEach(q=>{if(q[6]&&q[5]<G-.13){const cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2;x.moveTo(cx+6*den,cy);x.arc(cx,cy,6*den,0,7)}});x.fill();
+   let b=-1;for(const h of AR.hj){if(h[5]>=G||h[3]/PI>den)continue;if(h[6]!==b){if(b>=0)x.fill();b=h[6];x.fillStyle=COL[b];x.beginPath()}
+     const e=h[2]*cl((G-h[5])/.05)*tam;x.moveTo(h[0]+Math.cos(h[3])*e,h[1]+Math.sin(h[3])*e);x.ellipse(h[0],h[1],e,e*.52,h[3],0,7)}
+   if(b>=0)x.fill()};
+ const maceta=x=>{x.beginPath();x.moveTo(-MA,0);x.lineTo(MA,0);x.lineTo(MB,MH-5);x.quadraticCurveTo(MB-1,MH,MB-7,MH);x.lineTo(7-MB,MH);x.quadraticCurveTo(1-MB,MH,-MB,MH-5);x.closePath()};
+ const pan=x=>{x.beginPath();x.moveTo(-PX,0);x.ellipse(0,0,PX,PY,0,PI,0,true);x.closePath()};
+ /* lo que no cambia (pan de la maceta, raíces del campo) y el árbol se guardan en capas del tamaño de la escena; por cuadro solo se dibuja lo que crece */
+ const capa=(e,f,m=1)=>{const c=document.createElement('canvas');c.width=e.c.width*m;c.height=e.c.height;const x=c.getContext('2d');x.setTransform(e.d*e.s,0,0,e.d*e.s,c.width/2,e.d*e.gy);f(x);return c};
+ const pone=(e,c,dy=0,a=1,dx=0)=>{const x=e.x;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=a;x.drawImage(c,Math.round((e.c.width-c.width)/2+dx*e.s*e.d),Math.round(dy*e.s*e.d));x.restore()};
+ const copa=(e,G,den,tam)=>{const k=(G*300|0)+'|'+(den*60|0)+'|'+(tam*60|0);
+   if(k!==e.lk){e.lk=k;const x=e.la.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,e.la.width,e.la.height);x.restore();arbol(x,G,den,tam)}return e.la};
+ const sombra=(x,a)=>{x.fillStyle=`rgba(10,6,3,${a})`;x.beginPath();x.ellipse(0,.5,64,3,0,0,7);x.fill()};
+
+ /* etapa 1 (T de 0 a 1), cómo llega cada uno. Los dos viajan del vivero a un lugar vacío: el suelo se corre (via) y entra el hoyo de destino.
+    El envasado viaja en su maceta y baja entero; al de terrón antes lo cortan y lo izan con el pan envuelto en arpillera, y las raíces de afuera
+    se quedan en el campo del vivero. El fondo de destino es el mismo, espejado, para que el empalme no se note */
+ const via=T=>rg(T,.42,.66);
+ const hoyo=(x,forma,a)=>{if(a>0){forma(x);x.fillStyle=`rgba(16,9,4,${.58*a})`;x.fill()}};
+ const envasado=(e,T,v)=>{const x=e.x,W=e.w/e.s,alza=rg(T,.3,.4),baja=rg(T,.82,1),saca=rg(T,.68,.8),dy=-(MH+13*alza)*(1-baja),G=G0+(1-G0)*(.36*rg(T,1.05,2)+.64*rg(T,2,3));
+   if(v>0){x.save();x.translate((1-v)*W,0);hoyo(x,maceta,1-rg(T,.9,1));x.restore()}
+   if(baja<1){x.fillStyle=`rgba(15,9,4,${.3*(1-baja)*(1-.45*alza)*(1-rg(T,.5,.62))})`;x.beginPath();x.ellipse(0,1,70,5,0,0,7);x.fill()}
+   pone(e,e.l1,dy);
+   if(saca<1){x.save();x.translate(0,dy);x.globalAlpha=1-saca;x.lineJoin='round';x.strokeStyle='#191715';x.lineWidth=4;x.beginPath();x.moveTo(-MA-3,-7);x.lineTo(-MB-2,MH+2);x.lineTo(MB+2,MH+2);x.lineTo(MA+3,-7);x.stroke();
+     x.strokeStyle='rgba(120,116,108,.6)';x.lineWidth=1;x.beginPath();x.moveTo(-MA-4.6,-7);x.lineTo(-MB-3.6,MH+2);x.stroke();
+     x.fillStyle='#191715';x.fillRect(-MA-7,-10,10,4.5);x.fillRect(MA-3,-10,10,4.5);x.restore()}
+   if(T>1)tramos(x,EN.sal,T,e.s);if(baja>.9)sombra(x,2*(baja-.9));pone(e,copa(e,G,1,1),dy)};
+ const terron=(e,T,v)=>{const x=e.x,W=e.w/e.s,c=rg(T,.07,.18),sube=rg(T,.2,.36)-rg(T,.82,1),dy=-(PY+6)*sube,tela=rg(T,.24,.34)-rg(T,.68,.8),
+     G=G0+.04*rg(T,2.5,3),den=1-.36*rg(T,1.05,1.9)+.14*rg(T,2.3,3),tam=1-.16*rg(T,1.05,1.9)+.06*rg(T,2.3,3);
+   if(v<1){pone(e,e.l2,0,1,-v*W);x.save();x.translate(-v*W,0);hoyo(x,pan,Math.min(1,sube*2.5));x.restore()}
+   if(v>0){x.save();x.translate((1-v)*W,0);hoyo(x,pan,Math.min(1,sube*2.5));x.restore()}
+   if(c>0)pone(e,e.l3,dy,c);
+   pone(e,e.l1,dy);
+   if(c>0&&tela<1){x.save();x.translate(0,dy);x.globalAlpha=c*(1-tela);pan(x);x.strokeStyle='rgba(12,7,3,.75)';x.lineWidth=1.5;x.stroke();
+     TE.cor.forEach(q=>{x.fillStyle='#EFE2C4';x.strokeStyle='#7A5C3A';x.lineWidth=.8;x.beginPath();x.ellipse(q[0],q[1],q[2]*.62,q[2]*.5,q[3]+PI/2,0,7);x.fill();x.stroke()});x.restore()}
+   if(tela>0)pone(e,e.l4,dy,tela);
+   tramos(x,TE.reb,T,e.s);sombra(x,.2*(1-.6*sube));pone(e,copa(e,G,den,tam),dy)};
+ /* el cuerpo de tierra del pan de terrón y la arpillera que lo envuelve en el viaje (capas fijas) */
+ const cuerpo=x=>{const r=RN(77);pan(x);x.fillStyle='#35261A';x.fill();x.save();x.clip();
+   for(let i=0;i<520;i++){x.fillStyle=r()<.5?`rgba(14,8,4,${.15+r()*.3})`:`rgba(176,138,96,${.08+r()*.2})`;x.fillRect((r()-.5)*2*PX,r()*PY,.5+r()*1.5,.5+r()*1.5)}x.restore()};
+ const arpillera=x=>{pan(x);x.fillStyle='#B49668';x.fill();x.save();x.clip();
+   x.lineWidth=.55;x.strokeStyle='rgba(78,56,30,.4)';x.beginPath();for(let k=-PX-PY;k<PX+PY;k+=3.1){x.moveTo(k,0);x.lineTo(k+PY,PY);x.moveTo(k,0);x.lineTo(k-PY,PY)}x.stroke();
+   let g=x.createLinearGradient(-PX,0,PX,0);g.addColorStop(0,'rgba(40,26,12,.5)');g.addColorStop(.3,'rgba(255,240,210,.12)');g.addColorStop(.62,'rgba(40,26,12,0)');g.addColorStop(1,'rgba(40,26,12,.55)');x.fillStyle=g;x.fillRect(-PX,0,PX*2,PY);
+   g=x.createLinearGradient(0,PY*.45,0,PY);g.addColorStop(0,'rgba(30,18,8,0)');g.addColorStop(1,'rgba(30,18,8,.45)');x.fillStyle=g;x.fillRect(-PX,0,PX*2,PY);
+   x.lineCap='round';for(const[y0,ca]of[[14,10],[38,13],[62,10]]){for(let p=0;p<2;p++){x.strokeStyle=p?'#C9AD7C':'#5E4526';x.lineWidth=p?1.1:2.3;x.beginPath();x.moveTo(-PX,y0);x.quadraticCurveTo(0,y0+ca,PX,y0);x.stroke()}}
+   for(const sx of[-1,1])for(let p=0;p<2;p++){x.strokeStyle=p?'#C9AD7C':'#5E4526';x.lineWidth=p?1.1:2.3;x.beginPath();x.moveTo(sx*5,0);x.quadraticCurveTo(sx*34,PY*.45,sx*10,PY);x.stroke()}
+   x.restore();x.fillStyle='#A88A5C';x.strokeStyle='#5E4526';x.lineWidth=.8;x.beginPath();x.moveTo(-17,.5);x.quadraticCurveTo(-8,-3,-6.5,-11);x.lineTo(6.5,-11);x.quadraticCurveTo(8,-3,17,.5);x.closePath();x.fill();x.stroke();
+   x.strokeStyle='#5E4526';x.lineWidth=2.2;x.beginPath();x.moveTo(-7,-7.5);x.lineTo(7,-7.5);x.stroke();x.strokeStyle='#C9AD7C';x.lineWidth=1;x.beginPath();x.moveTo(-7,-7.5);x.lineTo(7,-7.5);x.stroke()};
+
+ /* fondo fijo de cada escena (cielo, arboleda lejana, corte del suelo y pasto): se dibuja una vez por tamaño */
+ const fondo=e=>{const c=document.createElement('canvas'),d=e.d,w=e.w,h=e.h,gy=e.gy,s=e.s,r=RN(5+e.k*9);c.width=e.c.width;c.height=e.c.height;const x=c.getContext('2d');x.scale(d,d);
+   let g=x.createLinearGradient(0,0,0,gy);g.addColorStop(0,'#D5E3E1');g.addColorStop(1,'#F3EEE2');x.fillStyle=g;x.fillRect(0,0,w,gy);
+   for(let k=0;k<2;k++){x.fillStyle=k?'rgba(150,170,146,.34)':'rgba(176,193,178,.4)';x.beginPath();x.moveTo(0,gy);let py=gy-(k?13:22)*s;x.lineTo(0,py);for(let px=0;px<w+40;px+=40){const ny=gy-((k?9:17)+r()*9)*s;x.quadraticCurveTo(px+20,py-(3+r()*5)*s,px+40,ny);py=ny}x.lineTo(w+40,gy);x.fill()}
+   g=x.createLinearGradient(0,gy,0,h);g.addColorStop(0,'#2E2017');g.addColorStop(.1,'#463224');g.addColorStop(.55,'#5C4330');g.addColorStop(1,'#6B4F39');x.fillStyle=g;x.fillRect(0,gy,w,h-gy);
+   const ar=w*(h-gy);
+   for(let i=0;i<ar/900;i++){x.fillStyle=`rgba(${r()<.5?'22,13,7':'150,112,76'},.05)`;x.beginPath();x.ellipse(r()*w,gy+r()*(h-gy),5+r()*16,3+r()*7,r()*3,0,7);x.fill()}
+   for(let i=0;i<ar/11;i++){x.fillStyle=r()<.55?`rgba(20,12,6,${.06+r()*.2})`:`rgba(205,165,118,${.05+r()*.16})`;x.fillRect(r()*w,gy+r()*(h-gy),.5+r()*1.4,.5+r()*1.4)}
+   for(let i=0;i<ar/7000;i++){const px=r()*w,py=gy+14+r()*(h-gy-18),a=2+r()*4,b=a*(.55+r()*.3),t=r()*3;
+     x.fillStyle='rgba(12,7,3,.4)';x.beginPath();x.ellipse(px+.8,py+1,a,b,t,0,7);x.fill();x.fillStyle=r()<.5?'#8E8375':'#A39480';x.beginPath();x.ellipse(px,py,a,b,t,0,7);x.fill();
+     x.fillStyle='rgba(235,225,205,.35)';x.beginPath();x.ellipse(px-a*.25,py-b*.3,a*.45,b*.35,t,0,7);x.fill()}
+   g=x.createLinearGradient(0,h-(h-gy)*.5,0,h);g.addColorStop(0,'rgba(14,8,4,0)');g.addColorStop(1,'rgba(14,8,4,.38)');x.fillStyle=g;x.fillRect(0,gy,w,h-gy);
+   x.fillStyle='#231810';x.beginPath();x.moveTo(0,gy+4);for(let px=0;px<=w+6;px+=6)x.lineTo(px,gy-1.5+r()*2.4);x.lineTo(w,gy+4);x.fill();
+   x.lineCap='round';for(let px=0;px<w;px+=1.3+r()){if(Math.abs(px-w/2)<(78+r()*14)*s)continue;
+     x.strokeStyle=['#4E7A3A','#6C9748','#3C6230','#82A856'][r()*4|0];x.lineWidth=.9+r()*.7;const a=4+r()*9;x.beginPath();x.moveTo(px,gy+1.5);x.quadraticCurveTo(px+(r()-.5)*3,gy-a*.6,px+(r()-.5)*7,gy-a);x.stroke()}
+   return c};
+ const esc=$$('canvas',sim).map((c,k)=>({c,k,x:c.getContext('2d'),w:0}));
+ const medir=e=>{const b=e.c.getBoundingClientRect();if(!b.width||!b.height){e.w=0;return}
+   e.d=Math.min(devicePixelRatio||1,2);e.w=b.width;e.h=b.height;e.c.width=Math.round(b.width*e.d);e.c.height=Math.round(b.height*e.d);
+   e.s=Math.min(e.h/478,e.w/212);e.gy=Math.round(e.h*.585);e.f=fondo(e);e.la=capa(e,()=>{});e.lk='';
+   if(e.k){e.l3=capa(e,cuerpo);e.l4=capa(e,arpillera);e.l1=capa(e,x=>{pan(x);x.clip();tramos(x,TE.cam,9,e.s)});e.l2=capa(e,x=>{x.beginPath();x.rect(-900,-10,1800,900);x.moveTo(-PX,0);x.ellipse(0,0,PX,PY,0,PI,0,true);x.closePath();x.clip('evenodd');tramos(x,TE.cam,9,e.s)},3)}
+   else e.l1=capa(e,x=>{maceta(x);x.fillStyle='#4E3826';x.fill();x.clip();EN.per.forEach((p,i)=>{x.fillStyle=i%3?'rgba(120,88,58,.5)':'rgba(232,226,212,.75)';x.beginPath();x.arc(p[0],p[1],p[2],0,7);x.fill()});tramos(x,EN.pan,9,e.s)})};
+ const dib=(e,T)=>{const x=e.x,v=via(T),cw=e.c.width,r=Math.round(v*cw);x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;if(v<1)x.drawImage(e.f,-r,0);if(v>0){x.setTransform(-1,0,0,1,2*cw-r,0);x.drawImage(e.f,0,0)}
+   x.setTransform(e.d*e.s,0,0,e.d*e.s,cw/2,e.d*e.gy);(e.k?terron:envasado)(e,T,v)};
+
+ let T=red?3:0,dest=null,vel=1,auto=!red,visto=false,raf=0,ult=0,esp=0,et=-1,up=0;
+ const marca=()=>{const n=Math.min(3,Math.round(T));if(n===et)return;et=n;bs.forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-pressed',i===n)});
+   filas.forEach(o=>[...o.children].forEach((li,i)=>li.classList.toggle('on',i===n)))};
+ const pinta=()=>{esc.forEach(e=>{if(e.w)dib(e,T)});marca()};
+ const anda=()=>visto&&!document.hidden&&!sim.closest('main').hidden&&(auto||dest!=null);
+ const sig=()=>{if(!raf&&anda()){ult=0;raf=requestAnimationFrame(paso)}};
+ const paso=t=>{raf=0;const dt=ult?Math.min(.08,(t-ult)/1000):0;ult=t;
+   if(dest!=null){const d=dest-T;if(Math.abs(d)<.012){T=dest;dest=null}else T+=Math.sign(d)*Math.min(Math.abs(d),dt*vel)}
+   else if(t>=esp){if(T>=3)T=0;const a=T;T=Math.min(3,T+dt*(T<1?.17:.27));if(T>=3)esp=t+3000;else if((T|0)>(a|0)){T=T|0;esp=t+1300}}
+   const sigue=anda();if(t-up>30||!sigue){up=t;pinta()}if(sigue)raf=requestAnimationFrame(paso)};
+ const est=()=>{pp.classList.toggle('p',!auto);pp.setAttribute('aria-label',auto?'Pausar la secuencia':'Reproducir la secuencia')};
+ bs.forEach((b,i)=>b.onclick=()=>{auto=false;est();dest=i;vel=i===1&&T<1?.3:Math.max(.6,Math.abs(i-T)*.7);sig()});
+ pp.onclick=()=>{auto=!auto;est();dest=null;esp=0;sig()};
+ new ResizeObserver(()=>{esc.forEach(medir);pinta()}).observe(sim);
+ new IntersectionObserver(e=>{visto=e[0].isIntersecting;sig()},{threshold:.2}).observe(sim);
+ addEventListener('vdl-ruta',sig);document.addEventListener('visibilitychange',sig);est()}}
+
+/* ---- Empresa: time lapse aéreo. Las demás fotos se cargan al acercarse; avanza sola mientras se ve
+   y se frena al elegir una fecha, al salir de pantalla o con movimiento reducido ---- */
+{const t=$('#tl');if(t){
+ const im=$$('.tl-v img',t),bs=$$('.tl-s button',t),pp=$('.tl-pp',t),f=$('.tl-f',t);
+ let i=Math.max(0,im.findIndex(x=>x.classList.contains('on'))),auto=!matchMedia('(prefers-reduced-motion:reduce)').matches,visto=false,tm=0,carg=false,turno=0;
+ const cargar=()=>{if(carg)return;carg=true;const m=matchMedia('(max-width:760px)').matches;im.forEach(x=>{if(!x.getAttribute('src'))x.src=m?x.dataset.movilSrc:x.dataset.src})};
+ const ir=n=>{const k=++turno;if(n===i)return;cargar();const x=im[n],ya=()=>{if(k!==turno)return;
+    im.forEach(y=>{if(y!==im[i])y.classList.remove('ant')});x.style.transition='none';void x.offsetWidth;x.style.transition='';
+    im[i].classList.replace('on','ant');x.classList.add('on');i=n;f.textContent=x.dataset.f;
+    bs.forEach((b,j)=>{b.classList.toggle('on',j===n);b.setAttribute('aria-pressed',j===n)})};
+   x.complete&&x.naturalWidth?ya():x.addEventListener('load',ya,{once:true})};
+ const tic=()=>{clearTimeout(tm);if(auto&&visto&&!document.hidden&&!t.closest('main').hidden)tm=setTimeout(()=>{ir((i+1)%im.length);tic()},i===im.length-1?4200:2600)};
+ const est=()=>{pp.classList.toggle('p',!auto);pp.setAttribute('aria-label',auto?'Pausar la secuencia':'Reproducir la secuencia')};
+ bs.forEach((b,j)=>b.onclick=()=>{auto=false;est();tic();ir(j)});
+ pp.onclick=()=>{auto=!auto;est();if(auto)ir((i+1)%im.length);tic()};
+ new IntersectionObserver(e=>{if(e[0].isIntersecting)cargar()},{rootMargin:'400px'}).observe(t);
+ new IntersectionObserver(e=>{visto=e[0].isIntersecting;tic()},{threshold:.5}).observe($('.tl-v',t));
+ addEventListener('vdl-ruta',tic);document.addEventListener('visibilitychange',tic);est()}}
+
+/* ---- idioma: traduce el texto ya dibujado usando idioma.js; lo que no está en el diccionario queda en español ---- */
+{const {D,RX}=window.I18N||{D:{},RX:[]},keep=new WeakMap(),ATTR=['placeholder','aria-label','alt','title'];
+ const tr=t=>{const k=t.replace(/\s+/g,' ').trim();if(!k)return null;let v=D[k];if(v===undefined){const r=RX.find(x=>x[0].test(k));if(r)v=k.replace(r[0],r[1])}
+   return v===undefined?null:t.match(/^\s*/)[0]+v+t.match(/\s*$/)[0]};
+ TR=k=>{const v=tr(k);return v==null?k:v};
+ const pick=(o,cur,set)=>{const want=lang==='en'&&o.en!=null?o.en:o.es;if(cur!==want)set(want)};
+ const text=n=>{const cur=n.nodeValue;let o=keep.get(n);if(!o||(cur!==o.es&&cur!==o.en)){o={es:cur,en:tr(cur)};keep.set(n,o)}pick(o,cur,v=>n.nodeValue=v)};
+ const attrs=e=>{let m=keep.get(e);ATTR.forEach(a=>{if(!e.hasAttribute(a))return;const cur=e.getAttribute(a);if(!m)keep.set(e,m={});let o=m[a];if(!o||(cur!==o.es&&cur!==o.en))o=m[a]={es:cur,en:tr(cur)};pick(o,cur,v=>e.setAttribute(a,v))})};
+ const walk=r=>{if(r.nodeType===3){text(r);return}if(r.nodeType!==1||/^(SCRIPT|STYLE)$/.test(r.tagName))return;attrs(r);const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.nodeType===1&&/^(SCRIPT|STYLE)$/.test(n.tagName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+   for(let n;n=w.nextNode();)n.nodeType===3?text(n):attrs(n)};
+ new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else attrs(m.target)}))
+   .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
+ const setLang=l=>{lang=l==='en'?'en':'es';document.documentElement.lang=lang;store.set('vdl-lang',lang);$$('#lang b').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+   walk(document.body);drawList();const h=here(),pg=h.split('?')[0].split('/')[0];if(cur){const q=fq;if(pg==='especie')showFicha(cur.sl);fq=q;drawFicha()}if(pg==='blog')drawBlog(bl.slug);if(pg==='clientes')setClient(new URLSearchParams(h.split('?')[1]||'').get('s'));if(pg==='catalogo')drawCat();if(SEOT[pg]&&!(pg==='blog'&&bl.slug))seo(...SEOT[pg][lang==='en'?1:0])};
+ $('#lang').onclick=e=>{const b=e.target.closest('b'),l=b?b.dataset.l:lang==='en'?'es':'en';if(!PUB)setLang(l);else if(l!==lang)location.href=toPath('#/'+here(),l)};
+ setLang(PUB?lang:new URLSearchParams(location.search).get('lang')||store.get('vdl-lang','es'))}

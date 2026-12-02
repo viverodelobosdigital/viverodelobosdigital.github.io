@@ -9,8 +9,14 @@ function aplicarContenido(l){const T=CT.textos||{},F=CT.fotos||{};
     if(v.src)['src','data-src'].forEach(a=>{if(e.getAttribute(a)&&e.getAttribute(a)!==v.src){e.setAttribute(a,v.src);e.removeAttribute('data-movil-src')}});
     if(alt!=null&&e.getAttribute('alt')!==alt)e.setAttribute('alt',alt)})}}
 aplicarContenido('es');
-const WA={ventas:'5492227520020',comex:'5492227533094'};
-const wa=(k,t)=>'https://wa.me/'+(k==='exp'?WA.comex:WA.ventas)+'?text='+encodeURIComponent(t);
+/* datos del negocio que se repiten en el sitio. Los de fábrica van acá (JSON, en un renglón: también los lee armar-sitio.py);
+   lo que se cambie desde el panel llega en CONTENIDO.datos. En la página: data-dato="clave" muestra el dato y data-va="clave" lo usa de enlace. */
+const DT0={"wa_ventas":"5492227520020","wa_comex":"5492227533094","tel":"+549 2227 52-0020","mail":"info@viverodelobos.com","dir":"Ruta 205 y Turdó","loc":"Lobos, Bs. As.","hor1":"Lun a Vie 9 a 17","hor2":"Sábados 9 a 13","abre_sem":"09:00","cierra_sem":"17:00","abre_sab":"09:00","cierra_sab":"13:00","mapa":"https://www.google.com/maps/place/Vivero+de+Lobos/@-35.1747072,-59.061706,15z","instagram":"https://www.instagram.com/viverolobos/","facebook":"https://www.facebook.com/viverolobos","linkedin":"https://www.linkedin.com/company/vivero-de-lobos/","ig_historias":"https://www.instagram.com/stories/highlights/17887100895538934/"};
+const dato=k=>CT.datos&&CT.datos[k]!=null?CT.datos[k]:DT0[k];
+function aplicarDatos(l){const d=CT.datos||{};for(const k in d){if(!(k in DT0))continue;const v=l==='en'&&d[k+'_en']?d[k+'_en']:d[k],h=k.slice(0,3)==='wa_'?'https://wa.me/'+v:v;
+  $$('[data-dato="'+k+'"]').forEach(e=>{if(e.textContent!==v)e.textContent=v});
+  $$('a[data-va="'+k+'"]').forEach(e=>{if(e.getAttribute('href')!==h)e.setAttribute('href',h)})}}
+const wa=(k,t)=>'https://wa.me/'+dato(k==='exp'?'wa_comex':'wa_ventas')+'?text='+encodeURIComponent(t);
 const CATS=['Árboles','Coníferas','Arbustos','Frutales','Herbáceas','Palmeras','Trepadoras','Bambúes'];
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -68,6 +74,15 @@ const SEOG={
       ['Trees for public bodies and street planting | Vivero de Lobos','Supply and planting for national, provincial and municipal bodies in Argentina: street trees, squares and public works, from tender specifications to delivery.']],
  exp:[['Plant export from Argentina since 1992 | Vivero de Lobos','Argentine nursery exporting trees and palms to Asia, Europe and South America since 1992, with SENASA phytosanitary controls and loading at our own facilities.']]
 };
+/* lo que se cambió desde el panel (CONTENIDO.seo: {página: {es:[título, descripción], en:[…]}}) pisa a los textos de arriba */
+const SEOP={inicio:SEOT.inicio,ejemplares:SEOT.ejemplares,empresa:SEOT.empresa,contacto:SEOT.contacto,blog:SEOT.blog,clientes:SEOC,min:SEOG.min,pro:SEOG.pro,ofi:SEOG.ofi,exp:SEOG.exp};
+const SEO0=PUB?null:JSON.parse(JSON.stringify(SEOP));
+for(const k in CT.seo||{}){const p=SEOP[k],o=CT.seo[k];if(p)['es','en'].forEach((l,i)=>{if(Array.isArray(o[l])&&p[i])p[i]=o[l]})}
+/* equipo de ventas (página Empresa): el de fábrica es la lista escrita en la página; CONTENIDO.equipo ([{f, n, c, c_en}]) la reemplaza entera */
+const EQ0=PUB?null:$$('.eq li').map(e=>({f:$('img',e).getAttribute('src'),n:$('b',e).textContent,c:$('span',e).textContent}));
+function drawEquipo(){const q=CT.equipo;if(!q||PUB)return;$('.eq').hidden=!q.length;
+  $('.eq ul').innerHTML=q.map(p=>`<li><img loading="lazy" width="600" height="600" src="${esc(p.f)}" alt="${esc(p.n+', '+lc(p.c)+' de Vivero de Lobos')}"><b>${esc(p.n)}</b><span>${esc(lang==='en'&&p.c_en?p.c_en:p.c)}</span></li>`).join('')}
+aplicarDatos(lang);drawEquipo();
 /* categorías del catálogo: complemento del título y texto de presentación (español, inglés); {n} es la cantidad de especies */
 const CATX=[
  ['para parques y jardines','for parks and gardens','{n} especies de árboles de sombra, de flor y de alineación, de producción propia: arces, fresnos, robles, sauces, álamos y acacias, entre otros. Cada especie tiene su ficha técnica con altura adulta, follaje, resistencia a heladas y usos.','{n} species of shade, flowering and street trees grown in our nursery, including maples, ashes, oaks, willows, poplars and acacias. Each species has a technical sheet with mature height, foliage, frost hardiness and uses.'],
@@ -323,7 +338,7 @@ const SEG={
 /* Proyectos reales y historias de clientes. Solo se ve lo que esté cargado acá: con las listas vacías, las secciones no aparecen.
    OBRAS      {s:'pro' o 'min', n:'nombre del proyecto', l:'lugar · año', f:['img/proyecto-….webp', …]}   fotos apaisadas 4:3 (1200×900)
    HISTORIAS  {f: foto img/historia-cliente-(número).webp, alt:'qué se ve'}   capturas verticales 9:16: 360×640 para la tira y, con el mismo nombre terminado en -grande, 720×1280 para verla en grande */
-const OBRAS=[],HISTORIAS=[
+const OBRAS=[],HIST0=[
  {f:'img/historia-cliente-49.webp',alt:'Olivo recién plantado frente a una casa'},
  {f:'img/historia-cliente-48.webp',alt:'Plantación de ejemplares en otoño'},
  {f:'img/historia-cliente-47.webp',alt:'Visita al vivero entre hileras de árboles en otoño'},
@@ -374,7 +389,8 @@ const OBRAS=[],HISTORIAS=[
  {f:'img/historia-cliente-02.webp',alt:'Ejemplar recién plantado en un jardín, con cipreses al fondo'},
  {f:'img/historia-cliente-01.webp',alt:'Descarga de un árbol ejemplar frente a una casa'},
 ];
-function drawObras(k){const ob=OBRAS.filter(o=>o.s===k),hi=k==='min'||k==='pro'?HISTORIAS:[];
+const HISTORIAS=()=>CT.historias||HIST0;   /* CONTENIDO.historias: la lista que se armó desde el panel */
+function drawObras(k){const ob=OBRAS.filter(o=>o.s===k),hi=k==='min'||k==='pro'?HISTORIAS():[];
   $('#seg-obras').hidden=!ob.length;
   $('#obras-g').innerHTML=ob.map((o,i)=>`<figure class="ob"><button type="button" data-o="${i}"><img loading="lazy" src="${IMG(o.f[0])}" alt="${esc(o.n)}" width="1200" height="900"></button><figcaption><b>${esc(o.n)}</b><span>${esc(o.l)}</span></figcaption></figure>`).join('');
   $$('#obras-g button').forEach(b=>b.onclick=()=>{const o=ob[b.dataset.o];visor(o.f.map(f=>({src:IMG(f),alt:o.n,ar:'4/3'})),0,b)});
@@ -384,7 +400,10 @@ function histTira(caja,hi){const f=$('.hist-f',caja);caja.hidden=!hi.length;
   f.innerHTML=hi.map((h,i)=>`<button type="button" class="hs" data-h="${i}"><img loading="lazy" src="${IMG(h.f)}" alt="${esc(h.alt)}" width="360" height="640"></button>`).join('');
   $$('.hs',f).forEach(b=>b.onclick=()=>visor(hi.map(h=>({src:IMG(h.f).replace('.webp','-grande.webp'),alt:h.alt,ar:'9/16'})),+b.dataset.h,b));
   f.scrollLeft=0;carrusel(f)}
-histTira($('#home-hist'),HISTORIAS);
+histTira($('#home-hist'),HISTORIAS());
+/* para el panel: cómo viene todo de fábrica y cómo volver a dibujar lo que cambió sin recargar */
+if(!PUB)window.VDL_FABRICA={datos:DT0,seo:SEO0,equipo:EQ0,historias:HIST0};
+function redibujarContenido(){aplicarDatos(lang);drawEquipo();histTira($('#home-hist'),HISTORIAS());const h=here().split('?');if(h[0]==='clientes'){const k=new URLSearchParams(h[1]||'').get('s');if(SEG[k])drawObras(k)}}
 function setClient(k){k=SEG[k]?k:'';const s=SEG[k];$('#seg-det').hidden=!s;$('#seg-tabs').classList.toggle('ab',!!s);$$('#seg-tabs a').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)});
   if(!s){$('#seg-title').innerHTML='<span class="it">Cuatro formas de</span> trabajar juntos';$('#seg-lead').textContent='Del jardín de casa a la obra pública y la exportación. Cada caso tiene su equipo y su forma de presupuestar.';seo(...SEOC[lang==='en'?1:0]);return}
   drawObras(k);$('#seg-title').innerHTML=lang==='en'&&s.te||s.t;$('#seg-lead').textContent=s.l;$('#seg-h').textContent=s.h;$('#seg-p1').textContent=s.p1;$('#seg-p2').textContent=s.p2;$('#seg-cta-t').textContent=s.c;$('#seg-cta').setAttribute('href','#/contacto?s='+k);$('#seg-img').src=IMG(s.img);$('#seg-img').alt=s.h;seo(...(SEOG[k][lang==='en'?1:0]||SEOG[k][0]));
@@ -652,6 +671,6 @@ $$('.yt').forEach(y=>{const a=$('.yt-play',y),c=navigator.connection||{},O='http
  new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else attrs(m.target)}))
    .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
  const setLang=l=>{lang=l==='en'?'en':'es';document.documentElement.lang=lang;store.set('vdl-lang',lang);$$('#lang b').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
-   aplicarContenido(lang);walk(document.body);drawList();const h=here(),pg=h.split('?')[0].split('/')[0];if(cur){const q=fq;if(pg==='especie')showFicha(cur.sl);fq=q;drawFicha()}if(pg==='blog')drawBlog(bl.slug);if(pg==='clientes')setClient(new URLSearchParams(h.split('?')[1]||'').get('s'));if(pg==='catalogo')drawCat();if(SEOT[pg]&&!(pg==='blog'&&bl.slug))seo(...SEOT[pg][lang==='en'?1:0])};
+   aplicarContenido(lang);aplicarDatos(lang);drawEquipo();walk(document.body);drawList();const h=here(),pg=h.split('?')[0].split('/')[0];if(cur){const q=fq;if(pg==='especie')showFicha(cur.sl);fq=q;drawFicha()}if(pg==='blog')drawBlog(bl.slug);if(pg==='clientes')setClient(new URLSearchParams(h.split('?')[1]||'').get('s'));if(pg==='catalogo')drawCat();if(SEOT[pg]&&!(pg==='blog'&&bl.slug))seo(...SEOT[pg][lang==='en'?1:0])};
  $('#lang').onclick=e=>{const b=e.target.closest('b'),l=b?b.dataset.l:lang==='en'?'es':'en';if(!PUB)setLang(l);else if(l!==lang)location.href=toPath('#/'+here(),l)};
  setLang(PUB?lang:new URLSearchParams(location.search).get('lang')||store.get('vdl-lang','es'))}

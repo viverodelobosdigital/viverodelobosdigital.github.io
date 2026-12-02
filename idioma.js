@@ -63,7 +63,7 @@ D: {
 "Tamaños": "Sizes", "Cantidad": "Quantity", "Consultar por WhatsApp": "Enquire via WhatsApp", "Imprimir o guardar en PDF": "Print or save as PDF",
 "Menos": "Less", "Más": "More", "Quitar": "Remove", "A confirmar según stock": "To be confirmed, subject to stock",
 "Estándar · Semi-ejemplar · Ejemplar": "Standard · Semi-specimen · Specimen",
-"Vivero de Lobos · Ficha técnica de especie · viverodelobos.com · Ruta 205 y Turdó, Lobos": "Vivero de Lobos · Plant profile · viverodelobos.com · Route 205 & Turdó, Lobos",
+"Vivero de Lobos · Ficha técnica de especie · viverodelobos.com": "Vivero de Lobos · Plant profile · viverodelobos.com",
 "Producción propia en nuestro vivero de Lobos. Consultanos tamaños, envases y disponibilidad.": "Grown at our nursery in Lobos. Ask us about sizes, containers and availability.", "Consultanos tamaños, envases y disponibilidad.": "Ask us about sizes, containers and availability.",
 "Ficha técnica en preparación": "Plant profile in preparation",
 "Todavía no publicamos la ficha de esta especie. Escribinos y nuestro equipo te pasa porte, cuidados y tamaños disponibles.": "We have not published this profile yet. Write to us and our team will send you size, care and available sizes.",

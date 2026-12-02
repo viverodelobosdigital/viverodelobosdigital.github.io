@@ -1,5 +1,14 @@
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* ---- contenido editable: lo que se cambia desde el panel se guarda en contenido.js y pisa al texto o a la foto de fábrica
+   que lleva la misma clave en data-ed (las claves las pone marcar-contenido.py). Sin cambios guardados no hace nada. ---- */
+const CT=window.CONTENIDO||{};
+function aplicarContenido(l){const T=CT.textos||{},F=CT.fotos||{};
+  for(const k in T){const v=T[k],h=l==='en'&&v.en!=null?v.en:v.es;if(h!=null)$$('[data-ed="'+k+'"]').forEach(e=>{if(e.innerHTML!==h)e.innerHTML=h})}
+  for(const k in F){const v=F[k],alt=l==='en'&&v.alt_en!=null?v.alt_en:v.alt;$$('img[data-ed="'+k+'"]').forEach(e=>{
+    if(v.src)['src','data-src'].forEach(a=>{if(e.getAttribute(a)&&e.getAttribute(a)!==v.src){e.setAttribute(a,v.src);e.removeAttribute('data-movil-src')}});
+    if(alt!=null&&e.getAttribute('alt')!==alt)e.setAttribute('alt',alt)})}}
+aplicarContenido('es');
 const WA={ventas:'5492227520020',comex:'5492227533094'};
 const wa=(k,t)=>'https://wa.me/'+(k==='exp'?WA.comex:WA.ventas)+'?text='+encodeURIComponent(t);
 const CATS=['Árboles','Coníferas','Arbustos','Frutales','Herbáceas','Palmeras','Trepadoras','Bambúes'];
@@ -643,6 +652,6 @@ $$('.yt').forEach(y=>{const a=$('.yt-play',y),c=navigator.connection||{},O='http
  new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else attrs(m.target)}))
    .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
  const setLang=l=>{lang=l==='en'?'en':'es';document.documentElement.lang=lang;store.set('vdl-lang',lang);$$('#lang b').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
-   walk(document.body);drawList();const h=here(),pg=h.split('?')[0].split('/')[0];if(cur){const q=fq;if(pg==='especie')showFicha(cur.sl);fq=q;drawFicha()}if(pg==='blog')drawBlog(bl.slug);if(pg==='clientes')setClient(new URLSearchParams(h.split('?')[1]||'').get('s'));if(pg==='catalogo')drawCat();if(SEOT[pg]&&!(pg==='blog'&&bl.slug))seo(...SEOT[pg][lang==='en'?1:0])};
+   aplicarContenido(lang);walk(document.body);drawList();const h=here(),pg=h.split('?')[0].split('/')[0];if(cur){const q=fq;if(pg==='especie')showFicha(cur.sl);fq=q;drawFicha()}if(pg==='blog')drawBlog(bl.slug);if(pg==='clientes')setClient(new URLSearchParams(h.split('?')[1]||'').get('s'));if(pg==='catalogo')drawCat();if(SEOT[pg]&&!(pg==='blog'&&bl.slug))seo(...SEOT[pg][lang==='en'?1:0])};
  $('#lang').onclick=e=>{const b=e.target.closest('b'),l=b?b.dataset.l:lang==='en'?'es':'en';if(!PUB)setLang(l);else if(l!==lang)location.href=toPath('#/'+here(),l)};
  setLang(PUB?lang:new URLSearchParams(location.search).get('lang')||store.get('vdl-lang','es'))}

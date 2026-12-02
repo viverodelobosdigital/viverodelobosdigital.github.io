@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel del sitio · Vivero de Lobos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Panel de contenido del sitio. Lo sirve panel/servidor.mjs; guarda en contenido.js. */
+@font-face{font-family:"Rawengulk";src:url(../fuentes/rawengulk-light.woff) format("woff");font-weight:300;font-display:swap}
+@font-face{font-family:"Rawengulk";src:url(../fuentes/rawengulk-bold.woff) format("woff");font-weight:700;font-display:swap}
+:root{
+  --bg:#F5EFE4; --surface:#FFFCF7; --soft:#EBE1CE; --ink:#2B2118; --muted:#6E6052; --line:#DDD2BD;
+  --verde:#1F3F27; --salvia:#71A088; --tierra:#7D6856; --arena:#A99F88; --crema:#E0CAA3; --durazno:#EAB889;
+  --display:"Rawengulk",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif; --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--salvia);outline-offset:2px;border-radius:6px}
+.it{font-weight:300}
+
+.app{display:grid;grid-template-columns:196px minmax(380px,460px) 1fr;height:100vh}
+aside{background:var(--verde);color:#F5EFE4;padding:24px 12px 18px;display:flex;flex-direction:column;overflow:auto}
+.marca{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.05;padding:0 10px 20px}
+.marca span{display:block;font-weight:300;font-size:14px;color:var(--crema);margin-top:5px}
+nav small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--salvia);padding:16px 10px 6px}
+nav button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:8px 10px;border-radius:9px;color:#EDE3D0;font-weight:500}
+nav button:hover{background:rgba(255,255,255,.07)}
+nav button.on{background:#F5EFE4;color:var(--verde)}
+nav button i{font-style:normal;font-size:11px;font-weight:600;background:var(--durazno);color:#3A2A14;border-radius:99px;padding:1px 7px}
+aside .pie{margin-top:auto;padding:16px 10px 0;font-size:12.5px;color:var(--arena);display:grid;gap:8px}
+aside .pie a{color:var(--crema)}
+
+.col{display:flex;flex-direction:column;min-width:0;min-height:0;border-right:1px solid var(--line)}
+.barra{display:flex;align-items:center;gap:10px;padding:18px 22px 12px}
+.barra h1{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.1;margin-right:auto}
+.lista{flex:1;overflow:auto;padding:4px 22px 40px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.5;cursor:default}
+.b-pub{background:var(--durazno);color:#3A2A14}
+.b-pub:hover{background:#E3AB77}
+.b-linea{border:1px solid var(--line);background:var(--surface)}
+.b-linea:hover{border-color:var(--arena)}
+.b-verde{background:var(--verde);color:#F5EFE4}
+.b-chico{padding:5px 11px;font-size:13px}
+.sub{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+.mini{font-size:12px;color:var(--tierra);text-decoration:underline;text-underline-offset:3px}
+
+.blq{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:8px;overflow:hidden}
+.blq-c{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 14px}
+.blq-c b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:auto}
+.blq-c small{color:var(--muted);font-size:12.5px;flex:none}
+.blq-c .pt{width:8px;height:8px;border-radius:50%;background:var(--durazno);flex:none}
+.blq.on .blq-c{border-bottom:1px solid var(--line)}
+.campos{padding:12px 14px 6px}
+.cmp{margin-bottom:14px}
+.cmp>header{display:flex;gap:10px;align-items:baseline;font-size:12px;color:var(--muted);margin-bottom:4px}
+.cmp>header span{margin-right:auto}
+.cmp.cambio>header span::after{content:" · cambiado";color:#A8642B}
+.ed{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px;min-height:38px;outline:0;overflow-wrap:anywhere}
+.ed:focus,.cmp input:focus{border-color:var(--salvia);box-shadow:0 0 0 3px rgba(113,160,136,.18);outline:0}
+.ed.tit{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.2}
+.ed a{color:var(--tierra);text-decoration:underline}
+.ed .ar{display:none}
+.en{margin-top:6px;display:none}
+.cmp.cambio .en,.cmp.con-en .en{display:block}
+.cmp:not(.cambio) :is([data-rest],[data-rest-d],[data-rest-g],[data-rest-h],[data-rest-e],[data-rest-ef],[data-rest-com],[data-rest-c]){display:none}
+.cmp.mal input,.cmp.mal textarea{border-color:#C0623A}
+.cmp.mal>header span::after{content:" · falta o no es válido";color:#A8502B}
+.cmp textarea{width:100%;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px;resize:vertical;outline:0;display:block}
+.cmp textarea:focus{border-color:var(--salvia);box-shadow:0 0 0 3px rgba(113,160,136,.18)}
+.sec{font-family:var(--display);font-weight:700;font-size:17px;margin:22px 0 10px}
+.sub+.sec{margin-top:4px}
+.horas{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+.cmp .horas input{width:auto;padding:6px 8px}
+.caja{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px 10px;margin-bottom:10px}
+.caja>header span{font-weight:600;color:var(--ink);font-size:14.5px}
+.rot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:8px 0 4px}
+.rot em{font-style:normal;color:var(--arena)}
+.rot em.pasado{color:#A8502B}
+.serp{font-family:Arial,sans-serif;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-top:10px;overflow-wrap:anywhere}
+.serp small{color:#4d5156;font-size:12px}
+.serp b{display:block;color:#1a0dab;font-size:17px;font-weight:400;line-height:1.3;margin:2px 0}
+.serp p{color:#4d5156;font-size:13px;line-height:1.45}
+.persona{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:start}
+.persona>img{width:84px;height:84px;object-fit:cover;border-radius:10px;background:var(--soft)}
+.persona input{margin-bottom:6px}
+.persona .en{margin:0 0 6px}
+.fila{display:flex;flex-wrap:wrap;gap:4px 12px}
+.acc{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.mas{display:block;width:100%;border:1.5px dashed var(--arena);border-radius:var(--r);padding:14px;color:var(--tierra);font-weight:500;margin-bottom:10px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-bottom:14px}
+.gal button{aspect-ratio:9/16;border-radius:9px;overflow:hidden;background:var(--soft);border:2px solid transparent;padding:0}
+.gal button:hover{border-color:var(--salvia)}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal .mas{margin:0;font-size:13px;border:1.5px dashed var(--arena)}
+.en>span{display:block;font-size:11.5px;color:var(--arena);margin-bottom:3px}
+.en .ed{background:var(--bg);font-size:14px}
+.foto{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.foto img{width:108px;height:74px;object-fit:cover;border-radius:9px;background:var(--soft)}
+.cmp input{width:100%;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+.cmp select{width:100%;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px}
+.cmp select:focus{border-color:var(--salvia);box-shadow:0 0 0 3px rgba(113,160,136,.18);outline:0}
+.cmp .horas input[type=number]{width:86px}
+.usos{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:14px}
+.usos label{display:flex;gap:7px;align-items:center}
+.cmp .usos input{width:auto}
+.busca{display:flex;gap:8px;margin-bottom:10px}
+.busca input,.busca select{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px;min-width:0}
+.busca input{flex:1}
+.busca :is(input,select):focus{border-color:var(--salvia);box-shadow:0 0 0 3px rgba(113,160,136,.18);outline:0}
+.esp{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+.esp:hover{background:var(--surface)}
+.esp b{font-weight:500;font-style:italic}
+.esp small{color:var(--muted);font-size:12.5px;margin-left:auto;text-align:right}
+.esp .pt{width:8px;height:8px;border-radius:50%;background:var(--durazno);flex:none;align-self:center}
+.nomesp{font-size:19px;font-weight:600;font-style:italic;margin:8px 0 14px}
+.gal.ef{margin-bottom:6px}
+.gal.ef button{aspect-ratio:3/4}
+.nota{display:block;font-size:12px;color:var(--muted)}
+.nota-f{display:block;width:100%;text-align:left;padding:11px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:8px}
+.nota-f:hover{border-color:var(--arena)}
+.nota-f b{display:block;font-weight:600}
+.nota-f small{color:var(--muted);font-size:12.5px}
+.nota-f em{font-style:normal;font-size:11px;font-weight:600;background:var(--soft);color:var(--tierra);border-radius:99px;padding:1px 8px;margin-left:8px}
+.herr{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.herr button{padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px;font-weight:500}
+.herr button:hover{border-color:var(--arena)}
+.cuerpo{min-height:200px;max-height:62vh;overflow:auto;line-height:1.55}
+.cuerpo>*+*{margin-top:.8em}
+.cuerpo h2{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.2;margin-top:1.2em}
+.cuerpo ul,.cuerpo ol{padding-left:1.3em}
+.cuerpo table{border-collapse:collapse;font-size:12.5px}
+.cuerpo td,.cuerpo th{border:1px solid var(--line);padding:3px 6px;text-align:left}
+.cuerpo .bl-note{background:var(--soft);border-radius:9px;padding:8px 11px}
+.cuerpo .bl-hint{color:var(--muted);font-size:12.5px}
+.cuerpo .bl-tbl{overflow:auto}
+.marca-b{display:flex;gap:8px;align-items:center;font-size:14px}
+.cmp .marca-b input{width:auto}
+
+.prev{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--soft)}
+.prev-b{display:flex;align-items:center;gap:8px;padding:12px 18px;font-size:13px;color:var(--muted)}
+.prev-b span{margin-right:auto}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:2px}
+.seg button{padding:4px 12px;border-radius:999px;font-size:13px;font-weight:500;color:var(--muted)}
+.seg button.on{background:var(--verde);color:#F5EFE4}
+.marco{flex:1;min-height:0;position:relative;overflow:hidden;margin:0 18px 18px;border-radius:12px;background:#fff;box-shadow:0 1px 0 var(--line)}
+.marco iframe{border:0;position:absolute;top:0;left:0;transform-origin:0 0;background:#fff}
+.marco.cel{background:transparent;box-shadow:none}
+.marco.cel iframe{left:50%;margin-left:-195px;border-radius:22px;box-shadow:0 0 0 8px #2B2118}
+
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.fotos button{border-radius:9px;overflow:hidden;aspect-ratio:4/3;background:var(--soft);border:2px solid transparent;position:relative}
+.fotos button:hover{border-color:var(--salvia)}
+.fotos img{width:100%;height:100%;object-fit:cover}
+.velo{position:fixed;inset:0;background:rgba(43,33,24,.42);z-index:20;display:flex;align-items:center;justify-content:center}
+.modal{background:var(--bg);border-radius:20px;width:min(820px,94vw);max-height:88vh;overflow:auto;padding:22px 24px}
+.modal h2{font-family:var(--display);font-size:22px;margin-bottom:6px}
+.modal header{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.modal header h2{margin:0 auto 0 0}
+.x{width:32px;height:32px;border-radius:50%;background:var(--surface);border:1px solid var(--line);font-size:16px;flex:none}
+.pasos{list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin:12px 0 16px;max-height:280px;overflow:auto}
+.pasos li{padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.pasos li:last-child{border:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#F5EFE4;padding:10px 18px;border-radius:99px;font-size:14px;z-index:40}
+.estado{font-size:12.5px;color:var(--muted)}
+
+@media (max-width:1080px){
+  body{overflow:auto}
+  .app{grid-template-columns:1fr;height:auto}
+  aside{padding:12px 10px}
+  nav{display:flex;gap:4px;overflow:auto}
+  nav small,aside .pie{display:none}
+  nav button{width:auto;white-space:nowrap}
+  .prev{display:none}
+  .col{border:0}
+  .lista{overflow:visible}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="marca">Vivero de Lobos<span>Panel del sitio</span></div>
+    <nav id="nav"></nav>
+    <div class="pie"><span class="estado" id="estado"></span><a href="/index.html" target="_blank" rel="noopener" id="abrir-pc">Abrir el sitio en esta PC</a><a href="#" id="salir" hidden>Salir de este aparato</a><a href="https://viverodelobosdigital.github.io" target="_blank" rel="noopener">Abrir la dirección de prueba</a></div>
+  </aside>
+  <div class="col">
+    <div class="barra"><h1 id="titulo"></h1><button class="btn b-pub" id="b-pub">Publicar</button></div>
+    <div class="lista" id="lista"><p class="sub">Cargando el contenido del sitio…</p></div>
+  </div>
+  <div class="prev">
+    <div class="prev-b"><span id="prev-t">Vista previa: se actualiza mientras escribís</span><div class="seg" id="disp"><button data-d="pc" class="on">Computadora</button><button data-d="cel">Celular</button></div></div>
+    <div class="marco" id="marco"><iframe id="vista" title="Vista previa del sitio"></iframe></div>
+  </div>
+</div>
+<div id="capas"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ZONAS=[['inicio','Inicio','#/'],['ejemplares','Ejemplares','#/ejemplares'],['clientes','Clientes','#/clientes'],['empresa','Empresa','#/empresa'],['contacto','Contacto','#/contacto'],['catalogo','Catálogo','#/catalogo'],['especie','Ficha de especie',''],['blog','Blog','#/blog'],['nota','Nota del blog',''],
+  ['menu','Menú','#/'],['pie','Pie de página','#/'],['general','Botones y avisos','#/']];
+const NOMBRE=Object.fromEntries(ZONAS.map(z=>[z[0],z[1]]));
+const TIPO={H1:'Título',H2:'Título',H3:'Subtítulo',H4:'Subtítulo',P:'Texto',LI:'Ítem de lista',FIGCAPTION:'Pie de foto',SUMMARY:'Pregunta',LABEL:'Etiqueta',BUTTON:'Botón',IMG:'Foto'};
+const PERMITIDAS=new Set(['span','b','i','em','strong','br','a','small','u','sup','sub']);
+const apiLocal=(ruta,o={})=>fetch('/api/'+ruta,{...o,headers:{'X-Panel':'1',...(o.headers||{})}}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'No se pudo completar');return j});
+const sinNbsp=h=>h.replace(/&nbsp;| /g,' ');
+
+let F={},BLOQUES={},EN={},cont={textos:{},fotos:{}},publicado={textos:{},fotos:{}},fotos=[];
+let FAB=null;   /* cómo vienen de fábrica los datos de contacto, los textos de Google, el equipo y las historias (lo dice el propio sitio) */
+const TITV={fotos:'Fotos',contacto:'Contacto y datos',google:'Google',equipo:'Equipo',historias:'Historias de clientes',especies:'Especies',categorias:'Categorías',notas:'Notas del blog'};
+const DAT=[['Dónde estamos',[['dir','Dirección'],['loc','Localidad'],['mapa','Enlace de Google Maps','url']]],
+ ['Horarios',[['hor1','Lunes a viernes, como se lee en el sitio','txt',1],['hor2','Sábados, como se lee en el sitio','txt',1]]],
+ ['Teléfono y mail',[['tel','Teléfono que se muestra'],['wa_ventas','WhatsApp de ventas, adonde llegan las consultas (con código de país, solo números)','wa'],['wa_comex','WhatsApp de comercio exterior','wa'],['mail','Email','mail']]],
+ ['Redes',[['instagram','Instagram','url'],['facebook','Facebook','url'],['linkedin','LinkedIn','url'],['ig_historias','Historias destacadas de Instagram (botón «Ver en Instagram»)','url']]]];
+const DTIPO=Object.fromEntries(DAT.flatMap(g=>g[1].map(f=>[f[0],f[2]||'txt']))),HORAS=['abre_sem','cierra_sem','abre_sab','cierra_sab'];
+const ETQ={dir:'Dirección',loc:'Localidad',mapa:'Enlace de Google Maps',hor1:'Horario de lunes a viernes',hor2:'Horario del sábado',abre_sem:'Horario que lee Google',cierra_sem:'Horario que lee Google',abre_sab:'Horario que lee Google',cierra_sab:'Horario que lee Google',
+  tel:'Teléfono',wa_ventas:'WhatsApp de ventas',wa_comex:'WhatsApp de comercio exterior',mail:'Email',instagram:'Instagram',facebook:'Facebook',linkedin:'LinkedIn',ig_historias:'Historias destacadas de Instagram'};
+const OKD={txt:v=>!!v&&!/[<>]/.test(v),wa:v=>/^\d{8,15}$/.test(v),url:v=>/^https:\/\/[^\s"'<>\\]+$/.test(v),mail:v=>/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(v)};
+const PAGS=[['inicio','Inicio',''],['ejemplares','Ejemplares','ejemplares'],['clientes','Clientes','clientes'],['min','Clientes minoristas','clientes-minoristas'],['pro','Proyectos y desarrollos','proyectos-y-desarrollos'],['ofi','Organismos oficiales','organismos-oficiales'],
+  ['exp','Comercio exterior (página en inglés)','comex'],['empresa','Empresa','empresa'],['contacto','Contacto','contacto'],['blog','Blog','blog']];
+const DONDE={contacto:['#/contacto'],equipo:['#/empresa','.eq'],historias:['#/','#home-hist'],especies:['#/catalogo'],categorias:['#/catalogo?c=0'],notas:['#/blog']};
+/* catálogo: las categorías y los datos de la ficha de una especie. Cada dato: clave, nombre, tipo, opciones y si tiene texto propio en inglés
+   (los demás se traducen solos con el diccionario del sitio; por eso conviene elegir de la lista antes que escribir algo nuevo) */
+const CATN=['Árboles','Coníferas','Arbustos','Frutales','Herbáceas','Palmeras','Trepadoras','Bambúes'],CATEN=['Trees','Conifers','Shrubs','Fruit trees','Perennials','Palms','Climbers','Bamboos'];
+const USOS=['Jardín pequeño','Parque','Maceta / contenedor','Borduras','Seto / cerco','Cortina rompeviento','Jardín rocoso','Alineación','Taludes','Cubresuelo','Vereda','Plaza / espacio público','Borde de agua','Punto focal de otoño'];
+const FE=[['Descripción',[['d','Resumen (también lo muestra Google)','area',0,1],['dl','Descripción completa','area',0,1]]],
+ ['Porte',[['fm','Tipo de planta','sel',['Árbol','Conífera','Arbusto','Frutal','Herbácea','Palmera','Trepadora','Bambú']],['h','Altura adulta','rango'],['cp','Ancho o diámetro de copa','rango'],['fc','Forma de la copa','txt',0,1],
+   ['cr','Crecimiento','sel',['Lento','Medio','Rápido','Muy rápido']],['fo','Follaje','sel',['Perenne','Caducifolio','Semipersistente']]]],
+ ['Sol, riego y frío',[['ex','Exposición','sel',['Sol pleno','Sol pleno o media sombra','Sol pleno, media sombra o sombra','Media sombra','Media sombra o sombra']],['ri','Riego','sel',['Bajo','Medio','Medio-alto','Alto']],
+   ['he','Resistencia a heladas','sel',['Alta','Media','Baja']],['tm','Temperatura mínima','txt'],['z','Zona de rusticidad (USDA)','txt'],['ra','Raíces','txt',0,1]]],
+ ['Floración y follaje',[['fe','Época de floración','lista'],['fv','Floración','lista'],['co','Color en otoño','lista'],['es','Época de esplendor','lista']]],
+ ['Suelo',[['su','Suelo','txt',0,1],['ps','Profundidad de suelo','sel',['Poco profundo','Medio','Profundo']],['hs','Humedad del suelo','sel',['Seco','Seco a fresco','Fresco','Fresco a húmedo','Húmedo, tolera encharcamiento','Se adapta: de seco a húmedo']],
+   ['ph','pH del suelo','sel',['Indiferente','Ligeramente ácido','Ácido','Algo alcalino / calcáreo']],['ca','Suelo calcáreo','sel',['Tolera','Sensible','Evitar']],['sa','Tolerancia a salinidad','sel',['No tolera','Baja','Media','Alta']],['to','Tolerancias','txt',0,1]]],
+ ['Usos',[['ve','Vereda (empezá con «Apto» o «No apto»)','txt',0,1],['us','Usos','usos']]],
+ ['Venta',[['cl','Tamaños que se ofrecen','txt']]]];
+const FEK=Object.fromEntries(FE.flatMap(g=>g[1]).map(x=>[x[0],x]));
+let zona='inicio',abierto=null,vista='paginas',disp='pc',guardando=null,espSel=null,espQ='',espF='',notaSel=null;
+const W=()=>$('#vista').contentWindow;
+
+function aviso(t){$$('.toast').forEach(e=>e.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),3500)}
+function capa(html){const v=document.createElement('div');v.className='velo';v.innerHTML=html;v.addEventListener('mousedown',e=>{if(e.target===v)v.dataset.fuera=1});v.addEventListener('click',e=>{if((e.target===v&&v.dataset.fuera)||e.target.closest('[data-cerrar]'))v.remove()});$('#capas').append(v);return v}
+
+/* ---- lectura del sitio: qué se puede cambiar y cómo está de fábrica ---- */
+async function leerSitio(){
+  const doc=new DOMParser().parseFromString(await fetch(VISTA,{cache:'no-store'}).then(r=>r.text()),'text/html');
+  F={};BLOQUES={};
+  const porZona={};
+  $$('[data-ed]',doc).forEach(e=>{const k=e.dataset.ed,z=k.split('.')[0];(porZona[z]=porZona[z]||[]).push(e);
+    F[k]=e.tagName==='IMG'?{f:1,src:e.getAttribute('src')||e.getAttribute('data-src'),alt:e.getAttribute('alt')||'',z}:{html:e.innerHTML.trim(),tag:e.tagName,btn:/\bbtn\b/.test(e.className),z}});
+  for(const z in porZona){const lista=[],indice=new Map();
+    porZona[z].forEach(e=>{let a=e.matches('h1,h2')?e:null,cab=a;
+      if(!a){a=e.parentElement;while(a&&a!==doc.body&&!a.querySelector('h1[data-ed],h2[data-ed]'))a=a.parentElement;
+        if(a&&a!==doc.body){const hs=$$('h1[data-ed],h2[data-ed]',a).filter(h=>h.dataset.ed.split('.')[0]===z);cab=hs.filter(h=>h.compareDocumentPosition(e)&4).pop()||hs[0]||null}}
+      const id=cab?cab.dataset.ed:z;
+      if(!indice.has(id)){indice.set(id,lista.length);lista.push({id,n:cab?cab.textContent.replace(/\s+/g,' ').trim():NOMBRE[z],k:[]})}
+      lista[indice.get(id)].k.push(e.dataset.ed)});
+    BLOQUES[z]=lista}
+}
+/* la traducción al inglés que hoy muestra el sitio, para que no se pierda al cambiar un texto en español */
+const leerIngles=()=>new Promise(ok=>{const f=document.createElement('iframe');f.style.cssText='position:absolute;width:0;height:0;border:0;visibility:hidden';
+  const fin=()=>{f.remove();ok()};setTimeout(fin,15000);
+  f.onload=()=>{try{$$('[data-ed]',f.contentDocument).forEach(e=>{EN[e.dataset.ed]=e.tagName==='IMG'?e.getAttribute('alt')||'':e.innerHTML.trim()});
+    FAB=JSON.parse(JSON.stringify(f.contentWindow.VDL_FABRICA))}catch(_){}fin()};
+  f.src=VISTA+'?lang=en#/';document.body.append(f)});
+
+/* ---- estado: qué cambió y qué falta publicar ---- */
+/* compara sin mirar el orden de los datos dentro de cada cosa (lo guardado vuelve ordenado de otra manera que lo que se editó) */
+const canon=v=>Array.isArray(v)?'['+v.map(canon).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}':JSON.stringify(v);
+const igual=(a,b)=>canon(a||null)===canon(b||null);
+const pendientes=()=>[...new Set([...Object.keys(cont.textos),...Object.keys(publicado.textos)].filter(k=>!igual(cont.textos[k],publicado.textos[k]))
+  .concat([...Object.keys(cont.fotos),...Object.keys(publicado.fotos)].filter(k=>!igual(cont.fotos[k],publicado.fotos[k])))
+  .concat(['datos','seo','especies','cats'].flatMap(s=>[...Object.keys(cont[s]||{}),...Object.keys(publicado[s]||{})].filter(k=>!igual((cont[s]||{})[k],(publicado[s]||{})[k])).map(k=>'@'+s+'.'+k)))
+  .concat(['equipo','historias'].filter(s=>!igual(cont[s],publicado[s])).map(s=>'@'+s+'.')).concat(pendBlog()))];
+const bloqueDe=k=>(BLOQUES[k.split('.')[0]]||[]).find(b=>b.k.includes(k));
+const rotulo=k=>{if(k[0]==='@'){const i=k.indexOf('.'),s=k.slice(1,i),x=k.slice(i+1);if(s==='especies')return'Especies › '+x;if(s==='cats')return'Categorías › '+CATN[x];if(s==='blog'){const n=notas().find(q=>q.sl===x)||notasDe(publicado).find(q=>q.sl===x);return'Blog › '+(n?n.es.t:'notas')+(x&&!notas().some(q=>q.sl===x)?' (eliminada)':'')}return s==='datos'?'Contacto y datos › '+(ETQ[x.replace(/_en$/,'')]||x)+(/_en$/.test(x)?' (inglés)':''):s==='seo'?'Google › '+(PAGS.find(p=>p[0]===x)||[0,x])[1]:TITV[s]}
+  const b=bloqueDe(k);return NOMBRE[k.split('.')[0]]+(b&&b.n!==NOMBRE[k.split('.')[0]]?' › '+b.n:'')+' › '+tipoDe(k).toLowerCase()};
+const tipoDe=k=>{const f=F[k];if(!f)return'Texto';if(f.f)return'Foto';return f.btn?'Botón':TIPO[f.tag]||(f.tag==='A'?'Enlace':'Texto')};
+function guardar(){$('#estado').textContent='Guardando…';clearTimeout(guardando);
+  guardando=setTimeout(()=>api('contenido',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(cont)})
+    .then(()=>{$('#estado').textContent='Cambios guardados en '+LUGAR}).catch(e=>{$('#estado').textContent='No se pudo guardar';aviso(e.message)}),600);
+  pintarNav()}
+
+/* ---- vista previa: el sitio real, con los cambios aplicados al momento ---- */
+function rutaDe(z){const r=ZONAS.find(x=>x[0]===z)[2];if(r)return r;try{return z==='especie'?'#/especie/'+W().eval('SP.find(s=>s.f&&s.p).sl'):'#/blog/'+W().POSTS[0].sl}catch(_){return'#/'}}
+function mostrarEnVista(k){const w=W();if(!w||!w.aplicarContenido||!w.CONTENIDO)return;
+  w.CONTENIDO.textos=Object.assign({},cont.textos);w.CONTENIDO.fotos=Object.assign({},cont.fotos);
+  if(k&&F[k]&&!F[k].f&&!cont.textos[k])w.CONTENIDO.textos[k]={es:F[k].html};           /* al restaurar, vuelve el texto de fábrica */
+  if(k&&F[k]&&F[k].f&&!cont.fotos[k])w.CONTENIDO.fotos[k]={src:F[k].src,alt:F[k].alt};
+  w.aplicarContenido('es')}
+/* contacto, equipo e historias: el sitio los vuelve a dibujar con lo que hay en el panel */
+function sincronizar(){const w=W();if(!FAB||!w||!w.CONTENIDO||!w.redibujarContenido)return;
+  w.CONTENIDO.datos=Object.assign({},FAB.datos,cont.datos);w.CONTENIDO.equipo=cont.equipo||FAB.equipo;
+  if(cont.historias)w.CONTENIDO.historias=cont.historias;else delete w.CONTENIDO.historias;
+  w.CONTENIDO.especies=cont.especies;w.CONTENIDO.cats=cont.cats;if(cont.blog)w.CONTENIDO.blog=cont.blog;else delete w.CONTENIDO.blog;
+  w.redibujarContenido()}
+function verEn(r,sel){const w=W();if(!w||!w.location)return;if(w.location.hash!==r)w.location.hash=r;
+  if(sel)setTimeout(()=>{const e=w.document.querySelector(sel);e&&e.scrollIntoView({block:'center',behavior:'smooth'})},300)}
+const trad=t=>{try{return W().I18N.D[t]||''}catch(_){return''}};
+function enfocar(k){const w=W();if(!w||!w.document)return;$$('[data-panel-foco]',w.document).forEach(e=>e.removeAttribute('data-panel-foco'));
+  const e=$$('[data-ed="'+k+'"]',w.document).find(x=>x.offsetParent!==null);if(!e)return;e.setAttribute('data-panel-foco','');e.scrollIntoView({block:'center',behavior:'smooth'})}
+function prepararVista(){const w=W(),d=w.document;if(!d||!d.body)return;
+  const st=d.createElement('style');st.textContent='[data-panel-foco]{outline:3px solid #EAB889!important;outline-offset:4px;border-radius:4px}[data-ed]{cursor:pointer}';d.head.append(st);
+  d.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-ed]');if(!el||!F[el.dataset.ed])return;e.preventDefault();e.stopPropagation();abrirCampo(el.dataset.ed)},true);
+  w.addEventListener('hashchange',()=>{const p=(w.location.hash.slice(2).split('?')[0].split('/')[0])||'inicio',z=p==='blog'&&w.location.hash.split('/')[2]?'nota':p;
+    if(vista==='paginas'&&NOMBRE[z]&&z!==zona&&!['menu','pie','general'].includes(zona)){zona=z;abierto=null;pintar()}
+    if(vista==='especies'&&p==='especie'){const sl=(w.location.hash.split('/')[2]||'').split('?')[0],e=(sp()||[]).find(x=>x.sl===sl);if(e&&e.n!==espSel){espSel=e.n;pintar();$('#lista').scrollTop=0}}
+    if(vista==='notas'&&p==='blog'){const sl=(w.location.hash.split('/')[2]||'').split('?')[0];if(sl&&sl!==notaSel&&notas().some(n=>n.sl===sl)){notaSel=sl;pintar();$('#lista').scrollTop=0}}});
+  mostrarEnVista();sincronizar()}
+function escalar(){const m=$('#marco'),f=$('#vista'),an=m.clientWidth,al=m.clientHeight;m.classList.toggle('cel',disp==='cel');
+  if(disp==='cel'){const s=Math.min(1,al/780);f.style.width='390px';f.style.height=al/s+'px';f.style.transform='scale('+s+')';f.style.marginLeft=-195*s+'px'}
+  else{const s=Math.min(1,an/1280);f.style.width=an/s+'px';f.style.height=al/s+'px';f.style.transform='scale('+s+')';f.style.marginLeft=''}}
+function irVista(z){const w=W(),r=rutaDe(z);if(w&&w.location&&w.location.hash!==r)w.location.hash=r}
+
+/* ---- pantallas ---- */
+function limpio(el){const d=el.cloneNode(true);$$('*',d).forEach(n=>{const t=n.tagName.toLowerCase();if(!PERMITIDAS.has(t)){n.replaceWith(...n.childNodes);return}
+  [...n.attributes].forEach(a=>{const ok=(a.name==='class'&&/^[\w\- ]+$/.test(a.value))||(t==='a'&&/^(href|target|rel)$/.test(a.name)&&!/^\s*javascript:/i.test(a.value));if(!ok)n.removeAttribute(a.name)})});
+  return sinNbsp(d.innerHTML).trim()}
+function campoHTML(k){const f=F[k];
+  if(f.f){const c=cont.fotos[k]||{},src=c.src||f.src,alt=c.alt!=null?c.alt:f.alt,cam=!!cont.fotos[k];
+    return `<div class="cmp${cam?' cambio':''}" data-k="${k}"><header><span>Foto</span><button class="mini" data-ver-en>Inglés</button><button class="mini" data-rest>Volver a la original</button></header>
+      <div class="foto"><img src="/${esc(src)}" alt=""><button class="btn b-linea b-chico" data-elegir>Cambiar foto</button></div>
+      <input data-alt value="${esc(alt)}" placeholder="Qué se ve en la foto (lo lee Google)" aria-label="Descripción de la foto">
+      <div class="en"><span>Descripción en inglés</span><input data-alt-en value="${esc(c.alt_en!=null?c.alt_en:EN[k]||'')}"></div></div>`}
+  const c=cont.textos[k],tit=/^H[1-3]$/.test(f.tag);
+  return `<div class="cmp${c?' cambio':''}" data-k="${k}"><header><span>${tipoDe(k)}</span>${tit?'<button class="mini" data-fina>Fina / negrita</button>':''}<button class="mini" data-ver-en>Inglés</button><button class="mini" data-rest>Volver al original</button></header>
+    <div class="ed${tit?' tit':''}" contenteditable data-es>${c?c.es:f.html}</div>
+    <div class="en"><span>En inglés</span><div class="ed" contenteditable data-en>${c?c.en||'':EN[k]||''}</div></div></div>`}
+const dv=k=>cont.datos[k]!=null?cont.datos[k]:FAB.datos[k];
+const equipo=()=>cont.equipo||FAB.equipo,historias=()=>cont.historias||FAB.historias;
+const seoV=(k,l)=>(cont.seo[k]&&cont.seo[k][l])||FAB.seo[k][l==='en'?1:0]||['',''];
+const cuenta=(n,max)=>`<em class="${n>max?'pasado':''}">${n} / ${max}</em>`;
+const leyendo='<p class="sub">Leyendo el sitio…</p>';
+const V={
+ contacto(){if(!FAB)return leyendo;
+  const campo=([k,n,t,en])=>`<div class="cmp${k in cont.datos?' cambio':''}" data-d="${k}"><header><span>${n}</span>${en?'<button class="mini" data-ver-en>Inglés</button>':''}<button class="mini" data-rest-d>Volver al original</button></header>
+    <input data-dv value="${esc(dv(k))}" ${t==='wa'?'inputmode="numeric"':t==='url'?'type="url"':''} aria-label="${esc(n)}">
+    ${en?`<div class="en"><span>En inglés</span><input data-dv-en value="${esc(cont.datos[k+'_en']||(k in cont.datos?'':trad(FAB.datos[k])))}" placeholder="Si queda vacío, en inglés se lee igual que en español"></div>`:''}</div>`;
+  const hi=k=>`<input type="time" data-dh="${k}" value="${esc(dv(k))}" aria-label="${ETQ[k]}">`;
+  return `<p class="sub">Estos datos se repiten en varias partes del sitio. Se cambian acá una sola vez.</p>`+DAT.map(g=>`<h2 class="sec">${g[0]}</h2>${g[1].map(campo).join('')}${g[0]==='Horarios'?
+   `<div class="cmp${HORAS.some(k=>k in cont.datos)?' cambio':''}" data-horas><header><span>Horario que lee Google</span><button class="mini" data-rest-h>Volver al original</button></header>
+    <div class="horas"><span>Lunes a viernes</span>${hi('abre_sem')}<span>a</span>${hi('cierra_sem')}<span>· Sábados</span>${hi('abre_sab')}<span>a</span>${hi('cierra_sab')}</div></div>`:''}`).join('')},
+ google(){if(!FAB)return leyendo;
+  return `<p class="sub">El título y la descripción que muestra Google para cada página. El contador avisa cuando el texto es tan largo que Google lo corta.</p>`+PAGS.map(([k,n,dir])=>{const [t,d]=seoV(k,'es'),[te,de]=seoV(k,'en'),en=k!=='exp';
+   return `<div class="caja cmp${cont.seo[k]?' cambio':''}" data-g="${k}"><header><span>${n}</span>${en?'<button class="mini" data-ver-en>Inglés</button>':''}<button class="mini" data-rest-g>Volver al original</button></header>
+    <div class="rot"><span>Título</span>${cuenta(t.length,60)}</div><input data-gt value="${esc(t)}" aria-label="Título">
+    <div class="rot"><span>Descripción</span>${cuenta(d.length,160)}</div><textarea data-gd rows="3" aria-label="Descripción">${esc(d)}</textarea>
+    <div class="serp"><small>viverodelobos.com${dir?' › '+dir:''}</small><b>${esc(t)}</b><p>${esc(d)}</p></div>
+    ${en?`<div class="en"><div class="rot"><span>Título en inglés</span>${cuenta(te.length,60)}</div><input data-gte value="${esc(te)}" aria-label="Título en inglés">
+     <div class="rot"><span>Descripción en inglés</span>${cuenta(de.length,160)}</div><textarea data-gde rows="3" aria-label="Descripción en inglés">${esc(de)}</textarea></div>`:''}</div>`}).join('')},
+ equipo(){if(!FAB)return leyendo;const l=equipo();
+  return `<p class="sub">Las personas que aparecen en la página Empresa, en este orden.</p>`+l.map((p,i)=>`<div class="caja cmp persona" data-i="${i}"><img src="/${esc(p.f)}" alt="">
+    <div><input data-pn value="${esc(p.n)}" aria-label="Nombre" placeholder="Nombre"><input data-pc value="${esc(p.c)}" aria-label="Cargo" placeholder="Cargo">
+     <div class="en"><span>Cargo en inglés</span><input data-pce value="${esc(p.c_en||trad(p.c))}" placeholder="Si queda vacío, se lee igual que en español"></div>
+     <div class="fila"><button class="mini" data-pf>Cambiar foto</button><button class="mini" data-ver-en>Inglés</button>${i?'<button class="mini" data-pm="-1">Subir</button>':''}${i<l.length-1?'<button class="mini" data-pm="1">Bajar</button>':''}<button class="mini" data-pq>Quitar</button></div></div></div>`).join('')+
+   `<button class="mas" data-pa>+ Agregar persona</button>${cont.equipo?'<button class="mini" data-rest-s="equipo">Volver al equipo original</button>':''}`},
+ historias(){if(!FAB)return leyendo;const l=historias();
+  return `<p class="sub">Las capturas que comparten los clientes. Se ven en el inicio y en Clientes; la primera de acá es la primera del sitio. Tocá una para moverla, describirla o quitarla.</p>
+   <div class="gal"><button class="mas" data-ha>+ Agregar historia</button>${l.map((h,i)=>`<button data-hi="${i}" title="${esc(h.alt)}"><img loading="lazy" src="/${esc(h.f)}" alt=""></button>`).join('')}</div>
+   ${cont.historias?'<button class="mini" data-rest-s="historias">Volver a las historias originales</button>':''}`},
+ notas(){if(!FAB)return leyendo;const n=notaS();if(n)return editorNota(n);
+  return `<p class="sub">Las notas del blog, de la más nueva a la más vieja. Las que están en borrador no se publican.</p><button class="mas" data-nn>+ Nueva nota</button>`+
+   notas().map(x=>`<button class="nota-f" data-nota="${esc(x.sl)}"><b>${esc(x.es.t)}</b><small>${TIPON[x.c]||''}${x.f?' · '+MESC[+x.f.slice(5)-1]+' '+x.f.slice(0,4):''}</small>${x.borrador?'<em>Borrador</em>':''}</button>`).join('')+
+   (cont.blog?'<button class="mini" data-rest-s="blog">Volver al blog original</button>':'')},
+ especies(){if(!sp())return leyendo;const s=espS();if(s)return editorEsp(s);
+  return `<p class="sub">Elegí una especie para cambiar su nombre común, sus fotos o su ficha. Las especies se agregan y se quitan con la lista de precios.</p>
+   <div class="busca"><input id="esp-q" type="search" placeholder="Buscar por nombre científico o común" value="${esc(espQ)}" aria-label="Buscar especie">
+    <select id="esp-f" aria-label="Filtrar"><option value="">Todas</option><option value="c"${espF==='c'?' selected':''}>Con cambios</option><option value="f"${espF==='f'?' selected':''}>Sin foto</option>${CATN.map((n,i)=>`<option value="${i}"${espF===String(i)?' selected':''}>${n}</option>`).join('')}</select></div>
+   <div id="esp-l">${listaEsp()}</div>`},
+ categorias(){if(!FAB||!FAB.cats)return leyendo;
+  return `<p class="sub">El encabezado de cada categoría del catálogo. Donde dice {n}, el sitio pone la cantidad de especies. La presentación es también la descripción que muestra Google.</p>`+CATN.map((n,i)=>{const [a,ae,t,te]=catV(i);
+   return `<div class="caja cmp${cont.cats[i]?' cambio':''}" data-c="${i}"><header><span>${n}</span><button class="mini" data-ver-en>Inglés</button><button class="mini" data-rest-c>Volver al original</button></header>
+    <div class="rot"><span>Título: «${n}» y a continuación</span></div><input data-ca value="${esc(a)}" aria-label="Título de ${n}">
+    <div class="rot"><span>Presentación</span></div><textarea data-cp rows="4" aria-label="Presentación de ${n}">${esc(t)}</textarea>
+    <div class="en"><div class="rot"><span>Título en inglés: «${CATEN[i]}» y a continuación</span></div><input data-cae value="${esc(ae)}" aria-label="Título en inglés">
+     <div class="rot"><span>Presentación en inglés</span></div><textarea data-cpe rows="4" aria-label="Presentación en inglés">${esc(te)}</textarea></div></div>`}).join('')},
+ paginas(){const bs=BLOQUES[zona]||[],pend=new Set(pendientes());
+  return `<p class="sub">Tocá un bloque para cambiar sus textos y fotos, o tocá directamente un texto en la vista previa.</p>`+
+   (bs.length?bs.map((b,i)=>`<div class="blq${abierto===b.id?' on':''}"><button class="blq-c" data-abrir="${esc(b.id)}">${b.k.some(k=>pend.has(k))?'<span class="pt" title="Con cambios sin publicar"></span>':''}<b>${esc(b.n)}</b><small>${b.k.length} ${b.k.length===1?'dato':'datos'}</small></button>
+    ${abierto===b.id?`<div class="campos">${b.k.map(campoHTML).join('')}</div>`:''}</div>`).join(''):'<p class="sub">Esta página se arma sola con los datos del catálogo o del blog.</p>')},
+ fotos(){return `<p class="sub">Las fotos del sitio, de la más nueva a la más vieja. Al subir una, el panel la achica y la convierte para que la página no se ponga lenta.</p>
+   <p style="margin-bottom:14px"><button class="btn b-verde" data-subir>Subir una foto</button></p><div class="fotos">${fotos.map(f=>`<button title="${esc(f)}" data-ver="${esc(f)}"><img loading="lazy" src="/img/${esc(f)}" alt=""></button>`).join('')}</div>`}
+};
+function pintarNav(){const pend=pendientes(),porZ={};pend.forEach(k=>{const z=k.split('.')[0];porZ[z]=(porZ[z]||0)+1});
+  $('#nav').innerHTML='<small>Páginas</small>'+ZONAS.slice(0,9).filter(z=>(BLOQUES[z[0]]||[]).length).map(z=>`<button data-z="${z[0]}" class="${vista==='paginas'&&zona===z[0]?'on':''}">${z[1]}${porZ[z[0]]?`<i>${porZ[z[0]]}</i>`:''}</button>`).join('')+
+   '<small>En todo el sitio</small>'+ZONAS.slice(9).filter(z=>(BLOQUES[z[0]]||[]).length).map(z=>`<button data-z="${z[0]}" class="${vista==='paginas'&&zona===z[0]?'on':''}">${z[1]}${porZ[z[0]]?`<i>${porZ[z[0]]}</i>`:''}</button>`).join('')+
+   [['Catálogo y blog',[['especies','Especies','@especies'],['categorias','Categorías','@cats'],['notas','Notas del blog','@blog']]],['Datos',[['contacto','Contacto y datos','@datos'],['google','Google','@seo'],['equipo','Equipo','@equipo'],['historias','Historias','@historias']]]]
+    .map(g=>'<small>'+g[0]+'</small>'+g[1].map(v=>`<button data-v="${v[0]}" class="${vista===v[0]?'on':''}">${v[1]}${porZ[v[2]]?`<i>${porZ[v[2]]}</i>`:''}</button>`).join('')).join('')+
+   `<small>Archivos</small><button data-v="fotos" class="${vista==='fotos'?'on':''}">Fotos</button>`;
+  const b=$('#b-pub');b.textContent=pend.length?`Publicar ${pend.length} ${pend.length===1?'cambio':'cambios'}`:'Publicar';}
+function pintar(){const y=$('#lista').scrollTop;$('#titulo').textContent=TITV[vista]||NOMBRE[zona];$('#lista').innerHTML=V[vista]();$('#lista').scrollTop=y;pintarNav()}
+function abrirCampo(k){const b=bloqueDe(k);if(!b)return;vista='paginas';zona=k.split('.')[0];abierto=b.id;pintar();
+  const c=$(`.cmp[data-k="${k}"]`);if(c){c.scrollIntoView({block:'center'});const e=$('[data-es],[data-alt]',c);e&&e.focus()}enfocar(k)}
+
+/* ---- cambios ---- */
+const DECO=/(?:\s*<span class="[\w -]+"><\/span>)+$/; /* adornos del final (la flecha de los botones): no se pierden aunque se borre todo el texto */
+function cambioTexto(c){const k=c.dataset.k,f=F[k],deco=(f.html.match(DECO)||[''])[0],enEl=$('[data-en]',c);let es=limpio($('[data-es]',c));
+  if(deco&&!DECO.test(es))es=es+deco;
+  const en=limpio(enEl);
+  if(sinNbsp(es)===sinNbsp(f.html)&&sinNbsp(en)===sinNbsp(EN[k]||'')){delete cont.textos[k]}
+  else{const o={es};if(en)o.en=en;cont.textos[k]=o}
+  c.classList.toggle('cambio',!!cont.textos[k]);mostrarEnVista(k);guardar()}
+function cambioFoto(c,datos){const k=c.dataset.k,f=F[k],o=Object.assign({},cont.fotos[k],datos);
+  if(o.alt_en==null&&EN[k])o.alt_en=EN[k];                                              /* el inglés de hoy no se pierde */
+  if((!o.src||o.src===f.src)&&(o.alt==null||o.alt===f.alt)&&(o.alt_en==null||o.alt_en===(EN[k]||''))){delete cont.fotos[k]}else{if(o.src===f.src)delete o.src;cont.fotos[k]=o}
+  c.classList.toggle('cambio',!!cont.fotos[k]);mostrarEnVista(k);guardar()}
+/* datos de contacto */
+function cambioDato(c){const k=c.dataset.d,e=$('[data-dv-en]',c),t=DTIPO[k];let v=$('[data-dv]',c).value.trim();if(t==='wa')v=v.replace(/\D/g,'');
+  const en=e?e.value.trim():'',ok=OKD[t](v)&&!/[<>]/.test(en);c.classList.toggle('mal',!ok);if(!ok)return;
+  if(v===FAB.datos[k]&&(!en||en===trad(v))){delete cont.datos[k];delete cont.datos[k+'_en']}else{cont.datos[k]=v;if(en)cont.datos[k+'_en']=en;else delete cont.datos[k+'_en']}
+  c.classList.toggle('cambio',k in cont.datos);sincronizar();guardar()}
+function cambioHora(i){const k=i.dataset.dh,v=i.value;if(!/^\d\d:\d\d$/.test(v))return;if(v===FAB.datos[k])delete cont.datos[k];else cont.datos[k]=v;
+  i.closest('.cmp').classList.toggle('cambio',HORAS.some(x=>x in cont.datos));guardar()}
+/* textos de Google */
+function cambioSeo(c){const k=c.dataset.g,val=q=>{const e=$(q,c);return e?e.value.replace(/\s+/g,' ').trim():''},es=[val('[data-gt]'),val('[data-gd]')],en=[val('[data-gte]'),val('[data-gde]')],hayEn=k!=='exp';
+  const cs=$$('.rot em',c),lim=[60,160,60,160];[...es,...en].forEach((t,i)=>{if(cs[i]){cs[i].textContent=t.length+' / '+lim[i];cs[i].className=t.length>lim[i]?'pasado':''}});
+  $('.serp b',c).textContent=es[0];$('.serp p',c).textContent=es[1];
+  const ok=es.every(t=>t&&!/[<>]/.test(t))&&(!hayEn||en.every(t=>t&&!/[<>]/.test(t)));c.classList.toggle('mal',!ok);if(!ok)return;
+  const o={};if(!igual(es,FAB.seo[k][0]))o.es=es;if(hayEn&&!igual(en,FAB.seo[k][1]))o.en=en;
+  if(Object.keys(o).length)cont.seo[k]=o;else delete cont.seo[k];
+  c.classList.toggle('cambio',!!cont.seo[k]);guardar()}
+/* equipo e historias: se guardan como listas enteras; si quedan igual que de fábrica, no se guarda nada */
+function setEquipo(l){if(igual(l,FAB.equipo))delete cont.equipo;else cont.equipo=l;sincronizar();guardar()}
+function setHistorias(l){if(igual(l,FAB.historias))delete cont.historias;else cont.historias=l;sincronizar();guardar()}
+function cambioPersona(c){const i=+c.dataset.i,n=$('[data-pn]',c).value.trim(),cg=$('[data-pc]',c).value.trim(),ce=$('[data-pce]',c).value.trim(),ok=n&&cg&&!/[<>]/.test(n+cg+ce);
+  c.classList.toggle('mal',!ok);if(!ok)return aviso('Cada persona necesita nombre y cargo.');
+  const l=equipo().map(x=>({...x})),o={f:l[i].f,n,c:cg};if(ce&&ce!==trad(cg))o.c_en=ce;l[i]=o;setEquipo(l)}
+function nuevaPersona(){let f='';const v=capa(`<div class="modal" style="width:min(440px,94vw)"><header><h2>Agregar persona</h2><button class="x" data-cerrar aria-label="Cerrar">×</button></header>
+   <div class="foto"><img id="np-i" alt=""><button class="btn b-linea b-chico" id="np-f">Elegir foto</button></div>
+   <div class="cmp"><header><span>Nombre</span></header><input id="np-n"></div><div class="cmp"><header><span>Cargo</span></header><input id="np-c"></div>
+   <div class="acc"><button class="btn b-linea" data-cerrar>Cancelar</button><button class="btn b-verde" id="np-ok">Agregar</button></div></div>`);
+  $('#np-f',v).onclick=()=>elegirFoto(src=>{f=src;$('#np-i',v).src='/'+src},{w:600,h:600});
+  $('#np-ok',v).onclick=()=>{const n=$('#np-n',v).value.trim(),c=$('#np-c',v).value.trim();if(!f||!n||!c||/[<>]/.test(n+c))return aviso('Faltan la foto, el nombre o el cargo.');
+    setEquipo([...equipo().map(x=>({...x})),{f,n,c}]);v.remove();pintar();verEn(...DONDE.equipo)}}
+function verHistoria(i){const l=historias(),h=l[i];if(!h)return;
+  const v=capa(`<div class="modal" style="width:min(420px,94vw)"><header><h2>Historia ${i+1} de ${l.length}</h2><button class="x" data-cerrar aria-label="Cerrar">×</button></header>
+   <img src="/${esc(h.f.replace(/\.webp$/,'-grande.webp'))}" alt="" style="height:min(50vh,440px);margin:0 auto 12px;border-radius:12px">
+   <div class="cmp"><header><span>Qué se ve en la captura (lo lee Google)</span></header><input id="h-alt" value="${esc(h.alt)}"></div>
+   <div class="acc"><button class="btn b-linea b-chico" data-hm="-1"${i?'':' disabled'}>Mover antes</button><button class="btn b-linea b-chico" data-hm="1"${i<l.length-1?'':' disabled'}>Mover después</button><button class="btn b-linea b-chico" data-hq>Quitar</button><button class="btn b-verde b-chico" data-cerrar>Listo</button></div></div>`);
+  $('#h-alt',v).oninput=e=>{const t=e.target.value.trim();if(!t||/[<>]/.test(t))return;const n=historias().map(x=>({...x}));n[i].alt=t;setHistorias(n)};
+  v.addEventListener('click',e=>{const m=e.target.closest('[data-hm]');
+    if(m){const j=i+ +m.dataset.hm,n=historias().map(x=>({...x}));if(j<0||j>=n.length)return;[n[i],n[j]]=[n[j],n[i]];setHistorias(n);v.remove();pintar();verHistoria(j)}
+    else if(e.target.closest('[data-hq]')){setHistorias(historias().filter((_,x)=>x!==i).map(x=>({...x})));v.remove();pintar()}})}
+function nuevaHistoria(){const i=document.createElement('input');i.type='file';i.accept='image/*';
+  i.onchange=async()=>{const a=i.files[0];if(!a)return;let bmp;try{bmp=await createImageBitmap(a)}catch(_){return aviso('No se pudo leer esa imagen.')}
+    const aWebp=cv=>new Promise(r=>cv.toBlob(r,'image/webp',.82)),grande=await aWebp(recortar(bmp,{w:720,h:1280})),chica=await aWebp(recortar(bmp,{w:360,h:640}));
+    if(!grande||!chica)return aviso('Este navegador no pudo convertir la foto.');
+    const v=capa(`<div class="modal" style="width:min(400px,94vw)"><h2>Agregar historia</h2><img src="${URL.createObjectURL(grande)}" alt="" style="height:min(46vh,400px);margin:8px auto 14px;border-radius:12px">
+      <div class="cmp"><header><span>¿Qué se ve en la captura? (lo lee Google)</span></header><input id="nh-alt" placeholder="Por ejemplo: Olivo recién plantado frente a una casa"></div>
+      <div class="acc"><button class="btn b-linea" data-cerrar>Cancelar</button><button class="btn b-verde" id="nh-ok">Agregar</button></div></div>`);
+    $('#nh-ok',v).onclick=async e=>{const alt=$('#nh-alt',v).value.trim();if(!alt||/[<>]/.test(alt))return aviso('Contá en pocas palabras qué se ve.');e.target.disabled=true;
+      const base='historia-cliente-'+String(1+Math.max(0,...fotos.map(f=>+(f.match(/^historia-cliente-(\d+)/)||[])[1]||0))).padStart(2,'0'),sube=(n,b)=>api('foto?nombre='+n,{method:'POST',headers:{'Content-Type':'image/webp'},body:b});
+      try{const g=await sube(base+'-grande',grande),c=await sube(base,chica);if(c.src!=='img/'+base+'.webp'||g.src!=='img/'+base+'-grande.webp')throw new Error('No se pudo guardar la captura con su nombre.');
+        fotos.unshift(base+'.webp',base+'-grande.webp');setHistorias([{f:c.src,alt},...historias().map(x=>({...x}))]);v.remove();pintar();verEn(...DONDE.historias)}catch(er){e.target.disabled=false;aviso(er.message)}}};
+  i.click()}
+/* especies: el panel las lee del sitio de la vista previa (SP), que guarda cómo viene cada una de fábrica (com0, f0, p0) */
+const nrm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const sp=()=>{try{return W().eval('SP')}catch(_){return null}};
+const espS=()=>espSel?(sp()||[]).find(x=>x.n===espSel):null;
+const enFab=n=>{try{return W().FICHAS_EN[n]||{}}catch(_){return{}}};
+const comFab=e=>(e.f0&&e.f0.nc)||e.com0||'';
+const fotosFab=e=>{const f=e.p0;return f?[f.g[0],...(f.d||[]),...f.g.slice(1)]:[]};
+const fotosEsp=e=>{const o=cont.especies[e.n];return o&&o.p?o.p.g.slice():fotosFab(e)};
+const valores=k=>[...new Set(sp().map(e=>e.f0&&e.f0[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
+function limpiarEsp(n){const o=cont.especies[n];if(!o)return;['f','en'].forEach(k=>{if(o[k]&&!Object.keys(o[k]).length)delete o[k]});if(!Object.keys(o).length)delete cont.especies[n]}
+function verEsp(n){const w=W();if(!w||!w.CONTENIDO||!w.redibujarEspecie)return;w.CONTENIDO.especies=cont.especies;w.redibujarEspecie(n)}
+function listaEsp(){const q=nrm(espQ.trim()),ch=cont.especies,r=sp().filter(e=>(!q||nrm(e.n+' '+e.com).includes(q))&&(espF===''||(espF==='c'?!!ch[e.n]:espF==='f'?!e.p:e.c==espF))).sort((a,b)=>!!ch[b.n]-!!ch[a.n]);
+  return `<p class="sub">${r.length} ${r.length===1?'especie':'especies'}</p>`+r.map(e=>`<button class="esp" data-esp="${esc(e.n)}">${ch[e.n]?'<span class="pt" title="Con cambios"></span>':''}<b>${esc(e.sci)}</b><small>${esc(e.com||CATN[e.c])}</small></button>`).join('')}
+function editorEsp(e){const o=cont.especies[e.n]||{},l=fotosEsp(e),enF=enFab(e.n),f0=e.f0||{};
+  const campo=([k,n,t,ops,en])=>{const cam=(o.f&&k in o.f)||(o.en&&k in o.en),v=o.f&&k in o.f?o.f[k]:f0[k],ev=o.en&&k in o.en?o.en[k]:enF[k]||'';let ctl;
+    if(t==='area')ctl=`<textarea data-ev rows="${k==='dl'?8:3}" aria-label="${esc(n)}">${esc(v||'')}</textarea>`;
+    else if(t==='sel'){const ls=v&&!ops.includes(v)?[...ops,v]:ops;ctl=`<select data-ev aria-label="${esc(n)}"><option value="">Sin dato</option>${ls.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select>`}
+    else if(t==='rango')ctl=`<div class="horas"><span>De</span><input type="number" data-e1 min="0" max="150" step="0.1" value="${v?v[0]:''}" aria-label="${esc(n)}: mínimo"><span>a</span><input type="number" data-e2 min="0" max="150" step="0.1" value="${v?v[1]:''}" aria-label="${esc(n)}: máximo"><span>metros</span></div>`;
+    else if(t==='usos'){const u=v||[];ctl=`<div class="usos">${[...new Set([...USOS,...u])].map(x=>`<label><input type="checkbox" data-eu value="${esc(x)}"${u.includes(x)?' checked':''}>${esc(x)}</label>`).join('')}</div>`}
+    else ctl=`<input data-ev value="${esc(v||'')}"${t==='lista'?` list="dl-${k}"`:''} aria-label="${esc(n)}">`;
+    return `<div class="cmp${cam?' cambio':''}" data-e="${k}"><header><span>${n}</span>${en?'<button class="mini" data-ver-en>Inglés</button>':''}<button class="mini" data-rest-e>Volver al original</button></header>${ctl}
+      ${en?`<div class="en"><span>En inglés</span>${t==='area'?`<textarea data-en-v rows="${k==='dl'?8:3}" aria-label="${esc(n)} en inglés">${esc(ev)}</textarea>`:`<input data-en-v value="${esc(ev)}" aria-label="${esc(n)} en inglés">`}</div>`:''}</div>`};
+  return `<button class="mini" data-esp-volver>‹ Todas las especies</button><p class="nomesp">${esc(e.sci)}</p>${e.f0?'':'<p class="sub">Esta especie todavía no tiene ficha. Con lo que cargues acá, el sitio la arma.</p>'}
+   <div class="cmp${'com' in o?' cambio':''}" data-ecom><header><span>Nombre común</span><button class="mini" data-rest-com>Volver al original</button></header><input data-ev value="${esc('com' in o?o.com:comFab(e))}" aria-label="Nombre común"></div>
+   <div class="cmp${o.p?' cambio':''}" data-efotos><header><span>Fotos</span><button class="mini" data-rest-ef>Volver a las originales</button></header>
+    <div class="gal ef">${l.map((u,i)=>`<button data-efi="${i}" title="${i?'':'Foto principal'}"><img loading="lazy" src="/${esc(u)}" alt=""></button>`).join('')}${l.length<3?'<button class="mas" data-efa>+ Agregar foto</button>':''}</div>
+    <small class="nota">La primera es la principal y va también en la tarjeta del catálogo. La ficha muestra hasta tres. Tocá una para moverla o quitarla.</small></div>`+
+   FE.map(g=>`<h2 class="sec">${g[0]}</h2>${g[1].map(campo).join('')}`).join('')+
+   ['fe','fv','co','es'].map(k=>`<datalist id="dl-${k}">${valores(k).map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`).join('')+
+   (cont.especies[e.n]?'<p style="margin-top:18px"><button class="mini" data-rest-esp>Volver toda la especie al original</button></p>':'')}
+function cambioEsp(c){const e=espS();if(!e)return;const k=c.dataset.e,t=FEK[k][2],en=FEK[k][4],f0=e.f0||{},lim=x=>x.replace(/\s+/g,' ').trim();let v,base;
+  if(t==='rango'){const a=$('[data-e1]',c).value,b=$('[data-e2]',c).value;base=f0[k]||null;
+    if(a===''&&b==='')v=null;else{const x=+(a===''?b:a),y=+(b===''?a:b);if(!(x>0&&y>=x&&y<=150))return c.classList.add('mal');v=[x,y]}}
+  else if(t==='usos'){v=$$('[data-eu]:checked',c).map(i=>i.value);base=f0[k]||[]}
+  else{v=lim($('[data-ev]',c).value);base=f0[k]||'';if(/[<>]/.test(v))return c.classList.add('mal')}
+  const ee=$('[data-en-v]',c),ev=ee?lim(ee.value):'';if(/[<>]/.test(ev))return c.classList.add('mal');
+  c.classList.remove('mal');
+  const o=cont.especies[e.n]=cont.especies[e.n]||{};o.f=o.f||{};
+  if(t==='usos'?igual([...v].sort(),[...base].sort()):igual(v,base))delete o.f[k];else o.f[k]=v;
+  if(en){o.en=o.en||{};if(ev===(enFab(e.n)[k]||''))delete o.en[k];else o.en[k]=ev}
+  const cam=k in o.f||!!(o.en&&k in o.en);limpiarEsp(e.n);c.classList.toggle('cambio',cam);verEsp(e.n);guardar()}
+function cambioCom(c){const e=espS();if(!e)return;const v=$('[data-ev]',c).value.replace(/\s+/g,' ').trim();if(/[<>]/.test(v))return c.classList.add('mal');c.classList.remove('mal');
+  const o=cont.especies[e.n]=cont.especies[e.n]||{};if(v===comFab(e))delete o.com;else o.com=v;const cam='com' in o;limpiarEsp(e.n);c.classList.toggle('cambio',cam);verEsp(e.n);guardar()}
+function quitarEsp(parte,k){const o=cont.especies[espSel];if(o){if(parte==='todo')delete cont.especies[espSel];else if(parte==='dato'){o.f&&delete o.f[k];o.en&&delete o.en[k]}else delete o[parte];limpiarEsp(espSel)}verEsp(espSel);guardar();pintar()}
+/* fotos de una especie: la lista entera en el orden en que se ven; de la principal se arma además la foto chica de la tarjeta (480 × 640) */
+const existe=u=>GH?Promise.resolve(GHS.archivos.has(u.slice(1))):new Promise(r=>{const i=new Image;i.onload=()=>r(true);i.onerror=()=>r(false);i.src=u});
+async function miniDe(src){const base=src.split('/').pop().replace(/\.\w+$/,'').slice(0,56)+'-m';
+  for(const m of[src.replace(/\.\w+$/,'-m.webp'),'img/'+base+'.webp'])if(await existe('/'+m))return m;   /* ya hecha: junto a la foto, o subida antes por el panel */
+  const bmp=await createImageBitmap(await traerFoto(src)),b=await new Promise(r=>recortar(bmp,{w:480,h:640}).toBlob(r,'image/webp',.8));
+  return(await api('foto?nombre='+encodeURIComponent(base),{method:'POST',headers:{'Content-Type':'image/webp'},body:b})).src}
+async function setFotosEsp(e,l){const fab=fotosFab(e),o=cont.especies[e.n]=cont.especies[e.n]||{};
+  if(igual(l,fab))delete o.p;else if(!l.length)o.p={g:[]};
+  else{let t;try{t=e.p0&&l[0]===fab[0]?e.p0.t:await miniDe(l[0])}catch(_){t=l[0]}
+    o.p={t,g:l};if(e.p0&&e.p0.o&&l[0]===fab[0])o.p.o=e.p0.o}
+  limpiarEsp(e.n);verEsp(e.n);guardar();pintar()}
+function verFotoEsp(i){const e=espS();if(!e)return;const l=fotosEsp(e);if(!l[i])return;
+  const v=capa(`<div class="modal" style="width:min(420px,94vw)"><header><h2>Foto ${i+1} de ${l.length}${i?'':' · principal'}</h2><button class="x" data-cerrar aria-label="Cerrar">×</button></header>
+   <img src="/${esc(l[i])}" alt="" style="max-height:min(50vh,440px);margin:0 auto 12px;border-radius:12px">
+   <div class="acc"><button class="btn b-linea b-chico" data-fm="-1"${i?'':' disabled'}>Mover antes</button><button class="btn b-linea b-chico" data-fm="1"${i<l.length-1?'':' disabled'}>Mover después</button><button class="btn b-linea b-chico" data-fq>Quitar</button><button class="btn b-verde b-chico" data-cerrar>Listo</button></div></div>`);
+  v.addEventListener('click',ev=>{const m=ev.target.closest('[data-fm]');
+    if(m){const j=i+ +m.dataset.fm;if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];v.remove();setFotosEsp(e,l)}
+    else if(ev.target.closest('[data-fq]')){l.splice(i,1);v.remove();setFotosEsp(e,l)}})}
+/* ---- blog: se guarda la lista entera de notas; si queda igual que la de fábrica, no se guarda nada ---- */
+const TIPON={noticias:'Noticia',guias:'Guía',tutoriales:'Tutorial'},MESC=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const lim=x=>x.replace(/\s+/g,' ').trim();
+const notasDe=c=>c.blog||(FAB&&FAB.blog)||[];
+const notas=()=>notasDe(cont);
+const notaS=()=>notaSel?notas().find(n=>n.sl===notaSel):null;
+function pendBlog(){if(igual(cont.blog,publicado.blog))return[];const a=notas(),b=notasDe(publicado),A=Object.fromEntries(a.map(n=>[n.sl,n])),B=Object.fromEntries(b.map(n=>[n.sl,n]));
+  const r=[...new Set([...a,...b].map(n=>n.sl))].filter(k=>!igual(A[k],B[k])).map(k=>'@blog.'+k);return r.length?r:['@blog.']}
+function verBlog(){const w=W();if(!w||!w.CONTENIDO||!w.redibujarBlog)return;if(cont.blog)w.CONTENIDO.blog=cont.blog;else delete w.CONTENIDO.blog;w.redibujarBlog()}
+function setNotas(l){if(igual(l,FAB.blog))delete cont.blog;else cont.blog=l;verBlog();guardar()}
+function cambiarNota(sl,fn){const l=JSON.parse(JSON.stringify(notas())),n=l.find(x=>x.sl===sl);if(!n)return;fn(n);setNotas(l)}
+const ponerEn=(x,e)=>{if(!e.t&&!e.x&&!e.b)delete x.en;else x.en=e};
+/* el texto de una nota: solo las etiquetas y los enlaces que el sitio usa en el blog (lo mismo que acepta el servidor) */
+const BLOQ=new Set(['p','h2','h3','ul','ol','li','b','strong','i','em','br','a','table','thead','tbody','tr','th','td','div']),CLASES=new Set(['bl-note','bl-hint','bl-tbl','g']),ENLACE=/^(https?:\/\/|mailto:|tel:|#\/)[^"<>\s]*$/;
+function sanear(raiz){const d=raiz.cloneNode(true);
+  $$('script,style,iframe,object,embed,link,meta,img,svg,form,input,button,textarea,select',d).forEach(n=>n.remove());
+  $$('*',d).forEach(n=>{const t=n.tagName.toLowerCase();
+    if(t==='div'&&!n.classList.contains('bl-tbl')){const q=document.createElement(n.querySelector('p,h2,h3,ul,ol,table,div')?'section':'p');q.append(...n.childNodes);n.replaceWith(q);if(q.tagName==='SECTION')q.replaceWith(...q.childNodes);return}
+    if(!BLOQ.has(t)||(t==='a'&&!ENLACE.test(n.getAttribute('href')||''))){n.replaceWith(...n.childNodes);return}
+    [...n.attributes].forEach(a=>{const ok=(a.name==='class'&&CLASES.has(a.value))||(t==='a'&&a.name==='href')||((t==='td'||t==='th')&&/^(col|row)span$/.test(a.name)&&/^\d{1,2}$/.test(a.value));if(!ok)n.removeAttribute(a.name)})});
+  let p=null;[...d.childNodes].forEach(n=>{if(n.nodeType===1&&/^(P|H2|H3|UL|OL|TABLE|DIV)$/.test(n.tagName)){p=null;return}
+    if(n.nodeType!==1&&n.nodeType!==3){n.remove();return}
+    if(!p){if(n.nodeType===3&&!n.nodeValue.trim()){n.remove();return}p=document.createElement('p');n.before(p)}p.append(n)});
+  $$('p,h2,h3,li,ul,ol',d).forEach(n=>{if(!n.textContent.trim())n.remove()});
+  return sinNbsp(d.innerHTML).trim()}
+const sanearHTML=h=>sanear(new DOMParser().parseFromString('<body>'+(h||''),'text/html').body);
+function editorNota(n){const en=n.en||{t:'',x:'',b:''},fab=(FAB.blog||[]).find(x=>x.sl===n.sl),cam=fab&&!igual(n,fab);
+  const herr=`<div class="herr">${[['h2','Subtítulo'],['p','Texto'],['ul','Lista'],['ol','Lista numerada'],['b','Negrita'],['a','Enlace'],['nota','Destacado']].map(h=>`<button type="button" data-h="${h[0]}">${h[1]}</button>`).join('')}</div>`;
+  return `<button class="mini" data-nota-volver>‹ Todas las notas</button><p class="sub" style="margin-top:8px">viverodelobos.com › blog › ${esc(n.sl)}</p>
+   <div class="cmp"><header><span>Título</span></header><input data-nv="t" value="${esc(n.es.t)}" aria-label="Título"></div>
+   <div class="cmp"><div class="rot"><span>Resumen: se ve en el listado y en Google</span>${cuenta(n.es.x.length,160)}</div><textarea data-nv="x" rows="3" aria-label="Resumen">${esc(n.es.x)}</textarea></div>
+   <div class="cmp"><header><span>Texto de la nota</span></header>${herr}<div class="ed cuerpo" contenteditable data-nb="es" aria-label="Texto de la nota">${sanearHTML(n.es.b)}</div></div>
+   <h2 class="sec">Datos de la nota</h2>
+   <div class="cmp"><header><span>Tipo</span></header><select data-nd="c" aria-label="Tipo">${Object.entries(TIPON).map(([k,v])=>`<option value="${k}"${n.c===k?' selected':''}>${v}</option>`).join('')}</select></div>
+   <div class="cmp"><header><span>Fecha: mes y año</span></header><input type="month" data-nd="f" value="${esc(n.f||'')}" aria-label="Fecha"></div>
+   <div class="cmp"><header><span>Portada</span></header><div class="foto">${n.img?`<img src="/${esc(n.img)}" alt="">`:''}<button class="btn b-linea b-chico" data-np>${n.img?'Cambiar foto':'Elegir foto'}</button>${n.img?'<button class="mini" data-npq>Quitar foto</button>':''}</div>
+    <input data-nd="k" value="${esc(n.k||'')}" placeholder="Palabra que se ve cuando no hay foto" aria-label="Palabra de portada"></div>
+   <div class="cmp"><label class="marca-b"><input type="checkbox" data-nd="borrador"${n.borrador?' checked':''}>Borrador: todavía no se publica</label></div>
+   ${n.borrador?`<div class="cmp"><header><span>Qué falta para publicarla, una cosa por renglón</span></header><textarea data-nd="falta" rows="4" aria-label="Qué falta">${esc((n.falta||[]).join('\n'))}</textarea></div>`:''}
+   <h2 class="sec">En inglés</h2><p class="sub">Si el título o el texto en inglés quedan vacíos, la nota se lee en español también en la versión en inglés.</p>
+   <div class="cmp"><header><span>Título</span></header><input data-ne="t" value="${esc(en.t)}" aria-label="Título en inglés"></div>
+   <div class="cmp"><header><span>Resumen</span></header><textarea data-ne="x" rows="3" aria-label="Resumen en inglés">${esc(en.x)}</textarea></div>
+   <div class="cmp"><header><span>Texto de la nota</span></header>${herr}<div class="ed cuerpo" contenteditable data-nb="en" aria-label="Texto de la nota en inglés">${sanearHTML(en.b)}</div></div>
+   <div class="cmp"><header><span>Palabra de portada</span></header><input data-nd="ke" value="${esc(n.ke||'')}" aria-label="Palabra de portada en inglés"></div>
+   <p class="fila" style="margin-top:18px">${cam?'<button class="mini" data-nota-rest>Volver a la nota original</button>':''}<button class="mini" data-nota-q>Eliminar la nota</button></p>`}
+function cambioNota(t){const n=notaS();if(!n)return;const c=t.closest('.cmp'),sl=n.sl,k=t.dataset.nv||t.dataset.ne||t.dataset.nd;
+  if(k==='borrador'){if(!t.checked&&(!n.es.x.trim()||!n.es.b.trim())){t.checked=true;return aviso('Para publicarla le faltan el resumen o el texto.')}
+    cambiarNota(sl,x=>{if(t.checked)x.borrador=true;else delete x.borrador});return pintar()}
+  if(k==='falta'){const l=t.value.split('\n').map(lim).filter(Boolean);if(l.some(x=>/[<>]/.test(x)))return c.classList.add('mal');c.classList.remove('mal');return cambiarNota(sl,x=>{if(l.length)x.falta=l;else delete x.falta})}
+  const v=k==='c'||k==='f'?t.value:lim(t.value);
+  if(/[<>]/.test(v)||(t.dataset.nv==='t'&&!v)||(k==='k'&&!v&&!n.img)||(k==='f'&&v&&!/^\d{4}-\d\d$/.test(v)))return c.classList.add('mal');
+  c.classList.remove('mal');
+  if(k==='x'&&t.dataset.nv){const em=$('.rot em',c);em.textContent=v.length+' / 160';em.className=v.length>160?'pasado':''}
+  cambiarNota(sl,x=>{if(t.dataset.nv)x.es[k]=v;else if(t.dataset.ne){const e=x.en||{t:'',x:'',b:''};e[k]=v;ponerEn(x,e)}else if(k==='c')x.c=v;else if(v)x[k]=v;else delete x[k]})}
+function cambioCuerpo(ed){const n=notaS();if(!n)return;const h=sanearHTML(ed.innerHTML),l=ed.dataset.nb;   /* rearmado desde el texto: lo mal anidado (una lista dentro de un párrafo) queda bien */
+  cambiarNota(n.sl,x=>{if(l==='es')x.es.b=h;else{const e=x.en||{t:'',x:'',b:''};e.b=h;ponerEn(x,e)}})}
+/* lista o lista numerada para el renglón donde está el cursor (el comando del navegador mete la lista dentro del párrafo y mueve el cursor).
+   Si el renglón ya está en una lista de ese tipo, vuelve a ser párrafo; si está en la del otro tipo, la cambia. El cursor queda donde estaba. */
+function lista(ed,tipo){const s=getSelection(),a=s.anchorNode,ao=s.anchorOffset,f=s.focusNode,fo=s.focusOffset,el=a.nodeType===1?a:a.parentElement,li=el.closest('li'),nuevo=t=>document.createElement(t);
+  let blq=null,dest;
+  if(li&&ed.contains(li)){const l=li.parentElement;
+    if(l.tagName.toLowerCase()!==tipo){const n=nuevo(tipo);n.append(...l.childNodes);l.replaceWith(n);dest=li}
+    else{blq=li;dest=nuevo('p');dest.append(...li.childNodes);const resto=[...l.children].slice([...l.children].indexOf(li)+1);
+      l.after(dest);if(resto.length){const l2=nuevo(tipo);l2.append(...resto);dest.after(l2)}li.remove();if(!l.children.length)l.remove()}}
+  else{blq=el.closest('p,h2,h3');if(!blq||!ed.contains(blq))return aviso('Hacé clic en el renglón que va a ser lista.');
+    dest=nuevo('li');dest.append(...blq.childNodes);const ant=blq.previousElementSibling;
+    if(ant&&ant.tagName.toLowerCase()===tipo){ant.append(dest);blq.remove()}else{const n=nuevo(tipo);n.append(dest);blq.replaceWith(n)}}
+  const fx=n=>n===blq?dest:n;try{s.setBaseAndExtent(fx(a),ao,fx(f),fo)}catch{const r=document.createRange();r.selectNodeContents(dest);r.collapse(false);s.removeAllRanges();s.addRange(r)}
+  cambioCuerpo(ed)}
+/* botones del editor: actúan sobre lo que está seleccionado en el texto de la nota */
+function herramienta(b){const ed=$('.cuerpo',b.closest('.cmp')),s=getSelection(),h=b.dataset.h;
+  if(!s.rangeCount||!ed.contains(s.anchorNode))return aviso('Primero hacé clic en el texto de la nota.');
+  const cmd=(c,v)=>{document.execCommand(c,false,v);cambioCuerpo(ed)},a=s.anchorNode,li=(a.nodeType===1?a:a.parentElement).closest('li');
+  if(h==='h2'||h==='p'){if(li&&ed.contains(li))lista(ed,li.parentElement.tagName.toLowerCase());return h==='h2'?cmd('formatBlock','h2'):cmd('formatBlock','p')}
+  if(h==='ul'||h==='ol')return lista(ed,h);
+  if(h==='b')return cmd('bold');
+  if(h==='nota'){const a=s.anchorNode,q=(a.nodeType===1?a:a.parentElement).closest('p');if(!q||!ed.contains(q))return aviso('El destacado se aplica a un párrafo de texto.');
+    q.classList.toggle('bl-note');if(!q.className)q.removeAttribute('class');return cambioCuerpo(ed)}
+  if(s.isCollapsed)return aviso('Primero seleccioná las palabras que van a ser el enlace.');
+  const r=s.getRangeAt(0).cloneRange(),a0=(s.anchorNode.nodeType===1?s.anchorNode:s.anchorNode.parentElement).closest('a');
+  const v=capa(`<div class="modal" style="width:min(460px,94vw)"><header><h2>Enlace</h2><button class="x" data-cerrar aria-label="Cerrar">×</button></header>
+   <div class="cmp"><header><span>Dirección de la página (empieza con https://). Vacía, quita el enlace.</span></header><input id="en-u" value="${esc(a0&&ed.contains(a0)?a0.getAttribute('href'):'')}" placeholder="https://"></div>
+   <div class="acc"><button class="btn b-linea" data-cerrar>Cancelar</button><button class="btn b-verde" id="en-ok">Listo</button></div></div>`);
+  $('#en-u',v).focus();
+  $('#en-ok',v).onclick=()=>{let u=$('#en-u',v).value.trim();if(/^www\./i.test(u))u='https://'+u;if(u&&!ENLACE.test(u))return aviso('Pegá la dirección completa, empezando con https://');
+    v.remove();ed.focus();s.removeAllRanges();s.addRange(r);if(u)cmd('createLink',u);else cmd('unlink')}}
+function nuevaNota(){const v=capa(`<div class="modal" style="width:min(460px,94vw)"><header><h2>Nueva nota</h2><button class="x" data-cerrar aria-label="Cerrar">×</button></header>
+   <div class="cmp"><header><span>Título</span></header><input id="nn-t"></div>
+   <div class="cmp"><header><span>Tipo</span></header><select id="nn-c">${Object.entries(TIPON).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select></div>
+   <p class="sub">Empieza como borrador: no se publica hasta que le saques esa marca.</p>
+   <div class="acc"><button class="btn b-linea" data-cerrar>Cancelar</button><button class="btn b-verde" id="nn-ok">Crear</button></div></div>`);
+  $('#nn-t',v).focus();
+  $('#nn-ok',v).onclick=()=>{const t=lim($('#nn-t',v).value);if(!t||/[<>]/.test(t))return aviso('Escribí el título de la nota.');
+    const base=nrm(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70).replace(/-$/,'')||'nota',usadas=new Set([...notas(),...FAB.blog,...notasDe(publicado)].map(n=>n.sl));let sl=base,i=2;while(usadas.has(sl))sl=base+'-'+i++;
+    const hoy=new Date,pal=t.split(' ').map(w=>w.replace(/[^\p{L}\p{N}]/gu,'')),k=(pal.find(w=>w.length>3)||pal.find(Boolean)||'Nota').slice(0,16);
+    setNotas([{sl,c:$('#nn-c',v).value,f:hoy.getFullYear()+'-'+String(hoy.getMonth()+1).padStart(2,'0'),k:k[0].toUpperCase()+k.slice(1),borrador:true,es:{t,x:'',b:''}},...JSON.parse(JSON.stringify(notas()))]);
+    v.remove();notaSel=sl;pintar();$('#lista').scrollTop=0;verEn('#/blog/'+sl)}}
+function quitarNota(){const n=notaS();if(!n)return;
+  const v=capa(`<div class="modal" style="width:min(440px,94vw)"><h2>Eliminar la nota</h2><p class="sub">«${esc(n.es.t)}» deja de estar en el blog. Si ya estaba publicada, su dirección deja de existir.</p>
+   <div class="acc"><button class="btn b-linea" data-cerrar>Cancelar</button><button class="btn b-verde" id="nq-ok">Eliminar</button></div></div>`);
+  $('#nq-ok',v).onclick=()=>{setNotas(JSON.parse(JSON.stringify(notas().filter(x=>x.sl!==n.sl))));v.remove();notaSel=null;pintar();verEn('#/blog')}}
+/* categorías del catálogo */
+const catV=i=>{const f=FAB.cats[i],o=cont.cats[i]||{};return[o.es?o.es[0]:f[0],o.en?o.en[0]:f[1],o.es?o.es[1]:f[2],o.en?o.en[1]:f[3]]};
+function cambioCat(c){const i=c.dataset.c,val=q=>$(q,c).value.replace(/\s+/g,' ').trim(),es=[val('[data-ca]'),val('[data-cp]')],en=[val('[data-cae]'),val('[data-cpe]')],f=FAB.cats[i];
+  const ok=[...es,...en].every(t=>t&&!/[<>]/.test(t));c.classList.toggle('mal',!ok);if(!ok)return;
+  const o={};if(!igual(es,[f[0],f[2]]))o.es=es;if(!igual(en,[f[1],f[3]]))o.en=en;if(Object.keys(o).length)cont.cats[i]=o;else delete cont.cats[i];
+  c.classList.toggle('cambio',!!cont.cats[i]);sincronizar();guardar()}
+function restaurar(c){const k=c.dataset.k;delete cont.textos[k];delete cont.fotos[k];mostrarEnVista(k);guardar();pintar();enfocar(k)}
+function recortar(bmp,forma){const cv=document.createElement('canvas'),x=cv.getContext('2d');
+  if(forma&&forma.w){const s=Math.max(forma.w/bmp.width,forma.h/bmp.height),w=forma.w/s,h=forma.h/s;cv.width=forma.w;cv.height=forma.h;x.drawImage(bmp,(bmp.width-w)/2,(bmp.height-h)/2,w,h,0,0,forma.w,forma.h)}
+  else{const s=Math.min(1,((forma&&forma.max)||1600)/Math.max(bmp.width,bmp.height));cv.width=Math.round(bmp.width*s);cv.height=Math.round(bmp.height*s);x.drawImage(bmp,0,0,cv.width,cv.height)}
+  return cv}
+function elegirFoto(listo,forma){const v=capa(`<div class="modal"><header><h2>Elegir una foto</h2><button class="btn b-verde b-chico" data-subir>Subir una nueva</button><button class="x" data-cerrar aria-label="Cerrar">×</button></header><div class="fotos">${fotos.map(f=>`<button data-f="img/${esc(f)}" title="${esc(f)}"><img loading="lazy" src="/img/${esc(f)}" alt=""></button>`).join('')}</div></div>`);
+  v.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){listo(b.dataset.f);v.remove()}else if(e.target.closest('[data-subir]'))subirFoto(src=>{listo(src);v.remove()},forma)})}
+function subirFoto(listo,forma){const i=document.createElement('input');i.type='file';i.accept='image/*';
+  i.onchange=async()=>{const a=i.files[0];if(!a)return;let bmp;try{bmp=await createImageBitmap(a)}catch(_){return aviso('No se pudo leer esa imagen.')}
+    const cv=recortar(bmp,forma);
+    const blob=await new Promise(r=>cv.toBlob(r,'image/webp',.8));if(!blob)return aviso('Este navegador no pudo convertir la foto.');
+    const v=capa(`<div class="modal" style="width:min(460px,94vw)"><h2>Subir la foto</h2><img src="${URL.createObjectURL(blob)}" alt="" style="width:100%;max-height:260px;object-fit:contain;border-radius:10px;margin:8px 0 14px">
+      <div class="cmp"><header><span>¿Qué se ve en la foto? (se usa para el nombre del archivo; ayuda a Google)</span></header><input id="nom" value="${esc((forma&&forma.nombre)||a.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' '))}"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn b-linea" data-cerrar>Cancelar</button><button class="btn b-verde" id="subir-ya">Subir</button></div></div>`);
+    $('#nom',v).select();
+    $('#subir-ya',v).onclick=async e=>{e.target.disabled=true;try{const r=await api('foto?nombre='+encodeURIComponent($('#nom',v).value),{method:'POST',headers:{'Content-Type':'image/webp'},body:blob});
+      fotos.unshift(r.src.slice(4));v.remove();aviso('Foto subida ('+Math.round(blob.size/1024)+' KB)');listo?listo(r.src):pintar()}catch(er){e.target.disabled=false;aviso(er.message)}}};
+  i.click()}
+function publicar(){const pend=pendientes();
+  const v=capa(`<div class="modal" style="width:min(540px,94vw)"><header><h2>${pend.length?`Publicar ${pend.length} ${pend.length===1?'cambio':'cambios'}`:'Publicar'}</h2><button class="x" data-cerrar aria-label="Cerrar">×</button></header>
+    <p class="sub" id="pub-t">${pend.length?'Esto es lo que cambió desde la última vez que se publicó. Va a la dirección de prueba.':GH?'No hay cambios nuevos para publicar.':'No hay cambios nuevos. Se puede volver a armar y subir el sitio igual.'}</p>
+    <ul class="pasos" id="pub-l">${[...new Set(pend.map(rotulo))].map(t=>`<li>${esc(t)}</li>`).join('')||'<li>Sin cambios pendientes</li>'}</ul>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn b-linea" data-cerrar>Seguir editando</button><button class="btn b-pub" id="pub-ya">Publicar ahora</button></div></div>`);
+  $('#pub-ya',v).onclick=async e=>{e.target.disabled=true;clearTimeout(guardando);
+    try{await api('contenido',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(cont)});await api('publicar',{method:'POST'})}catch(er){e.target.disabled=false;return aviso(er.message)}
+    $('#pub-t',v).textContent='Publicando. No cierres esta ventana.';
+    const t=setInterval(async()=>{let r;try{r=await api('publicar')}catch(_){return}
+      $('#pub-l',v).innerHTML=r.pasos.map(p=>`<li>${esc(p)}</li>`).join('')+(r.estado==='error'?`<li style="color:#A8502B">No se pudo publicar: ${esc(r.error)}</li>`:'');
+      if(r.estado!=='trabajando'){clearInterval(t);$('#pub-t',v).textContent=r.estado==='listo'?'Publicado.':'Quedó sin publicar. Los cambios siguen guardados en '+LUGAR+'.';
+        if(r.estado==='listo'){const d=await api('contenido');publicado=d.publicado;pintar()}e.target.remove()}},1500)}}
+
+/* ---- eventos ---- */
+document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let b;
+  if(b=c('[data-z]')){vista='paginas';zona=b.dataset.z;abierto=null;pintar();$('#lista').scrollTop=0;return irVista(zona)}
+  if(b=c('[data-v]')){vista=b.dataset.v;espSel=null;notaSel=null;pintar();$('#lista').scrollTop=0;if(DONDE[vista])verEn(...DONDE[vista]);return}
+  if(b=c('[data-rest-d]')){const k=b.closest('.cmp').dataset.d;delete cont.datos[k];delete cont.datos[k+'_en'];sincronizar();guardar();return pintar()}
+  if(c('[data-rest-h]')){HORAS.forEach(k=>delete cont.datos[k]);guardar();return pintar()}
+  if(b=c('[data-rest-g]')){delete cont.seo[b.closest('.cmp').dataset.g];guardar();return pintar()}
+  if(b=c('[data-rest-s]')){delete cont[b.dataset.restS];sincronizar();guardar();return pintar()}
+  if(b=c('[data-esp]')){espSel=b.dataset.esp;pintar();$('#lista').scrollTop=0;const e=espS();return e&&verEn('#/especie/'+e.sl)}
+  if(c('[data-esp-volver]')){espSel=null;pintar();$('#lista').scrollTop=0;return verEn('#/catalogo')}
+  if(b=c('[data-rest-e]'))return quitarEsp('dato',b.closest('.cmp').dataset.e);
+  if(c('[data-rest-com]'))return quitarEsp('com');
+  if(c('[data-rest-ef]'))return quitarEsp('p');
+  if(c('[data-rest-esp]'))return quitarEsp('todo');
+  if(c('[data-efa]')){const e=espS();return e&&elegirFoto(src=>setFotosEsp(e,[...fotosEsp(e),src]),{max:1200,nombre:(comFab(e)?comFab(e)+' ':'')+e.sci})}
+  if(b=c('[data-efi]'))return verFotoEsp(+b.dataset.efi);
+  if(b=c('[data-rest-c]')){delete cont.cats[b.closest('.cmp').dataset.c];sincronizar();guardar();return pintar()}
+  if(b=c('[data-nota]')){notaSel=b.dataset.nota;pintar();$('#lista').scrollTop=0;return verEn('#/blog/'+notaSel)}
+  if(c('[data-nota-volver]')){notaSel=null;pintar();$('#lista').scrollTop=0;return verEn('#/blog')}
+  if(c('[data-nn]'))return nuevaNota();
+  if(c('[data-nota-q]'))return quitarNota();
+  if(c('[data-nota-rest]')){const f=FAB.blog.find(x=>x.sl===notaSel);if(f)cambiarNota(notaSel,x=>{Object.keys(x).forEach(k=>delete x[k]);Object.assign(x,JSON.parse(JSON.stringify(f)))});return pintar()}
+  if(b=c('[data-h]'))return herramienta(b);
+  if(c('[data-np]')){const n=notaS();return n&&elegirFoto(src=>{cambiarNota(n.sl,x=>{x.img=src});pintar()},{max:1600,nombre:n.es.t})}
+  if(c('[data-npq]')){const n=notaS();if(n){cambiarNota(n.sl,x=>{delete x.img;if(!x.k)x.k='Nota'});pintar()}return}
+  if(b=c('.persona [data-pf]')){const i=+b.closest('.persona').dataset.i;return elegirFoto(src=>{const l=equipo().map(x=>({...x}));l[i].f=src;setEquipo(l);pintar()},{w:600,h:600})}
+  if(b=c('.persona [data-pm]')){const i=+b.closest('.persona').dataset.i,j=i+ +b.dataset.pm,l=equipo().map(x=>({...x}));[l[i],l[j]]=[l[j],l[i]];setEquipo(l);return pintar()}
+  if(b=c('.persona [data-pq]')){const i=+b.closest('.persona').dataset.i;setEquipo(equipo().filter((_,x)=>x!==i).map(x=>({...x})));return pintar()}
+  if(c('[data-pa]'))return nuevaPersona();
+  if(c('[data-ha]'))return nuevaHistoria();
+  if(b=c('[data-hi]'))return verHistoria(+b.dataset.hi);
+  if(b=c('[data-abrir]')){abierto=abierto===b.dataset.abrir?null:b.dataset.abrir;pintar();if(abierto){irVista(zona);const blq=(BLOQUES[zona]||[]).find(x=>x.id===abierto);blq&&setTimeout(()=>enfocar(blq.k[0]),120)}return}
+  if(b=c('#disp [data-d]')){disp=b.dataset.d;$$('#disp button').forEach(x=>x.classList.toggle('on',x===b));return escalar()}
+  if(b=c('[data-rest]'))return restaurar(b.closest('.cmp'));
+  if(b=c('[data-ver-en]'))return b.closest('.cmp').classList.toggle('con-en');
+  if(b=c('[data-fina]')){const el=$('[data-es]',b.closest('.cmp')),s=getSelection();if(!s.rangeCount||s.isCollapsed||!el.contains(s.anchorNode))return aviso('Primero seleccioná con el mouse las palabras del título.');
+    const fina=s.anchorNode.parentElement.closest('.it');if(fina&&el.contains(fina))fina.replaceWith(...fina.childNodes);else{const sp=document.createElement('span');sp.className='it';try{s.getRangeAt(0).surroundContents(sp)}catch(_){return aviso('Seleccioná palabras enteras que estén juntas.')}}
+    return cambioTexto(b.closest('.cmp'))}
+  if(b=c('.cmp [data-elegir]')){const cmp=b.closest('.cmp');return elegirFoto(src=>{cambioFoto(cmp,{src});pintar();enfocar(cmp.dataset.k)})}
+  if(c('.lista [data-subir]'))return subirFoto();
+  if(b=c('[data-ver]'))return aviso(b.dataset.ver);
+  if(c('#b-pub'))return publicar()});
+document.addEventListener('mousedown',e=>{if(e.target.closest('[data-fina],[data-h]'))e.preventDefault()});
+document.addEventListener('input',e=>{const t=e.target;let c;
+  if(t.id==='esp-q'||t.id==='esp-f'){if(t.id==='esp-q')espQ=t.value;else espF=t.value;return void($('#esp-l').innerHTML=listaEsp())}
+  if(c=t.closest('.cmp[data-e]'))return cambioEsp(c);
+  if(c=t.closest('.cmp[data-ecom]'))return cambioCom(c);
+  if(c=t.closest('.cmp[data-c]'))return cambioCat(c);
+  if(t.matches('[data-nv],[data-ne],[data-nd]'))return cambioNota(t);
+  if(t.matches('[data-nb]'))return cambioCuerpo(t);
+  c=t.closest('.cmp[data-k]');
+  if(!c){if(t.matches('[data-dh]'))cambioHora(t);else if(c=t.closest('.cmp[data-d]'))cambioDato(c);else if(c=t.closest('.cmp[data-g]'))cambioSeo(c);return}
+  if(t.matches('[data-es],[data-en]'))cambioTexto(c);else if(t.matches('[data-alt]'))cambioFoto(c,{alt:t.value});else if(t.matches('[data-alt-en]'))cambioFoto(c,{alt_en:t.value})});
+document.addEventListener('change',e=>{const c=e.target.closest('.persona[data-i]');if(c)cambioPersona(c)});
+document.addEventListener('mousedown',e=>{if(e.target.closest('.herr button'))e.preventDefault()});   /* los botones del texto de una nota no le sacan el cursor al texto */
+document.addEventListener('focusin',e=>{const c=e.target.closest('.cmp[data-k]'),g=e.target.closest('.cmp[data-c]');if(c)enfocar(c.dataset.k);if(g)verEn('#/catalogo?c='+g.dataset.c)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const v=$$('.velo').pop();if(v)v.remove()}
+  if(e.key==='Enter'&&e.target.isContentEditable&&!e.target.closest('.cuerpo')){e.preventDefault();if(e.shiftKey)document.execCommand('insertLineBreak')}});
+document.addEventListener('paste',e=>{if(!e.target.closest||!e.target.closest('[contenteditable]'))return;e.preventDefault();const t=e.clipboardData.getData('text/plain')||'',ps=t.split(/\r?\n/).map(lim).filter(Boolean);
+  if(e.target.closest('.cuerpo')&&ps.length>1)document.execCommand('insertHTML',false,ps.map(x=>'<p>'+esc(x)+'</p>').join(''));   /* en el texto de una nota, cada renglón pegado es un párrafo */
+  else document.execCommand('insertText',false,t.replace(/\s+/g,' '))});
+document.execCommand('defaultParagraphSeparator',false,'p');
+new ResizeObserver(escalar).observe($('#marco'));
+addEventListener('beforeunload',e=>{if($('#estado').textContent==='Guardando…'){e.preventDefault();e.returnValue=''}});
+
+/* ---- el panel en internet (dirección de prueba, /panel/): hace lo mismo que el servidor de la PC, pero guardando directo en GitHub.
+   Entra con una clave de GitHub que se pega una vez en cada aparato y queda solo en ese aparato. Los cambios se guardan en el aparato
+   hasta que se publican; publicar deja contenido.js en GitHub y GitHub arma el sitio (.github/workflows/publicar.yml).
+   La vista previa es vista-panel.html: el sitio tal cual, con el contenido y las notas (borradores incluidos) que le pasa este panel. ---- */
+const GH=/[?&]github(&|$)/.test(location.search)||!/^(localhost|127\.0\.0\.1)$/.test(location.hostname),   /* ?github: el modo internet, para probarlo en la PC */
+ LUGAR=GH?'este aparato':'esta PC',VISTA=GH?'/vista-panel.html':'/index.html';
+const REPO='viverodelobosdigital/sitio-vivero',RAMA='main',K_CLAVE='vdl-panel-clave',K_CAMBIOS='vdl-panel-cambios';
+const GHS={commit:'',archivos:new Map(),nuevas:new Map(),base:'',cab:'',posts:[],especies:new Set(),reglas:null};
+const lsLeer=k=>{try{return localStorage.getItem(k)}catch(_){return null}},lsPoner=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}};
+let CLAVE=GH?lsLeer(K_CLAVE)||'':'';
+function gh(ruta,o={},crudo){return fetch('https://api.github.com/repos/'+REPO+ruta,{...o,cache:'no-store',headers:{Authorization:'Bearer '+CLAVE,'X-GitHub-Api-Version':'2022-11-28',
+    Accept:crudo?'application/vnd.github.raw':'application/vnd.github+json',...(o.headers||{})}}).then(async r=>{
+    if(r.status===401)throw new Error('La clave de GitHub no sirve o venció. Tocá «Salir de este aparato» y entrá con una nueva.');
+    if(crudo&&r.ok)return crudo==='blob'?r.blob():r.text();
+    const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(r.status===404?'No se encontró en GitHub (¿la clave tiene permiso para '+REPO+'?)':j.message||'GitHub respondió '+r.status);e.status=r.status;throw e}return j})}
+const aB64=u=>{let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(t)};
+/* lo que hay hoy en GitHub: la lista de archivos (para saber qué fotos existen) y contenido.js tal como está publicado */
+async function leerRepo(){const ref=await gh('/git/ref/heads/'+RAMA);GHS.commit=ref.object.sha;
+  const arbol=await gh('/git/trees/'+GHS.commit+'?recursive=1');GHS.archivos=new Map(arbol.tree.filter(x=>x.type==='blob').map(x=>[x.path,x.sha]));
+  const t=await gh('/contents/contenido.js?ref='+GHS.commit,{},1);GHS.base=GHS.archivos.get('contenido.js');GHS.cab=t.slice(0,t.lastIndexOf('window.CONTENIDO='));
+  return GHS.reglas.contenidoDe(t)}
+/* fotos que todavía no están en la dirección de prueba (subidas desde el panel y sin publicar): se traen de GitHub */
+async function traerFoto(src){if(GHS.nuevas.has(src))return fetch(GHS.nuevas.get(src)).then(r=>r.blob());
+  const r=await fetch('/'+src);if(r.ok||!GH)return r.blob();
+  const b=await gh('/contents/'+src+'?ref='+RAMA,{},'blob');GHS.nuevas.set(src,URL.createObjectURL(b));return b}
+window.PANEL_FOTO=img=>{if(!GH||img.dataset.gh)return;img.dataset.gh=1;const src=(img.getAttribute('src')||'').replace(/^\//,'').split('?')[0];
+  if(/^img\//.test(src)&&(GHS.nuevas.has(src)||GHS.archivos.has(src)))traerFoto(src).then(()=>{img.src=GHS.nuevas.get(src)}).catch(()=>{})};
+document.addEventListener('error',e=>{if(e.target&&e.target.tagName==='IMG')PANEL_FOTO(e.target)},true);
+/* lo que lee la vista previa al cargar (vista-panel.html) */
+if(GH)Object.defineProperty(window,'PANEL_VISTA',{get:()=>({posts:JSON.stringify(GHS.posts),cont:JSON.stringify(cont)})});
+let trabajoGH={estado:'libre',pasos:[],error:''},consultaGH=0;
+async function apiGH(ruta,o={}){const m=(o.method||'GET').toUpperCase();
+  if(ruta==='contenido'&&m==='GET'){GHS.cargando=leerRepo();const pub=await GHS.cargando;let loc=null;try{loc=JSON.parse(lsLeer(K_CAMBIOS)||'null')}catch(_){}
+    if(loc&&loc.base!==GHS.base){if(confirm('Tenés cambios sin publicar en este aparato, pero mientras tanto se publicó algo desde otro lado.\n\nAceptar: seguir con los cambios de este aparato (al publicar, reemplazan a lo otro).\nCancelar: descartarlos y empezar desde lo publicado.'))
+      {loc.base=GHS.base;lsPoner(K_CAMBIOS,JSON.stringify(loc))}else{loc=null;lsPoner(K_CAMBIOS,null)}}
+    return{contenido:loc?loc.c:JSON.parse(JSON.stringify(pub)),publicado:pub}}
+  if(ruta==='contenido'&&m==='PUT'){const c=GHS.reglas.validar(JSON.parse(o.body));lsPoner(K_CAMBIOS,JSON.stringify({base:GHS.base,c}));return{ok:true}}
+  if(ruta==='fotos'){await GHS.cargando;return{fotos:[...new Set([...GHS.nuevas.keys(),...[...GHS.archivos.keys()].sort()])].filter(f=>/^img\/[^/]+\.(webp|jpe?g|png)$/i.test(f)&&!/-m\.webp$/i.test(f)).map(f=>f.slice(4))}}
+  if(ruta.startsWith('foto?')&&m==='POST'){const b=o.body,u=new Uint8Array(await b.arrayBuffer()),txt=(i,j)=>String.fromCharCode(...u.subarray(i,j));
+    if(u.length<100||txt(0,4)!=='RIFF'||txt(8,12)!=='WEBP')throw new Error('La foto no llegó en el formato esperado');
+    const nombre=(new URLSearchParams(ruta.slice(5)).get('nombre')||'foto').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\.[a-z0-9]+$/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'foto';
+    let f=nombre+'.webp',i=2;while(GHS.archivos.has('img/'+f))f=nombre+'-'+i++ +'.webp';
+    /* [skip ci]: la foto queda guardada en GitHub ya mismo, pero el sitio se arma recién al publicar */
+    const r=await gh('/contents/img/'+f,{method:'PUT',body:JSON.stringify({message:'[skip ci] Panel del sitio: foto nueva',content:aB64(u),branch:RAMA})});
+    GHS.archivos.set('img/'+f,r.content.sha);GHS.nuevas.set('img/'+f,URL.createObjectURL(b));return{src:'img/'+f}}
+  if(ruta==='publicar'&&m==='POST'){let loc=null;try{loc=JSON.parse(lsLeer(K_CAMBIOS)||'null')}catch(_){}
+    const c=GHS.reglas.validar(loc?loc.c:cont),texto=GHS.cab+'window.CONTENIDO='+JSON.stringify(c)+';\n';
+    const hoy=await gh('/contents/contenido.js?ref='+RAMA);
+    if(hoy.sha!==GHS.base&&!confirm('Mientras editabas se publicaron cambios desde otro aparato. Si publicás ahora, los reemplazás por los de acá.\n\n¿Publicar igual?'))throw new Error('No se publicó nada.');
+    if(new TextDecoder().decode(Uint8Array.from(atob(hoy.content.replace(/\n/g,'')),x=>x.charCodeAt(0)))===texto){trabajoGH={estado:'listo',pasos:['No había cambios para publicar'],error:''};return{ok:true}}
+    const r=await gh('/contents/contenido.js',{method:'PUT',body:JSON.stringify({message:'Panel del sitio: cambios de contenido',content:aB64(new TextEncoder().encode(texto)),sha:hoy.sha,branch:RAMA})});
+    GHS.base=r.content.sha;lsPoner(K_CAMBIOS,null);trabajoGH={estado:'trabajando',pasos:['Cambios guardados en GitHub'],error:'',sha:r.commit.sha,desde:Date.now()};consultaGH=0;return{ok:true}}
+  if(ruta==='publicar'){const t=trabajoGH;if(t.estado!=='trabajando'||Date.now()-consultaGH<8000)return t;consultaGH=Date.now();
+    const run=((await gh('/actions/runs?head_sha='+t.sha)).workflow_runs||[])[0];
+    if(!run){t.pasos=['Cambios guardados en GitHub',Date.now()-t.desde>180000?'GitHub todavía no empezó a armar el sitio. Si sigue así, avisá.':'Esperando que GitHub empiece a armar el sitio']}
+    else if(run.status!=='completed')t.pasos=['Cambios guardados en GitHub','GitHub está armando el sitio (tarda unos minutos)'];
+    else if(run.conclusion==='success'){t.estado='listo';t.pasos=['Cambios guardados en GitHub','Sitio armado y subido','Listo. En uno o dos minutos se ve en la dirección de prueba']}
+    else{t.estado='error';t.error='GitHub no pudo armar el sitio. El detalle está en '+run.html_url}
+    return t}
+  throw new Error('No existe')}
+const api=(ruta,o)=>GH?apiGH(ruta,o):apiLocal(ruta,o);
+/* entrada: la clave de GitHub (un «fine-grained token» con permiso sobre sitio-vivero) */
+function pedirClave(){return new Promise(ok=>{const v=capa(`<div class="modal" style="width:min(460px,94vw)"><h2>Panel del sitio</h2>
+    <p class="sub">Pegá la clave de GitHub del vivero. Queda guardada solo en este aparato; para sacarla, tocá «Salir de este aparato» abajo a la izquierda.</p>
+    <div class="cmp"><header><span>Clave de GitHub</span></header><input id="clave" type="password" autocomplete="off" spellcheck="false"></div>
+    <p class="sub" id="clave-e" style="color:#A8502B"></p><div style="display:flex;justify-content:flex-end"><button class="btn b-verde" id="clave-ok">Entrar</button></div></div>`);
+  v.remove=()=>{};   /* no se cierra tocando afuera ni con Escape */
+  const entrar=async()=>{CLAVE=$('#clave',v).value.trim();if(!CLAVE)return;$('#clave-ok',v).disabled=true;
+    try{await gh('');lsPoner(K_CLAVE,CLAVE);Element.prototype.remove.call(v);ok()}catch(e){$('#clave-e',v).textContent=/clave/.test(e.message)?'Esa clave no sirve o ya venció. Fijate de haberla copiado entera.':e.message;$('#clave-ok',v).disabled=false}};
+  $('#clave-ok',v).onclick=entrar;$('#clave',v).onkeydown=e=>{if(e.key==='Enter')entrar()};$('#clave',v).focus()})}
+async function prepararGH(){if(!GH)return;$('#abrir-pc').hidden=true;const s=$('#salir');s.hidden=false;
+  s.onclick=e=>{e.preventDefault();if(confirm('¿Sacar la clave de GitHub de este aparato? Los cambios sin publicar de este aparato se pierden.')){lsPoner(K_CLAVE,null);lsPoner(K_CAMBIOS,null);location.reload()}};
+  const [reglas,datos]=await Promise.all([import('/panel/validar.mjs'),fetch('/data.js',{cache:'no-store'}).then(r=>r.text())]);
+  GHS.especies=reglas.especiesDe(datos);
+  GHS.reglas={contenidoDe:reglas.contenidoDe,validar:reglas.crearValidador({existe:v=>GHS.archivos.has(v),especies:()=>GHS.especies})};
+  if(!CLAVE)await pedirClave();
+  else try{await gh('')}catch(e){if(/clave/.test(e.message)){lsPoner(K_CLAVE,null);CLAVE='';await pedirClave()}else throw e}
+  const b=await gh('/contents/blog.js?ref='+RAMA,{},1);GHS.posts=JSON.parse(b.slice(b.indexOf('window.POSTS=')+13).trim().replace(/;$/,''))}
+
+(async()=>{try{
+  await prepararGH();
+  const [d,f]=await Promise.all([api('contenido'),api('fotos'),leerSitio()]);cont=d.contenido;publicado=d.publicado;fotos=f.fotos;
+  cont.textos=cont.textos||{};cont.fotos=cont.fotos||{};cont.datos=cont.datos||{};cont.seo=cont.seo||{};cont.especies=cont.especies||{};cont.cats=cont.cats||{};
+  pintar();await leerIngles();if(!FAB)aviso('No se pudo leer el sitio completo. Recargá la página.');
+  const v=$('#vista');v.onload=()=>{prepararVista();pintar()};v.src=VISTA+'?lang=es#/';escalar();
+  $('#estado').textContent='Todo guardado';
+ }catch(e){$('#lista').innerHTML='<p class="sub">No se pudo cargar el panel: '+esc(e.message)+'</p>'}})();
+</script>
+</body>
+</html>

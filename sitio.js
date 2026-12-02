@@ -43,7 +43,7 @@ function fromPath(){const s=location.pathname.split('/').filter(Boolean),e=s[0]=
     if(i>=0){h='catalogo';p.set('c',i)}else if(g){h='clientes';p.set('s',g)}else if(pg)h=pg+(s[1]?'/'+s[1]:'')}
   const q=p.toString();return h+(q?'?'+q:'')}
 const here=()=>window.VDL_RUTA||(PUB?fromPath():location.hash.slice(2)||'inicio'); /* VDL_RUTA: la fija armar-sitio.py al recorrer las rutas */
-function go(h,rep,quiet){if(PUB){history[rep?'replaceState':'pushState'](null,'',toPath(h));quiet||route()}else if(quiet)history.replaceState(null,'',h);else if(rep)location.replace(h);else location.hash=h}
+function go(h,rep,quiet){if(PUB){history[rep?'replaceState':'pushState'](null,'',toPath(h));quiet||route()}else if(quiet)history.replaceState(null,'',h);else if(rep)location.replace(location.href.split('#')[0]+h);else location.hash=h}   /* dirección completa: si la llama el panel, «#/…» solo se leería contra la dirección del panel */
 const IMG=u=>PUB?'/'+u:u;if(PUB)Object.values(window.FOTOS||{}).forEach(p=>{p.t='/'+p.t;p.g=p.g.map(u=>'/'+u);if(p.d)p.d=p.d.map(u=>'/'+u)});
 let TR=s=>s;const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
 /* especies: lo que se cambió desde el panel (CONTENIDO.especies: {nombre científico: {com, f:{dato de la ficha: valor}, en:{…}, p:{t, g:[fotos], o}}})
@@ -425,8 +425,8 @@ function histTira(caja,hi){const f=$('.hist-f',caja);caja.hidden=!hi.length;
   f.scrollLeft=0;carrusel(f)}
 histTira($('#home-hist'),HISTORIAS());
 /* para el panel: cómo viene todo de fábrica y cómo volver a dibujar lo que cambió sin recargar */
-if(!PUB)window.VDL_FABRICA={datos:DT0,seo:SEO0,equipo:EQ0,historias:HIST0,cats:CATX0};
-function redibujarContenido(){aplicarDatos(lang);drawEquipo();histTira($('#home-hist'),HISTORIAS());aplicarCats();catHead.k=null;SP.forEach(armarEsp);
+if(!PUB)window.VDL_FABRICA={datos:DT0,seo:SEO0,equipo:EQ0,historias:HIST0,cats:CATX0,blog:window.POSTS||[]};
+function redibujarContenido(){aplicarDatos(lang);drawEquipo();histTira($('#home-hist'),HISTORIAS());aplicarCats();catHead.k=null;SP.forEach(armarEsp);redibujarBlog();
   const h=here().split('?'),sl=h[0].split('/');if(h[0]==='clientes'){const k=new URLSearchParams(h[1]||'').get('s');if(SEG[k])drawObras(k)}
   else if(h[0]==='catalogo')drawCat();else if(sl[0]==='especie'&&cur&&cur.sl===sl[1])showFicha(cur.sl)}
 function redibujarEspecie(n){const s=SP.find(x=>x.n===n);if(!s)return;armarEsp(s);const h=here().split('?')[0];if(h==='especie/'+s.sl)showFicha(s.sl);else if(h==='catalogo')drawCat()}
@@ -442,20 +442,27 @@ $('#seg-tabs').addEventListener('click',e=>{const a=e.target.closest('a[data-k]'
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.1});
 $$('.rv').forEach(e=>io.observe(e));
 
-/* ---- blog: dibuja el listado y cada nota a partir de blog.js ---- */
-const POSTS=(window.POSTS||[]).filter(p=>p.es&&!((PUB||window.VDL_VOLCADO)&&p.borrador)),BCAT={noticias:'Noticia',guias:'Guía',tutoriales:'Tutorial'},bl={c:'all',slug:null},
+/* ---- blog: dibuja el listado y cada nota a partir de blog.js. Si las notas se cambiaron desde el panel, la lista entera viene en
+   CONTENIDO.blog y reemplaza a la de blog.js (en el sitio publicado, armar-sitio.py ya la deja escrita en blog.js). Los borradores no se publican. ---- */
+const verNota=p=>p.es&&!((PUB||window.VDL_VOLCADO)&&p.borrador);
+const ntx=p=>lang==='en'&&p.en&&p.en.t&&p.en.b?p.en:p.es;   /* sin título o sin texto en inglés, la nota se lee en español */
+const POSTS=(CT.blog||window.POSTS||[]).filter(verNota),BCAT={noticias:'Noticia',guias:'Guía',tutoriales:'Tutorial'},bl={c:'all',slug:null},
  MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],MESEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const bdate=f=>{if(!f)return'';const [y,m]=f.split('-'),n=MES[m-1];return L(n[0].toUpperCase()+n.slice(1),MESEN[m-1])+' '+y};
 const bmeta=(p,k)=>`<div class="bl-meta">${k?`<span class="kicker">${BCAT[p.c]}</span>`:`<b>${BCAT[p.c]}</b>`}${p.f?`<span>${k?'':'· '}${bdate(p.f)}</span>`:''}${p.borrador?'<em class="bl-draft">Borrador</em>':''}</div>`;
-const bcard=(p,big)=>{const t=p[lang]||p.es;return `<a class="bl-card c-${p.c}${big?' big':''}" href="#/blog/${p.sl}"><div class="bl-cv"${p.img?` style="background-image:url('${IMG(p.img)}')"`:''}>${p.img?'':esc(L(p.k,p.ke||p.k))}</div>${bmeta(p)}<h3>${esc(t.t)}</h3><p>${esc(t.x)}</p><span class="bl-go">Leer nota →</span></a>`};
+const bcard=(p,big)=>{const t=ntx(p);return `<a class="bl-card c-${p.c}${big?' big':''}" href="#/blog/${p.sl}"><div class="bl-cv"${p.img?` style="background-image:url('${IMG(p.img)}')"`:''}>${p.img?'':esc(L(p.k,p.ke||p.k)||'')}</div>${bmeta(p)}<h3>${esc(t.t)}</h3><p>${esc(t.x)}</p><span class="bl-go">Leer nota →</span></a>`};
 function drawBlog(slug){bl.slug=slug||null;const p=slug&&POSTS.find(x=>x.sl===slug);$('#bl-list').hidden=!!p;$('#bl-post').hidden=!p;
   if(!p){$('#bl-grid').innerHTML=POSTS.filter(x=>bl.c==='all'||x.c===bl.c).map((x,i)=>bcard(x,!i&&bl.c==='all')).join('');$$('#bl-cats .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===bl.c));return}
-  const t=p[lang]||p.es;seo(t.t+BR,t.x);
+  const t=ntx(p);seo(t.t+BR,t.x);
   $('#bl-head').innerHTML=bmeta(p,1)+`<h1>${esc(t.t)}</h1><p>${esc(t.x)}</p>`;
   $('#bl-cover').hidden=!p.img;$('#bl-cover').innerHTML=p.img?`<img src="${IMG(p.img)}" alt="${esc(t.t)}">`:'';$('#bl-body').innerHTML=t.b;
+  $$('#bl-body a[href^="#/blog/"]').forEach(a=>{const s=a.getAttribute('href').slice(7).split(/[?#/]/)[0];if(s&&!POSTS.some(x=>x.sl===s))a.replaceWith(...a.childNodes)});   /* enlace a una nota que no está publicada (borrador o borrada): queda como texto */
   $('#bl-falta').hidden=!p.borrador;$('#bl-falta').innerHTML=p.borrador?`<h4>Borrador</h4><p>Esta nota todavía no se publica. Datos que faltan para completarla:</p><ul>${(p.falta||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
   $('#bl-more').innerHTML=POSTS.filter(x=>x!==p).slice(0,3).map(x=>bcard(x)).join('')}
 $('#bl-cats').onclick=e=>{const b=e.target.closest('.chip');if(b){bl.c=b.dataset.c;drawBlog()}};
+/* para el panel: vuelve a armar la lista de notas con lo que haya en CONTENIDO.blog y redibuja el blog si está a la vista */
+function redibujarBlog(){POSTS.length=0;POSTS.push(...(CT.blog||window.POSTS||[]).filter(verNota));const h=here().split('?')[0].split('/');
+  if(h[0]==='blog'){if(h[1]&&!POSTS.some(x=>x.sl===h[1]))go('#/blog',1);else drawBlog(h[1])}}
 
 /* ---- rutas ---- */
 const PAGES=['inicio','catalogo','ejemplares','clientes','empresa','contacto','especie','blog'];

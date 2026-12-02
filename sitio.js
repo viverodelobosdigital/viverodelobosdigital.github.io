@@ -46,6 +46,25 @@ const here=()=>window.VDL_RUTA||(PUB?fromPath():location.hash.slice(2)||'inicio'
 function go(h,rep,quiet){if(PUB){history[rep?'replaceState':'pushState'](null,'',toPath(h));quiet||route()}else if(quiet)history.replaceState(null,'',h);else if(rep)location.replace(h);else location.hash=h}
 const IMG=u=>PUB?'/'+u:u;if(PUB)Object.values(window.FOTOS||{}).forEach(p=>{p.t='/'+p.t;p.g=p.g.map(u=>'/'+u);if(p.d)p.d=p.d.map(u=>'/'+u)});
 let TR=s=>s;const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
+/* especies: lo que se cambió desde el panel (CONTENIDO.especies: {nombre científico: {com, f:{dato de la ficha: valor}, en:{…}, p:{t, g:[fotos], o}}})
+   pisa al nombre común, a la ficha y a las fotos de fábrica. En la ficha, un dato vacío ('' o null) lo borra. com0, f0 y p0 guardan lo de fábrica. */
+const UIC={'Jardín pequeño':'a','Parque':'b','Jardín rocoso':'c','Taludes':'d','Cubresuelo':'e','Maceta / contenedor':'f','Borduras':'j','Seto / cerco':'k','Cortina rompeviento':'m','Alineación':'n'};
+SP.forEach(s=>{s.com0=s.com;s.f0=s.f;s.p0=s.p});
+function armarEsp(s){const o=(CT.especies||{})[s.n]||{},of=o.f;let f=s.f0;
+  if(of){f=Object.assign({},f,of);
+    if(f.ic){let ic=f.ic;const u0=(s.f0&&s.f0.us)||[];   /* los íconos de Referencias siguen a los usos y a la exposición que se cambien */
+      if(of.us){u0.forEach(u=>{if(!of.us.includes(u)&&UIC[u])ic=ic.replace(UIC[u],'')});of.us.forEach(u=>{if(!u0.includes(u)&&UIC[u]&&!ic.includes(UIC[u]))ic+=UIC[u]})}
+      if(of.ex!=null){const e=norm(of.ex);ic=ic.replace(/[ABC]/g,'')+(e.startsWith('sol')?'A':'')+(e.includes('media')?'B':'')+(/(^| )sombra/.test(e.replace(/media sombra/g,''))?'C':'')}
+      f.ic=ic}}
+  s.com=o.com!=null?o.com:s.com0;
+  if(o.com!=null&&f&&f.nc){f=Object.assign({},f);if(o.com)f.nc=o.com;else delete f.nc}
+  s.f=f;s.p=o.p?(o.p.g&&o.p.g.length?{t:IMG(o.p.t||o.p.g[0]),g:o.p.g.map(IMG),o:o.p.o}:undefined):s.p0;s.k=norm(s.n+' '+s.com);return s}
+if(CT.especies)SP.forEach(armarEsp);
+/* textos libres de la ficha en inglés: los de fichas-en.js con lo cambiado desde el panel encima; un dato borrado en español tampoco se muestra en inglés */
+function fichaEn(s){const o=(CT.especies||{})[s.n]||{},e=Object.assign({},(window.FICHAS_EN||{})[s.n]);
+  for(const k in o.en||{}){if(o.en[k])e[k]=o.en[k];else delete e[k]}
+  for(const k in o.f||{})if(o.f[k]===''&&!(o.en&&o.en[k]))delete e[k];
+  return Object.keys(e).length?e:null}
 
 /* ---- SEO: título y descripción de cada página. En el sitio publicado van además escritos en el HTML de cada dirección. ---- */
 const MD=$('meta[name="description"]');
@@ -94,6 +113,10 @@ const CATX=[
  ['y enredaderas','and vines','{n} trepadoras y enredaderas de producción propia: bignonias, jazmines, santa ritas, hiedras, rosales trepadores y madreselvas, para pérgolas, muros y cercos. Cada una con su ficha técnica.','{n} climbers and vines grown in our nursery: bignonias, jasmines, bougainvilleas, ivies, climbing roses and honeysuckles, for pergolas, walls and fences. Each with its technical sheet.'],
  ['y cañas','and canes','{n} especies de bambú de producción propia, para cercos y pantallas verdes. Cada una con su ficha técnica.','{n} bamboo species grown in our nursery, for hedges and green screens. Each with its technical sheet.']];
 const CATEN=['Trees','Conifers','Shrubs','Fruit trees','Perennials','Palms','Climbers','Bamboos'];
+/* lo que se cambió desde el panel (CONTENIDO.cats: {número de categoría: {es:[complemento, presentación], en:[…]}}) pisa a los textos de arriba */
+const CATX0=CATX.map(x=>x.slice());
+function aplicarCats(){const c=CT.cats||{};CATX0.forEach((x,i)=>{const o=c[i]||{};CATX[i]=[o.es?o.es[0]:x[0],o.en?o.en[0]:x[1],o.es?o.es[1]:x[2],o.en?o.en[1]:x[3]]})}
+aplicarCats();
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ---- medición (Google Analytics 4): visitas por página y consultas. Corre solo en el sitio publicado y en su dominio;
@@ -247,7 +270,7 @@ function fichaHTML(f,s,t){const sil=f.h&&f.cp&&esArbol(f),ve=f.ve||'',us=f.us||[
   ${f.dl?`<section class="fx-card w6"><h2>Descripción</h2><p>${esc(f.dl)}</p></section>`:''}
   ${faqHTML(f,s,t)}${relHTML(s)}
   </div><p class="fx-note">${f.src==='v'?'Porte, rusticidad y usos según bibliografía de referencia europea; pueden variar en la región pampeana.':'Valores orientativos para la región pampeana.'} El desarrollo de cada planta depende del suelo, el clima y el manejo; ante la duda, consultá a nuestro equipo técnico.</p>`}
-function showFicha(sl){const s=SP.find(x=>x.sl===sl);if(!s)return false;cur=s;fq=inList(s.n)?.q||1;const en=lang==='en'&&(window.FICHAS_EN||{})[s.n],f=s.f&&en?Object.assign({},s.f,en,{fc0:s.f.fc,ve0:s.f.ve,ra0:s.f.ra}):s.f,t=f?.nc||s.com||s.sci;
+function showFicha(sl){const s=SP.find(x=>x.sl===sl);if(!s)return false;cur=s;fq=inList(s.n)?.q||1;const en=lang==='en'&&fichaEn(s),f=s.f&&en?Object.assign({},s.f,en,{fc0:s.f.fc,ve0:s.f.ve,ra0:s.f.ra}):s.f,t=f?.nc||s.com||s.sci;
   $('#f-com').textContent=t;$('#f-sci').textContent=t===s.sci?'':s.sci;
   $('#f-lead').textContent=f?f.d:SINF(s);
   /* panel lateral: lo principal del árbol de un vistazo (el detalle completo va en las tarjetas de abajo); sin ficha, solo lo comercial */
@@ -402,8 +425,11 @@ function histTira(caja,hi){const f=$('.hist-f',caja);caja.hidden=!hi.length;
   f.scrollLeft=0;carrusel(f)}
 histTira($('#home-hist'),HISTORIAS());
 /* para el panel: cómo viene todo de fábrica y cómo volver a dibujar lo que cambió sin recargar */
-if(!PUB)window.VDL_FABRICA={datos:DT0,seo:SEO0,equipo:EQ0,historias:HIST0};
-function redibujarContenido(){aplicarDatos(lang);drawEquipo();histTira($('#home-hist'),HISTORIAS());const h=here().split('?');if(h[0]==='clientes'){const k=new URLSearchParams(h[1]||'').get('s');if(SEG[k])drawObras(k)}}
+if(!PUB)window.VDL_FABRICA={datos:DT0,seo:SEO0,equipo:EQ0,historias:HIST0,cats:CATX0};
+function redibujarContenido(){aplicarDatos(lang);drawEquipo();histTira($('#home-hist'),HISTORIAS());aplicarCats();catHead.k=null;SP.forEach(armarEsp);
+  const h=here().split('?'),sl=h[0].split('/');if(h[0]==='clientes'){const k=new URLSearchParams(h[1]||'').get('s');if(SEG[k])drawObras(k)}
+  else if(h[0]==='catalogo')drawCat();else if(sl[0]==='especie'&&cur&&cur.sl===sl[1])showFicha(cur.sl)}
+function redibujarEspecie(n){const s=SP.find(x=>x.n===n);if(!s)return;armarEsp(s);const h=here().split('?')[0];if(h==='especie/'+s.sl)showFicha(s.sl);else if(h==='catalogo')drawCat()}
 function setClient(k){k=SEG[k]?k:'';const s=SEG[k];$('#seg-det').hidden=!s;$('#seg-tabs').classList.toggle('ab',!!s);$$('#seg-tabs a').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)});
   if(!s){$('#seg-title').innerHTML='<span class="it">Cuatro formas de</span> trabajar juntos';$('#seg-lead').textContent='Del jardín de casa a la obra pública y la exportación. Cada caso tiene su equipo y su forma de presupuestar.';seo(...SEOC[lang==='en'?1:0]);return}
   drawObras(k);$('#seg-title').innerHTML=lang==='en'&&s.te||s.t;$('#seg-lead').textContent=s.l;$('#seg-h').textContent=s.h;$('#seg-p1').textContent=s.p1;$('#seg-p2').textContent=s.p2;$('#seg-cta-t').textContent=s.c;$('#seg-cta').setAttribute('href','#/contacto?s='+k);$('#seg-img').src=IMG(s.img);$('#seg-img').alt=s.h;seo(...(SEOG[k][lang==='en'?1:0]||SEOG[k][0]));

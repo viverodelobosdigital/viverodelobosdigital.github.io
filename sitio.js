@@ -441,7 +441,10 @@ function setClient(k){k=SEG[k]?k:'';const s=SEG[k],x=$('#seg-x');$('#seg-det').h
   $('#seg-offer').innerHTML=s.o.map(o=>`<div><h3>${o[0]}</h3><p>${o[1]}</p></div>`).join('')}
 /* tocar una tarjeta abre su información sin saltar arriba (y cambia la dirección); tocar la abierta la cierra */
 $('#seg-tabs').addEventListener('click',e=>{const a=e.target.closest('.cli-a');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const c=a.parentNode,k=c.classList.contains('on')?'':c.dataset.k;
-  go('#/clientes'+(k?'?s='+k:''),0,1);setClient(k);medirVista();if(k)requestAnimationFrame(()=>scrollTo({top:$('#seg-tabs').getBoundingClientRect().top+scrollY-104,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))});
+  /* cambiar de solapa no mueve la pantalla: las solapas quedan donde estaban; solo si quedaron tapadas o muy abajo se acomodan */
+  const t=$('#seg-tabs'),y0=t.getBoundingClientRect().top;go('#/clientes'+(k?'?s='+k:''),0,1);setClient(k);medirVista();if(!k)return;
+  const y1=t.getBoundingClientRect().top;if(y1!==y0)scrollTo({top:scrollY+y1-y0,behavior:'instant'});
+  if(y0<90||y0>innerHeight*.55)requestAnimationFrame(()=>scrollTo({top:t.getBoundingClientRect().top+scrollY-104,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))});
 
 /* ---- aparición ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.1});

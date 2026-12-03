@@ -353,25 +353,54 @@ dialog .com{font-size:18px;color:var(--muted);margin:8px 0 22px}
 .prose{background:var(--surface);border-radius:var(--r);padding:40px;display:flex;flex-direction:column;gap:18px}
 .prose h2{font-size:clamp(30px,3.4vw,50px)}
 .prose p{color:var(--muted);font-size:17px}
-/* ---------- clientes: cuatro tarjetas; al tocar una se abre su información debajo ---------- */
-.cli{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 14px}
-.cli-c{border-radius:var(--r);padding:28px;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;transition:background .3s,color .3s,translate .25s var(--ease)}
-.cli-c:hover{translate:0 -3px}.cli-c:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.cli-c h2{font-size:clamp(26px,2.3vw,34px);letter-spacing:-.012em;margin-bottom:12px}
-.cli-c p{font-size:15.5px;opacity:.85}
+/* ---------- clientes: cuatro tarjetas; la elegida se abre en su lugar.
+   En la compu se ensancha y las otras quedan como franjas angostas con el nombre de costado; en el celular se despliega hacia abajo. ---------- */
+.cli{display:flex;gap:14px;margin:0 0 14px}
+.cli-c{flex:1 1 0;min-width:0;border-radius:var(--r);display:flex;flex-direction:column;transition:flex .6s var(--ease)}
+.cli-a{flex:1;padding:28px;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;border-radius:var(--r);transition:translate .25s var(--ease)}
+.cli-a:hover{translate:0 -3px}.cli-a:focus-visible{outline:3px solid currentColor;outline-offset:-7px}
+.cli-a h2{font-size:clamp(26px,2.3vw,34px);letter-spacing:-.012em;margin-bottom:12px}
+.cli-a p{font-size:15.5px;opacity:.85}
 .cli-m{margin-top:auto;padding-top:22px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
 .cli-m b{font-weight:600}
-.cli-m i{width:30px;height:30px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:19px;line-height:1;padding-bottom:1px;transition:rotate .3s var(--ease)}
+.cli-m i{width:30px;height:30px;flex:none;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:19px;line-height:1;padding-bottom:1px;transition:rotate .3s var(--ease)}
 .cli-c.on .cli-m i{rotate:45deg}
-/* con una abierta, las cuatro quedan chicas arriba y la elegida conserva su color */
-.cli.ab .cli-c{min-height:0;padding:18px 22px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
-.cli.ab .cli-c p,.cli.ab .cli-m b{display:none}
-.cli.ab .cli-c h2{font-size:clamp(19px,1.6vw,23px);margin:0}
-.cli.ab .cli-m{margin:0;padding:0}
-.cli.ab .cli-c:not(.on){background:var(--soft);color:var(--ink)}
+/* la abierta: el nombre chico arriba con la ×, y debajo su información */
+.cli-c.on .cli-a{flex:none;min-height:0;padding:22px 28px 0;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+.cli-c.on .cli-a:hover{translate:none}
+.cli-c.on .cli-a p,.cli-c.on .cli-m b{display:none}
+.cli-c.on .cli-a h2{font-size:clamp(19px,1.6vw,23px);margin:0}
+.cli-c.on .cli-m{margin:0;padding:0}
+#seg-x{padding:26px 28px 28px;animation:vn .55s .22s var(--ease) both}
+.cli-x2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cli-t{display:flex;flex-direction:column;gap:16px}
+.cli-t h3{font-size:clamp(30px,3.2vw,46px);letter-spacing:-.015em;line-height:1.02}
+.cli-t p{font-size:16.5px;opacity:.88}
+.cli-t .btn{align-self:flex-start;margin-top:auto}
+.cli-f{border-radius:20px;overflow:hidden;min-height:360px;background:rgba(0,0,0,.08)}
+.cli-f img{width:100%;height:100%;object-fit:cover}
+#seg-x .offer{margin-top:24px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+#seg-x .offer div{background:color-mix(in srgb,currentColor 9%,transparent)}
+#seg-x .offer p{color:inherit;opacity:.8}
 #seg-det{animation:vn .5s var(--ease) both}
-@media (max-width:1040px){.cli{grid-template-columns:1fr 1fr}.cli-c{min-height:230px}}
-@media (max-width:640px){.cli{grid-template-columns:1fr;gap:10px}.cli-c{min-height:0;padding:22px}.cli.ab{grid-template-columns:1fr 1fr;gap:8px}.cli.ab .cli-c{padding:13px 14px;border-radius:18px}.cli.ab .cli-c h2{font-size:16px}.cli.ab .cli-m i{width:24px;height:24px;font-size:16px}}
+@media (min-width:1041px){
+  .cli.ab .cli-c:not(.on){flex:0 0 78px}
+  .cli.ab .cli-c:not(.on) .cli-a{padding:22px 0;align-items:center;justify-content:flex-start;gap:18px}
+  .cli.ab .cli-c:not(.on) .cli-a p,.cli.ab .cli-c:not(.on) .cli-m b{display:none}
+  .cli.ab .cli-c:not(.on) .cli-m{order:-1;margin:0;padding:0}
+  .cli.ab .cli-c:not(.on) .cli-a h2{writing-mode:vertical-rl;rotate:180deg;white-space:nowrap;font-size:22px;margin:0}
+}
+@media (max-width:1040px){
+  .cli{display:grid;grid-template-columns:1fr 1fr}.cli-a{min-height:230px}
+  .cli.ab{grid-template-columns:1fr}
+  .cli.ab .cli-c:not(.on) .cli-a{min-height:0;padding:16px 22px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+  .cli.ab .cli-c:not(.on) .cli-a p,.cli.ab .cli-c:not(.on) .cli-m b{display:none}
+  .cli.ab .cli-c:not(.on) .cli-a h2{font-size:19px;margin:0}
+  .cli.ab .cli-c:not(.on) .cli-m{margin:0;padding:0}
+  .cli-x2{grid-template-columns:1fr;gap:20px}
+  .cli-f{order:-1;min-height:0;aspect-ratio:4/3}
+}
+@media (max-width:640px){.cli{grid-template-columns:1fr;gap:10px}.cli.ab{gap:8px}.cli-a{min-height:0;padding:22px}.cli-c.on .cli-a{padding:18px 20px 0}.cli.ab .cli-c:not(.on) .cli-a{padding:14px 20px}#seg-x{padding:20px 20px 22px}.cli-m i{width:26px;height:26px;font-size:17px}}
 .offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:14px}
 .offer div{background:var(--surface);border-radius:20px;padding:24px}
 .offer h3{font-size:21px;margin-bottom:8px;letter-spacing:-.008em}
@@ -806,17 +835,20 @@ form.card .fld textarea{flex:1}
   <div class="wrap">
     <header class="ph"><h1 id="seg-title"></h1><p id="seg-lead"></p></header>
     <div class="cli" id="seg-tabs">
-      <a class="cli-c s1" data-k="min" href="#/clientes?s=min" aria-expanded="false" aria-controls="seg-det"><h2 data-ed="clientes.t1">Clientes minoristas</h2><p data-ed="clientes.t2">Te esperamos en el vivero para asesorarte y mostrarte las plantas más adecuadas según tu clima, suelo y presupuesto.</p><span class="cli-m"><b data-ed="clientes.t3">Ver más</b><i data-ed-no="clientes.t4" aria-hidden="true">+</i></span></a>
-      <a class="cli-c s2" data-k="pro" href="#/clientes?s=pro" aria-expanded="false" aria-controls="seg-det"><h2 data-ed="clientes.t5">Proyectos y desarrollos</h2><p data-ed="clientes.t6">Asesoramos en diseño, proveemos e implantamos todas las plantas para proyectos en grandes superficies. Servicio llave en mano.</p><span class="cli-m"><b data-ed="clientes.t7">Ver más</b><i data-ed-no="clientes.t8" aria-hidden="true">+</i></span></a>
-      <a class="cli-c s3" data-k="ofi" href="#/clientes?s=ofi" aria-expanded="false" aria-controls="seg-det"><h2 data-ed="clientes.t9">Organismos oficiales</h2><p data-ed="clientes.t10">Forestación y parquización para reparticiones nacionales, provinciales y municipales, desde el armado de pliegos hasta la ejecución.</p><span class="cli-m"><b data-ed="clientes.t11">Ver más</b><i data-ed-no="clientes.t12" aria-hidden="true">+</i></span></a>
-      <a class="cli-c s4" data-k="exp" href="#/clientes?s=exp" aria-expanded="false" aria-controls="seg-det"><h2 data-ed="clientes.t13">Comercio exterior</h2><p data-ed="clientes.t14">Preparamos, acondicionamos y cargamos cada pedido en nuestras instalaciones, con controles fitosanitarios de SENASA para el país de destino.</p><span class="cli-m"><b data-ed="clientes.t15">Ver más</b><i data-ed-no="clientes.t16" aria-hidden="true">+</i></span></a>
+      <div class="cli-c s1" data-k="min"><a class="cli-a" href="#/clientes?s=min" aria-expanded="false" aria-controls="seg-x"><h2 data-ed="clientes.t1">Clientes minoristas</h2><p data-ed="clientes.t2">Te esperamos en el vivero para asesorarte y mostrarte las plantas más adecuadas según tu clima, suelo y presupuesto.</p><span class="cli-m"><b data-ed="clientes.t3">Ver más</b><i data-ed-no="clientes.t4" aria-hidden="true">+</i></span></a></div>
+      <div class="cli-c s2" data-k="pro"><a class="cli-a" href="#/clientes?s=pro" aria-expanded="false" aria-controls="seg-x"><h2 data-ed="clientes.t5">Proyectos y desarrollos</h2><p data-ed="clientes.t6">Asesoramos en diseño, proveemos e implantamos todas las plantas para proyectos en grandes superficies. Servicio llave en mano.</p><span class="cli-m"><b data-ed="clientes.t7">Ver más</b><i data-ed-no="clientes.t8" aria-hidden="true">+</i></span></a></div>
+      <div class="cli-c s3" data-k="ofi"><a class="cli-a" href="#/clientes?s=ofi" aria-expanded="false" aria-controls="seg-x"><h2 data-ed="clientes.t9">Organismos oficiales</h2><p data-ed="clientes.t10">Forestación y parquización para reparticiones nacionales, provinciales y municipales, desde el armado de pliegos hasta la ejecución.</p><span class="cli-m"><b data-ed="clientes.t11">Ver más</b><i data-ed-no="clientes.t12" aria-hidden="true">+</i></span></a></div>
+      <div class="cli-c s4" data-k="exp"><a class="cli-a" href="#/clientes?s=exp" aria-expanded="false" aria-controls="seg-x"><h2 data-ed="clientes.t13">Comercio exterior</h2><p data-ed="clientes.t14">Preparamos, acondicionamos y cargamos cada pedido en nuestras instalaciones, con controles fitosanitarios de SENASA para el país de destino.</p><span class="cli-m"><b data-ed="clientes.t15">Ver más</b><i data-ed-no="clientes.t16" aria-hidden="true">+</i></span></a></div>
+    </div>
+    <!-- la información de cada tipo de cliente: se mueve adentro de la tarjeta elegida -->
+    <div id="seg-x" hidden>
+      <div class="cli-x2">
+        <div class="cli-t"><h3 id="seg-h"></h3><p id="seg-p1"></p><p id="seg-p2"></p><a class="btn b-lime" id="seg-cta" href="#/contacto"><span id="seg-cta-t"></span> <span class="ar"></span></a></div>
+        <div class="cli-f"><img id="seg-img" alt=""></div>
+      </div>
+      <div class="offer" id="seg-offer"></div>
     </div>
     <div id="seg-det" hidden>
-    <div class="two">
-      <div class="prose"><h2 id="seg-h"></h2><p id="seg-p1"></p><p id="seg-p2"></p><a class="btn b-lime" id="seg-cta" style="align-self:flex-start;margin-top:auto" href="#/contacto"><span id="seg-cta-t"></span> <span class="ar"></span></a></div>
-      <div class="photo"><img id="seg-img" alt=""></div>
-    </div>
-    <div class="offer" id="seg-offer"></div>
     <div class="obras" id="seg-obras" hidden><h2 data-ed="clientes.t17">Proyectos <span class="it">realizados</span></h2><div class="obras-g" id="obras-g"></div></div>
     <div class="hist" id="seg-hist" hidden><div class="hist-t"><h2 data-ed="clientes.t18"><span class="it">Lo comparten</span> nuestros clientes</h2><a data-ed="clientes.t19" class="btn b-ghost" target="_blank" rel="noopener" data-va="ig_historias" href="https://www.instagram.com/stories/highlights/17887100895538934/">Ver en Instagram <span class="ar"></span></a></div><div class="car"><button data-ed-no="clientes.t20" type="button" class="car-b" data-g="-1" aria-label="Historias anteriores">←</button><button data-ed-no="clientes.t21" type="button" class="car-b" data-g="1" aria-label="Más historias">→</button><div class="hist-f" id="hist-f"></div></div></div>
     </div>
@@ -916,7 +948,7 @@ form.card .fld textarea{flex:1}
       <div><h4 data-ed="pie.t11">Clientes</h4><a data-ed="pie.t12" href="#/clientes?s=min">Minoristas</a><a data-ed="pie.t13" href="#/clientes?s=pro">Proyectos y desarrollos</a><a data-ed="pie.t14" href="#/clientes?s=ofi">Organismos oficiales</a><a data-ed="pie.t15" href="#/clientes?s=exp">Comercio exterior</a></div>
       <div><h4 data-ed="pie.t16">Redes</h4><a data-ed="pie.t17" target="_blank" rel="noopener" data-va="instagram" href="https://www.instagram.com/viverolobos/">Instagram</a><a data-ed="pie.t18" target="_blank" rel="noopener" data-va="facebook" href="https://www.facebook.com/viverolobos">Facebook</a><a data-ed="pie.t19" target="_blank" rel="noopener" data-va="linkedin" href="https://www.linkedin.com/company/vivero-de-lobos/">LinkedIn</a></div>
     </div>
-    <p data-ed="pie.t22" style="margin-top:34px;font-size:12.5px;opacity:.6">© Vivero de Lobos. Las fotos de este sitio son nuestras: no se pueden usar sin permiso.</p>
+    <p data-ed="pie.t22" style="margin-top:34px;font-size:12.5px;opacity:.6">© 2026 Vivero de Lobos. Todos los derechos reservados. Se prohíbe la reproducción total o parcial de los textos, fotografías y videos de este sitio sin autorización previa y por escrito.</p>
   </div>
   <div data-ed="pie.t20" class="word" aria-hidden="true">Vivero de Lobos</div>
 </footer>
@@ -1380,13 +1412,13 @@ function redibujarContenido(){aplicarDatos(lang);drawEquipo();histTira($('#home-
   const h=here().split('?'),sl=h[0].split('/');if(h[0]==='clientes'){const k=new URLSearchParams(h[1]||'').get('s');if(SEG[k])drawObras(k)}
   else if(h[0]==='catalogo')drawCat();else if(sl[0]==='especie'&&cur&&cur.sl===sl[1])showFicha(cur.sl)}
 function redibujarEspecie(n){const s=SPT.find(x=>x.n===n);if(!s)return;armarEsp(s);filtrarSP();contarSP();catHead.k=null;const h=here().split('?')[0];if(h==='especie/'+s.sl){if(!showFicha(s.sl))go('#/catalogo',1)}else if(h==='catalogo')drawCat()}
-function setClient(k){k=SEG[k]?k:'';const s=SEG[k];$('#seg-det').hidden=!s;$('#seg-tabs').classList.toggle('ab',!!s);$$('#seg-tabs a').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)});
+function setClient(k){k=SEG[k]?k:'';const s=SEG[k],x=$('#seg-x');$('#seg-det').hidden=x.hidden=!s;$('#seg-tabs').classList.toggle('ab',!!s);$$('#seg-tabs .cli-c').forEach(c=>{const on=c.dataset.k===k;c.classList.toggle('on',on);$('.cli-a',c).setAttribute('aria-expanded',on);if(on&&x.parentNode!==c)c.append(x)});
   if(!s){$('#seg-title').innerHTML='<span class="it">Cuatro formas de</span> trabajar juntos';$('#seg-lead').textContent='Del jardín de casa a la obra pública y la exportación. Cada caso tiene su equipo y su forma de presupuestar.';seo(...SEOC[lang==='en'?1:0]);return}
   drawObras(k);$('#seg-title').innerHTML=lang==='en'&&s.te||s.t;$('#seg-lead').textContent=s.l;$('#seg-h').textContent=s.h;$('#seg-p1').textContent=s.p1;$('#seg-p2').textContent=s.p2;$('#seg-cta-t').textContent=s.c;$('#seg-cta').setAttribute('href','#/contacto?s='+k);$('#seg-img').src=IMG(s.img);$('#seg-img').alt=s.h;seo(...(SEOG[k][lang==='en'?1:0]||SEOG[k][0]));
   $('#seg-offer').innerHTML=s.o.map(o=>`<div><h3>${o[0]}</h3><p>${o[1]}</p></div>`).join('')}
 /* tocar una tarjeta abre su información sin saltar arriba (y cambia la dirección); tocar la abierta la cierra */
-$('#seg-tabs').addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const k=a.classList.contains('on')?'':a.dataset.k;
-  go('#/clientes'+(k?'?s='+k:''),0,1);setClient(k);medirVista();if(k)requestAnimationFrame(()=>scrollTo({top:$('#seg-tabs').getBoundingClientRect().top+scrollY-104,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))});
+$('#seg-tabs').addEventListener('click',e=>{const a=e.target.closest('.cli-a');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const c=a.parentNode,k=c.classList.contains('on')?'':c.dataset.k;
+  go('#/clientes'+(k?'?s='+k:''),0,1);setClient(k);medirVista();if(k)requestAnimationFrame(()=>scrollTo({top:c.getBoundingClientRect().top+scrollY-104,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))});
 
 /* ---- aparición ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.1});

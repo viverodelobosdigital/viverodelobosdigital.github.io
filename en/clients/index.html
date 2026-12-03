@@ -24,7 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="preload" as="font" type="font/woff" href="/fuentes/rawengulk-bold.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="/fuentes/rawengulk-light.woff" crossorigin>
-<link rel="stylesheet" href="/sitio.css?v=dd93b4e1">
+<link rel="stylesheet" href="/sitio.css?v=4ebd0ccf">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://viverodelobos.com/#sitio","url":"https://viverodelobos.com/","name":"Vivero de Lobos","inLanguage":["es","en"],"publisher":{"@id":"https://viverodelobos.com/#vivero"}},{"@type":"GardenStore","@id":"https://viverodelobos.com/#vivero","name":"Vivero de Lobos","url":"https://viverodelobos.com/","logo":"https://viverodelobos.com/img/vivero-de-lobos-logo-blanco.svg","image":"https://viverodelobos.com/img/vivero-de-lobos.jpg","description":"Vivero productor de árboles, palmeras, coníferas y arbustos desde 1947. Ejemplares y semiejemplares envasados.","foundingDate":"1947","telephone":"+5492227520020","email":"info@viverodelobos.com","address":{"@type":"PostalAddress","streetAddress":"Ruta 205 y Turdó","addressLocality":"Lobos","addressRegion":"Buenos Aires","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-35.1747072,"longitude":-59.061706},"hasMap":"https://www.google.com/maps/place/Vivero+de+Lobos/@-35.1747072,-59.061706,15z","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"13:00"}],"areaServed":{"@type":"Country","name":"Argentina"},"sameAs":["https://www.instagram.com/viverolobos/","https://www.facebook.com/viverolobos","https://www.linkedin.com/company/vivero-de-lobos/"]},{"@type":"WebPage","@id":"https://viverodelobos.com/en/clients/","url":"https://viverodelobos.com/en/clients/","name":"Who we work with: gardens, projects, export | Vivero de Lobos","description":"Four ways to work with the nursery: retail clients, projects and developments, public bodies and export. Each case has its own team and its own way of quoting.","inLanguage":"en","isPartOf":{"@id":"https://viverodelobos.com/#sitio"},"about":{"@id":"https://viverodelobos.com/#vivero"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://viverodelobos.com/en/"},{"@type":"ListItem","position":2,"name":"Clients","item":"https://viverodelobos.com/en/clients/"}]}]}</script>
 </head>
@@ -56,17 +56,20 @@
   <div class="wrap">
     <header class="ph"><h1 id="seg-title"><span class="it">Four ways to</span> work together</h1><p id="seg-lead">From home gardens to public works and export. Each case has its own team and its own way of quoting.</p></header>
     <div class="cli" id="seg-tabs">
-      <a class="cli-c s1" data-k="min" href="/en/retail/" aria-expanded="false" aria-controls="seg-det"><h2>Retail clients</h2><p>Visit us at the nursery: we will advise you and show you the best plants for your climate, soil and budget.</p><span class="cli-m"><b>Learn more</b><i aria-hidden="true">+</i></span></a>
-      <a class="cli-c s2" data-k="pro" href="/en/projects/" aria-expanded="false" aria-controls="seg-det"><h2>Projects and developments</h2><p>We advise on design, supply and plant everything for large-scale projects. Turnkey service.</p><span class="cli-m"><b>Learn more</b><i aria-hidden="true">+</i></span></a>
-      <a class="cli-c s3" data-k="ofi" href="/en/public-sector/" aria-expanded="false" aria-controls="seg-det"><h2>Public sector</h2><p>Tree planting and landscaping for national, provincial and municipal agencies, from tender documents to execution.</p><span class="cli-m"><b>Learn more</b><i aria-hidden="true">+</i></span></a>
-      <a class="cli-c s4" data-k="exp" href="/en/export/" aria-expanded="false" aria-controls="seg-det"><h2>Export</h2><p>We prepare, condition and load every order at our facilities, with SENASA phytosanitary controls for the destination country.</p><span class="cli-m"><b>Learn more</b><i aria-hidden="true">+</i></span></a>
+      <div class="cli-c s1" data-k="min"><a class="cli-a" href="/en/retail/" aria-expanded="false" aria-controls="seg-x"><h2>Retail clients</h2><p>Visit us at the nursery: we will advise you and show you the best plants for your climate, soil and budget.</p><span class="cli-m"><b>Learn more</b><i aria-hidden="true">+</i></span></a></div>
+      <div class="cli-c s2" data-k="pro"><a class="cli-a" href="/en/projects/" aria-expanded="false" aria-controls="seg-x"><h2>Projects and developments</h2><p>We advise on design, supply and plant everything for large-scale projects. Turnkey service.</p><span class="cli-m"><b>Learn more</b><i aria-hidden="true">+</i></span></a></div>
+      <div class="cli-c s3" data-k="ofi"><a class="cli-a" href="/en/public-sector/" aria-expanded="false" aria-controls="seg-x"><h2>Public sector</h2><p>Tree planting and landscaping for national, provincial and municipal agencies, from tender documents to execution.</p><span class="cli-m"><b>Learn more</b><i aria-hidden="true">+</i></span></a></div>
+      <div class="cli-c s4" data-k="exp"><a class="cli-a" href="/en/export/" aria-expanded="false" aria-controls="seg-x"><h2>Export</h2><p>We prepare, condition and load every order at our facilities, with SENASA phytosanitary controls for the destination country.</p><span class="cli-m"><b>Learn more</b><i aria-hidden="true">+</i></span></a></div>
+    </div>
+    <!-- la información de cada tipo de cliente: se mueve adentro de la tarjeta elegida -->
+    <div id="seg-x" hidden="">
+      <div class="cli-x2">
+        <div class="cli-t"><h3 id="seg-h"></h3><p id="seg-p1"></p><p id="seg-p2"></p><a class="btn b-lime" id="seg-cta" href="/en/contact/"><span id="seg-cta-t"></span> <span class="ar"></span></a></div>
+        <div class="cli-f"><img id="seg-img" alt=""></div>
+      </div>
+      <div class="offer" id="seg-offer"></div>
     </div>
     <div id="seg-det" hidden="">
-    <div class="two">
-      <div class="prose"><h2 id="seg-h"></h2><p id="seg-p1"></p><p id="seg-p2"></p><a class="btn b-lime" id="seg-cta" style="align-self:flex-start;margin-top:auto" href="/en/contact/"><span id="seg-cta-t"></span> <span class="ar"></span></a></div>
-      <div class="photo"><img id="seg-img" alt=""></div>
-    </div>
-    <div class="offer" id="seg-offer"></div>
     <div class="obras" id="seg-obras" hidden=""><h2>Projects <span class="it">completed</span></h2><div class="obras-g" id="obras-g"></div></div>
     <div class="hist" id="seg-hist" hidden=""><div class="hist-t"><h2><span class="it">Shared by</span> our clients</h2><a class="btn b-ghost" target="_blank" rel="noopener" href="https://www.instagram.com/stories/highlights/17887100895538934/">See on Instagram <span class="ar"></span></a></div><div class="car"><button type="button" class="car-b" data-g="-1" aria-label="Previous stories">←</button><button type="button" class="car-b" data-g="1" aria-label="More stories">→</button><div class="hist-f" id="hist-f"></div></div></div>
     </div>
@@ -103,7 +106,7 @@
       <div><h4>Clients</h4><a href="/en/retail/">Retail</a><a href="/en/projects/">Projects and developments</a><a href="/en/public-sector/">Public sector</a><a href="/en/export/">Export</a></div>
       <div><h4>Social</h4><a target="_blank" rel="noopener" href="https://www.instagram.com/viverolobos/">Instagram</a><a target="_blank" rel="noopener" href="https://www.facebook.com/viverolobos">Facebook</a><a target="_blank" rel="noopener" href="https://www.linkedin.com/company/vivero-de-lobos/">LinkedIn</a></div>
     </div>
-    <p style="margin-top:34px;font-size:12.5px;opacity:.6">© Vivero de Lobos. The photos on this site are ours and may not be used without permission.</p>
+    <p style="margin-top:34px;font-size:12.5px;opacity:.6">© 2026 Vivero de Lobos. All rights reserved. No part of the text, photographs or videos on this site may be reproduced without prior written permission.</p>
   </div>
   <div class="word" aria-hidden="true">Vivero de Lobos</div>
 </footer>
@@ -136,14 +139,14 @@
 
 
 <script>window.VDL_PUB={origen:"https://viverodelobos.com",ga4:""}</script>
-<script src="/mains-en.js?v=57b12bda"></script>
+<script src="/mains-en.js?v=87869a4e"></script>
 <script src="/data.js?v=02257650"></script>
 <script src="/fichas.js?v=bb3f3372"></script>
 <script src="/fichas-auto.js?v=d09e0d5f"></script>
 <script src="/fotos.js?v=ae8d4844"></script>
-<script src="/idioma.js?v=1e5c5e16"></script>
+<script src="/idioma.js?v=6f6c381c"></script>
 <script src="/fichas-en.js?v=674bf531"></script>
 <script src="/blog.js?v=94df7d9e"></script>
-<script src="/sitio.js?v=c875ec38"></script>
+<script src="/sitio.js?v=b3566994"></script>
 </body>
 </html>

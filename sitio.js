@@ -434,13 +434,13 @@ function redibujarContenido(){aplicarDatos(lang);drawEquipo();histTira($('#home-
   const h=here().split('?'),sl=h[0].split('/');if(h[0]==='clientes'){const k=new URLSearchParams(h[1]||'').get('s');if(SEG[k])drawObras(k)}
   else if(h[0]==='catalogo')drawCat();else if(sl[0]==='especie'&&cur&&cur.sl===sl[1])showFicha(cur.sl)}
 function redibujarEspecie(n){const s=SPT.find(x=>x.n===n);if(!s)return;armarEsp(s);filtrarSP();contarSP();catHead.k=null;const h=here().split('?')[0];if(h==='especie/'+s.sl){if(!showFicha(s.sl))go('#/catalogo',1)}else if(h==='catalogo')drawCat()}
-function setClient(k){k=SEG[k]?k:'';const s=SEG[k];$('#seg-det').hidden=!s;$('#seg-tabs').classList.toggle('ab',!!s);$$('#seg-tabs a').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)});
+function setClient(k){k=SEG[k]?k:'';const s=SEG[k],x=$('#seg-x');$('#seg-det').hidden=x.hidden=!s;$('#seg-tabs').classList.toggle('ab',!!s);$$('#seg-tabs .cli-c').forEach(c=>{const on=c.dataset.k===k;c.classList.toggle('on',on);$('.cli-a',c).setAttribute('aria-expanded',on);if(on&&x.parentNode!==c)c.append(x)});
   if(!s){$('#seg-title').innerHTML='<span class="it">Cuatro formas de</span> trabajar juntos';$('#seg-lead').textContent='Del jardín de casa a la obra pública y la exportación. Cada caso tiene su equipo y su forma de presupuestar.';seo(...SEOC[lang==='en'?1:0]);return}
   drawObras(k);$('#seg-title').innerHTML=lang==='en'&&s.te||s.t;$('#seg-lead').textContent=s.l;$('#seg-h').textContent=s.h;$('#seg-p1').textContent=s.p1;$('#seg-p2').textContent=s.p2;$('#seg-cta-t').textContent=s.c;$('#seg-cta').setAttribute('href','#/contacto?s='+k);$('#seg-img').src=IMG(s.img);$('#seg-img').alt=s.h;seo(...(SEOG[k][lang==='en'?1:0]||SEOG[k][0]));
   $('#seg-offer').innerHTML=s.o.map(o=>`<div><h3>${o[0]}</h3><p>${o[1]}</p></div>`).join('')}
 /* tocar una tarjeta abre su información sin saltar arriba (y cambia la dirección); tocar la abierta la cierra */
-$('#seg-tabs').addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const k=a.classList.contains('on')?'':a.dataset.k;
-  go('#/clientes'+(k?'?s='+k:''),0,1);setClient(k);medirVista();if(k)requestAnimationFrame(()=>scrollTo({top:$('#seg-tabs').getBoundingClientRect().top+scrollY-104,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))});
+$('#seg-tabs').addEventListener('click',e=>{const a=e.target.closest('.cli-a');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const c=a.parentNode,k=c.classList.contains('on')?'':c.dataset.k;
+  go('#/clientes'+(k?'?s='+k:''),0,1);setClient(k);medirVista();if(k)requestAnimationFrame(()=>scrollTo({top:c.getBoundingClientRect().top+scrollY-104,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))});
 
 /* ---- aparición ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.1});

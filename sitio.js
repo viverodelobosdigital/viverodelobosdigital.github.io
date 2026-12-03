@@ -1,4 +1,4 @@
-window.CONTENIDO={"datos":{"hor1":"Lun a Vie 8 a 13 - 15 a 18","hor1_en":"Mon to Fri 8 a 13 - 15 a 18"}};
+window.CONTENIDO={"datos":{"hor1":"Lun a Vie 8 a 13 - 15 a 18","hor1_en":"Mon to Fri 8 a 13 - 15 a 18"},"especies":{"Acer palmatum multitronco":{"q":true},"Butia capitata export":{"q":true},"Butia yatay export":{"q":true}}};
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 /* ---- contenido editable: lo que se cambia desde el panel se guarda en contenido.js y pisa al texto o a la foto de fábrica

@@ -353,11 +353,11 @@ dialog .com{font-size:18px;color:var(--muted);margin:8px 0 22px}
 .prose{background:var(--surface);border-radius:var(--r);padding:40px;display:flex;flex-direction:column;gap:18px}
 .prose h2{font-size:clamp(30px,3.4vw,50px)}
 .prose p{color:var(--muted);font-size:17px}
-/* ---------- clientes: cuatro tarjetas; la elegida se abre en su lugar.
-   En la compu se ensancha y las otras quedan como franjas angostas con el nombre de costado; en el celular se despliega hacia abajo. ---------- */
-.cli{display:flex;gap:14px;margin:0 0 14px}
-.cli-c{flex:1 1 0;min-width:0;border-radius:var(--r);display:flex;flex-direction:column;transition:flex .6s var(--ease)}
-.cli-a{flex:1;padding:28px;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;border-radius:var(--r);transition:translate .25s var(--ease)}
+/* ---------- clientes: cuatro tarjetas. Al tocar una pasan a ser solapas de carpeta arriba, cada una con su color,
+   y la elegida queda pegada a su panel (del mismo color) con la información. ---------- */
+.cli{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 14px}
+.cli-c{min-width:0;border-radius:var(--r);display:flex;flex-direction:column}
+.cli-a{flex:1;padding:28px;min-height:300px;display:flex;flex-direction:column;align-items:flex-start;border-radius:inherit;transition:translate .25s var(--ease),opacity .2s}
 .cli-a:hover{translate:0 -3px}.cli-a:focus-visible{outline:3px solid currentColor;outline-offset:-7px}
 .cli-a h2{font-size:clamp(26px,2.3vw,34px);letter-spacing:-.012em;margin-bottom:12px}
 .cli-a p{font-size:15.5px;opacity:.85}
@@ -365,13 +365,18 @@ dialog .com{font-size:18px;color:var(--muted);margin:8px 0 22px}
 .cli-m b{font-weight:600}
 .cli-m i{width:30px;height:30px;flex:none;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:19px;line-height:1;padding-bottom:1px;transition:rotate .3s var(--ease)}
 .cli-c.on .cli-m i{rotate:45deg}
-/* la abierta: el nombre chico arriba con la ×, y debajo su información */
-.cli-c.on .cli-a{flex:none;min-height:0;padding:22px 28px 0;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
-.cli-c.on .cli-a:hover{translate:none}
-.cli-c.on .cli-a p,.cli-c.on .cli-m b{display:none}
-.cli-c.on .cli-a h2{font-size:clamp(19px,1.6vw,23px);margin:0}
-.cli-c.on .cli-m{margin:0;padding:0}
-#seg-x{padding:26px 28px 28px;animation:vn .55s .22s var(--ease) both}
+/* solapas: todas del mismo ancho, pegadas al panel; la elegida más alta y del color del panel, las otras un poco más bajas */
+.cli.ab{gap:6px;margin:0;align-items:end}
+.cli.ab .cli-c{border-radius:18px 18px 0 0}
+.cli.ab .cli-a{min-height:0;padding:14px 18px;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+.cli.ab .cli-a:hover{translate:none}
+.cli.ab .cli-a p,.cli.ab .cli-m b{display:none}
+.cli.ab .cli-a h2{font-size:clamp(16px,1.4vw,20px);line-height:1.15;margin:0}
+.cli.ab .cli-m{margin:0;padding:0}
+.cli.ab .cli-c:not(.on) .cli-m{display:none}
+.cli.ab .cli-c:not(.on) .cli-a{opacity:.72}.cli.ab .cli-c:not(.on) .cli-a:hover{opacity:1}
+.cli.ab .cli-c.on .cli-a{padding-top:20px;padding-bottom:18px}
+#seg-x{border-radius:0 0 var(--r) var(--r);padding:28px;margin-bottom:14px;animation:vn .5s var(--ease) both}
 .cli-x2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .cli-t{display:flex;flex-direction:column;gap:16px}
 .cli-t h3{font-size:clamp(30px,3.2vw,46px);letter-spacing:-.015em;line-height:1.02}
@@ -383,24 +388,22 @@ dialog .com{font-size:18px;color:var(--muted);margin:8px 0 22px}
 #seg-x .offer div{background:color-mix(in srgb,currentColor 9%,transparent)}
 #seg-x .offer p{color:inherit;opacity:.8}
 #seg-det{animation:vn .5s var(--ease) both}
-@media (min-width:1041px){
-  .cli.ab .cli-c:not(.on){flex:0 0 78px}
-  .cli.ab .cli-c:not(.on) .cli-a{padding:22px 0;align-items:center;justify-content:flex-start;gap:18px}
-  .cli.ab .cli-c:not(.on) .cli-a p,.cli.ab .cli-c:not(.on) .cli-m b{display:none}
-  .cli.ab .cli-c:not(.on) .cli-m{order:-1;margin:0;padding:0}
-  .cli.ab .cli-c:not(.on) .cli-a h2{writing-mode:vertical-rl;rotate:180deg;white-space:nowrap;font-size:22px;margin:0}
-}
 @media (max-width:1040px){
-  .cli{display:grid;grid-template-columns:1fr 1fr}.cli-a{min-height:230px}
-  .cli.ab{grid-template-columns:1fr}
-  .cli.ab .cli-c:not(.on) .cli-a{min-height:0;padding:16px 22px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
-  .cli.ab .cli-c:not(.on) .cli-a p,.cli.ab .cli-c:not(.on) .cli-m b{display:none}
-  .cli.ab .cli-c:not(.on) .cli-a h2{font-size:19px;margin:0}
-  .cli.ab .cli-c:not(.on) .cli-m{margin:0;padding:0}
+  .cli{grid-template-columns:1fr 1fr}.cli-a{min-height:230px}
+  .cli.ab{grid-template-columns:repeat(4,1fr)}
   .cli-x2{grid-template-columns:1fr;gap:20px}
   .cli-f{order:-1;min-height:0;aspect-ratio:4/3}
 }
-@media (max-width:640px){.cli{grid-template-columns:1fr;gap:10px}.cli.ab{gap:8px}.cli-a{min-height:0;padding:22px}.cli-c.on .cli-a{padding:18px 20px 0}.cli.ab .cli-c:not(.on) .cli-a{padding:14px 20px}#seg-x{padding:20px 20px 22px}.cli-m i{width:26px;height:26px;font-size:17px}}
+@media (max-width:640px){
+  .cli{grid-template-columns:1fr;gap:10px}.cli-a{min-height:0;padding:22px}
+  .cli.ab{grid-template-columns:repeat(4,1fr);gap:4px}
+  .cli.ab .cli-c{border-radius:14px 14px 0 0}
+  .cli.ab .cli-a{padding:10px 6px;justify-content:center;text-align:center}
+  .cli.ab .cli-c.on .cli-a{padding-top:14px;padding-bottom:12px}
+  .cli.ab .cli-a h2{font-size:12.5px;letter-spacing:-.01em;hyphens:none}
+  .cli.ab .cli-m{display:none}
+  #seg-x{padding:20px 18px 22px}
+}
 .offer{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:14px}
 .offer div{background:var(--surface);border-radius:20px;padding:24px}
 .offer h3{font-size:21px;margin-bottom:8px;letter-spacing:-.008em}
@@ -840,7 +843,7 @@ form.card .fld textarea{flex:1}
       <div class="cli-c s3" data-k="ofi"><a class="cli-a" href="#/clientes?s=ofi" aria-expanded="false" aria-controls="seg-x"><h2 data-ed="clientes.t9">Organismos oficiales</h2><p data-ed="clientes.t10">Forestación y parquización para reparticiones nacionales, provinciales y municipales, desde el armado de pliegos hasta la ejecución.</p><span class="cli-m"><b data-ed="clientes.t11">Ver más</b><i data-ed-no="clientes.t12" aria-hidden="true">+</i></span></a></div>
       <div class="cli-c s4" data-k="exp"><a class="cli-a" href="#/clientes?s=exp" aria-expanded="false" aria-controls="seg-x"><h2 data-ed="clientes.t13">Comercio exterior</h2><p data-ed="clientes.t14">Preparamos, acondicionamos y cargamos cada pedido en nuestras instalaciones, con controles fitosanitarios de SENASA para el país de destino.</p><span class="cli-m"><b data-ed="clientes.t15">Ver más</b><i data-ed-no="clientes.t16" aria-hidden="true">+</i></span></a></div>
     </div>
-    <!-- la información de cada tipo de cliente: se mueve adentro de la tarjeta elegida -->
+    <!-- la información de cada tipo de cliente: el panel de la carpeta, con el color de la solapa elegida -->
     <div id="seg-x" hidden>
       <div class="cli-x2">
         <div class="cli-t"><h3 id="seg-h"></h3><p id="seg-p1"></p><p id="seg-p2"></p><a class="btn b-lime" id="seg-cta" href="#/contacto"><span id="seg-cta-t"></span> <span class="ar"></span></a></div>
@@ -1412,13 +1415,14 @@ function redibujarContenido(){aplicarDatos(lang);drawEquipo();histTira($('#home-
   const h=here().split('?'),sl=h[0].split('/');if(h[0]==='clientes'){const k=new URLSearchParams(h[1]||'').get('s');if(SEG[k])drawObras(k)}
   else if(h[0]==='catalogo')drawCat();else if(sl[0]==='especie'&&cur&&cur.sl===sl[1])showFicha(cur.sl)}
 function redibujarEspecie(n){const s=SPT.find(x=>x.n===n);if(!s)return;armarEsp(s);filtrarSP();contarSP();catHead.k=null;const h=here().split('?')[0];if(h==='especie/'+s.sl){if(!showFicha(s.sl))go('#/catalogo',1)}else if(h==='catalogo')drawCat()}
-function setClient(k){k=SEG[k]?k:'';const s=SEG[k],x=$('#seg-x');$('#seg-det').hidden=x.hidden=!s;$('#seg-tabs').classList.toggle('ab',!!s);$$('#seg-tabs .cli-c').forEach(c=>{const on=c.dataset.k===k;c.classList.toggle('on',on);$('.cli-a',c).setAttribute('aria-expanded',on);if(on&&x.parentNode!==c)c.append(x)});
+function setClient(k){k=SEG[k]?k:'';const s=SEG[k],x=$('#seg-x');$('#seg-det').hidden=x.hidden=!s;$('#seg-tabs').classList.toggle('ab',!!s);$$('#seg-tabs .cli-c').forEach(c=>{const on=c.dataset.k===k;c.classList.toggle('on',on);$('.cli-a',c).setAttribute('aria-expanded',on);
+    if(on){const col=c.className.match(/\bs\d\b/)[0];if(!x.classList.contains(col)){x.className=col;x.style.animation='none';x.offsetWidth;x.style.animation=''}}});
   if(!s){$('#seg-title').innerHTML='<span class="it">Cuatro formas de</span> trabajar juntos';$('#seg-lead').textContent='Del jardín de casa a la obra pública y la exportación. Cada caso tiene su equipo y su forma de presupuestar.';seo(...SEOC[lang==='en'?1:0]);return}
   drawObras(k);$('#seg-title').innerHTML=lang==='en'&&s.te||s.t;$('#seg-lead').textContent=s.l;$('#seg-h').textContent=s.h;$('#seg-p1').textContent=s.p1;$('#seg-p2').textContent=s.p2;$('#seg-cta-t').textContent=s.c;$('#seg-cta').setAttribute('href','#/contacto?s='+k);$('#seg-img').src=IMG(s.img);$('#seg-img').alt=s.h;seo(...(SEOG[k][lang==='en'?1:0]||SEOG[k][0]));
   $('#seg-offer').innerHTML=s.o.map(o=>`<div><h3>${o[0]}</h3><p>${o[1]}</p></div>`).join('')}
 /* tocar una tarjeta abre su información sin saltar arriba (y cambia la dirección); tocar la abierta la cierra */
 $('#seg-tabs').addEventListener('click',e=>{const a=e.target.closest('.cli-a');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const c=a.parentNode,k=c.classList.contains('on')?'':c.dataset.k;
-  go('#/clientes'+(k?'?s='+k:''),0,1);setClient(k);medirVista();if(k)requestAnimationFrame(()=>scrollTo({top:c.getBoundingClientRect().top+scrollY-104,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))});
+  go('#/clientes'+(k?'?s='+k:''),0,1);setClient(k);medirVista();if(k)requestAnimationFrame(()=>scrollTo({top:$('#seg-tabs').getBoundingClientRect().top+scrollY-104,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))});
 
 /* ---- aparición ---- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.1});

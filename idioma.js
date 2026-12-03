@@ -54,7 +54,7 @@ D: {
 "Catálogo de especies": "Species catalogue", "Catálogo de árboles": "Catalogue of trees", "y plantas": "and plants",
 "Buscá por nombre científico o común, sumá especies a tu lista y pedí el presupuesto en un solo mensaje.": "Search by scientific or common name, add species to your list and request a quote in a single message.",
 "No encontramos esa especie. Escribinos y te confirmamos si la producimos.": "We could not find that species. Write to us and we will confirm whether we grow it.",
-"Mostrar más": "Show more", "Palmeras y autóctonas:": "Palms and native species:", "el listado se está cargando. Consultanos por disponibilidad.": "the list is being loaded. Ask us about availability.",
+"Mostrar más": "Show more",
 "Consultar": "Enquire", "Buscar entre las especies…": "Search species…", "Todas": "All", "Con foto": "With photo",
 "Árboles": "Trees", "Coníferas": "Conifers", "Arbustos": "Shrubs", "Frutales": "Fruit trees", "Herbáceas": "Perennials", "Palmeras": "Palms", "Trepadoras": "Climbers", "Bambúes": "Bamboos",
 "Sumar a mi lista": "Add to my list", "Quitar de mi lista": "Remove from my list", "Sumada a tu lista": "Added to your list", "Quitada de tu lista": "Removed from your list",

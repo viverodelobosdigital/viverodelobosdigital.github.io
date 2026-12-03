@@ -59,7 +59,10 @@ function armarEsp(s){const o=(CT.especies||{})[s.n]||{},of=o.f;let f=s.f0;
   s.com=o.com!=null?o.com:s.com0;
   if(o.com!=null&&f&&f.nc){f=Object.assign({},f);if(o.com)f.nc=o.com;else delete f.nc}
   s.f=f;s.p=o.p?(o.p.g&&o.p.g.length?{t:IMG(o.p.t||o.p.g[0]),g:o.p.g.map(IMG),o:o.p.o}:undefined):s.p0;s.k=norm(s.n+' '+s.com);return s}
-if(CT.especies)SP.forEach(armarEsp);
+/* una especie quitada desde el panel (q) no se muestra en ningún lado; SPT las guarda todas para el panel y para volver a ponerlas */
+const SPT=SP.slice();
+function filtrarSP(){const q=n=>((CT.especies||{})[n]||{}).q;SP.splice(0,SP.length,...SPT.filter(s=>!q(s.n)));SP.forEach((s,i)=>s.i=i)}
+if(CT.especies){SPT.forEach(armarEsp);filtrarSP()}
 /* textos libres de la ficha en inglés: los de fichas-en.js con lo cambiado desde el panel encima; un dato borrado en español tampoco se muestra en inglés */
 function fichaEn(s){const o=(CT.especies||{})[s.n]||{},e=Object.assign({},(window.FICHAS_EN||{})[s.n]);
   for(const k in o.en||{}){if(o.en[k])e[k]=o.en[k];else delete e[k]}
@@ -323,7 +326,7 @@ $('#res').onclick=e=>{if(e.target.id==='clr'){st.f.clear();st.q='';$('#q').value
 $('#grid').onclick=e=>{const a=e.target.closest('.add');if(a)toggle(SP[a.dataset.i].n)};
 
 /* ---- inicio ---- */
-$('#n-sp').textContent=SP.length;$$('.tipos [data-n]').forEach(e=>e.textContent=SP.filter(s=>s.c==e.dataset.n).length);
+function contarSP(){$('#n-sp').textContent=SP.length;$$('.tipos [data-n]').forEach(e=>e.textContent=SP.filter(s=>s.c==e.dataset.n).length)}contarSP();
 /* visor de fotos en grande: recibe la lista ({src, alt, ar = proporción}), la posición y desde dónde se abrió */
 const visor=(()=>{const v=$('#vis'),vi=v.querySelector('img');let L=[],n=0,antes=null;
  const ver=i=>{n=(i+L.length)%L.length;vi.style.aspectRatio=L[n].ar||'3/4';vi.src=L[n].src;vi.alt=L[n].alt},
@@ -426,10 +429,10 @@ function histTira(caja,hi){const f=$('.hist-f',caja);caja.hidden=!hi.length;
 histTira($('#home-hist'),HISTORIAS());
 /* para el panel: cómo viene todo de fábrica y cómo volver a dibujar lo que cambió sin recargar */
 if(!PUB)window.VDL_FABRICA={datos:DT0,seo:SEO0,equipo:EQ0,historias:HIST0,cats:CATX0,blog:window.POSTS||[]};
-function redibujarContenido(){aplicarDatos(lang);drawEquipo();histTira($('#home-hist'),HISTORIAS());aplicarCats();catHead.k=null;SP.forEach(armarEsp);redibujarBlog();
+function redibujarContenido(){aplicarDatos(lang);drawEquipo();histTira($('#home-hist'),HISTORIAS());aplicarCats();catHead.k=null;SPT.forEach(armarEsp);filtrarSP();contarSP();redibujarBlog();
   const h=here().split('?'),sl=h[0].split('/');if(h[0]==='clientes'){const k=new URLSearchParams(h[1]||'').get('s');if(SEG[k])drawObras(k)}
   else if(h[0]==='catalogo')drawCat();else if(sl[0]==='especie'&&cur&&cur.sl===sl[1])showFicha(cur.sl)}
-function redibujarEspecie(n){const s=SP.find(x=>x.n===n);if(!s)return;armarEsp(s);const h=here().split('?')[0];if(h==='especie/'+s.sl)showFicha(s.sl);else if(h==='catalogo')drawCat()}
+function redibujarEspecie(n){const s=SPT.find(x=>x.n===n);if(!s)return;armarEsp(s);filtrarSP();contarSP();catHead.k=null;const h=here().split('?')[0];if(h==='especie/'+s.sl){if(!showFicha(s.sl))go('#/catalogo',1)}else if(h==='catalogo')drawCat()}
 function setClient(k){k=SEG[k]?k:'';const s=SEG[k];$('#seg-det').hidden=!s;$('#seg-tabs').classList.toggle('ab',!!s);$$('#seg-tabs a').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)});
   if(!s){$('#seg-title').innerHTML='<span class="it">Cuatro formas de</span> trabajar juntos';$('#seg-lead').textContent='Del jardín de casa a la obra pública y la exportación. Cada caso tiene su equipo y su forma de presupuestar.';seo(...SEOC[lang==='en'?1:0]);return}
   drawObras(k);$('#seg-title').innerHTML=lang==='en'&&s.te||s.t;$('#seg-lead').textContent=s.l;$('#seg-h').textContent=s.h;$('#seg-p1').textContent=s.p1;$('#seg-p2').textContent=s.p2;$('#seg-cta-t').textContent=s.c;$('#seg-cta').setAttribute('href','#/contacto?s='+k);$('#seg-img').src=IMG(s.img);$('#seg-img').alt=s.h;seo(...(SEOG[k][lang==='en'?1:0]||SEOG[k][0]));

@@ -118,8 +118,13 @@ aside .pie a{color:var(--crema)}
 .busca input,.busca select{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 11px;min-width:0}
 .busca input{flex:1}
 .busca :is(input,select):focus{border-color:var(--salvia);box-shadow:0 0 0 3px rgba(113,160,136,.18);outline:0}
-.esp{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+.esp{display:flex;align-items:center;gap:4px;padding-right:4px;border-bottom:1px solid var(--line)}
 .esp:hover{background:var(--surface)}
+.esp>[data-esp]{display:flex;align-items:baseline;gap:10px;flex:1;min-width:0;text-align:left;padding:9px 10px}
+.esp .xq{flex:none;width:28px;height:28px;border-radius:6px;color:var(--muted);font-size:19px;line-height:1;opacity:.55}
+.esp:hover .xq,.esp .xq:focus-visible{opacity:1}
+.esp .xq:hover{background:var(--soft);color:var(--ink)}
+.esp.q b{color:var(--muted);text-decoration:line-through}
 .esp b{font-weight:500;font-style:italic}
 .esp small{color:var(--muted);font-size:12.5px;margin-left:auto;text-align:right}
 .esp .pt{width:8px;height:8px;border-radius:50%;background:var(--durazno);flex:none;align-self:center}
@@ -373,7 +378,7 @@ const V={
    notas().map(x=>`<button class="nota-f" data-nota="${esc(x.sl)}"><b>${esc(x.es.t)}</b><small>${TIPON[x.c]||''}${x.f?' · '+MESC[+x.f.slice(5)-1]+' '+x.f.slice(0,4):''}</small>${x.borrador?'<em>Borrador</em>':''}</button>`).join('')+
    (cont.blog?'<button class="mini" data-rest-s="blog">Volver al blog original</button>':'')},
  especies(){if(!sp())return leyendo;const s=espS();if(s)return editorEsp(s);
-  return `<p class="sub">Elegí una especie para cambiar su nombre común, sus fotos o su ficha. Las especies se agregan y se quitan con la lista de precios.</p>
+  return `<p class="sub">Elegí una especie para cambiar su nombre común, sus fotos o su ficha. Con la × deja de mostrarse en el sitio. Las nuevas se agregan con la lista de precios.</p>
    <div class="busca"><input id="esp-q" type="search" placeholder="Buscar por nombre científico o común" value="${esc(espQ)}" aria-label="Buscar especie">
     <select id="esp-f" aria-label="Filtrar"><option value="">Todas</option><option value="c"${espF==='c'?' selected':''}>Con cambios</option><option value="f"${espF==='f'?' selected':''}>Sin foto</option>${CATN.map((n,i)=>`<option value="${i}"${espF===String(i)?' selected':''}>${n}</option>`).join('')}</select></div>
    <div id="esp-l">${listaEsp()}</div>`},
@@ -465,7 +470,7 @@ function nuevaHistoria(){const i=document.createElement('input');i.type='file';i
   i.click()}
 /* especies: el panel las lee del sitio de la vista previa (SP), que guarda cómo viene cada una de fábrica (com0, f0, p0) */
 const nrm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const sp=()=>{try{return W().eval('SP')}catch(_){return null}};
+const sp=()=>{try{return W().eval('SPT')}catch(_){return null}};
 const espS=()=>espSel?(sp()||[]).find(x=>x.n===espSel):null;
 const enFab=n=>{try{return W().FICHAS_EN[n]||{}}catch(_){return{}}};
 const comFab=e=>(e.f0&&e.f0.nc)||e.com0||'';
@@ -475,7 +480,10 @@ const valores=k=>[...new Set(sp().map(e=>e.f0&&e.f0[k]).filter(Boolean))].sort((
 function limpiarEsp(n){const o=cont.especies[n];if(!o)return;['f','en'].forEach(k=>{if(o[k]&&!Object.keys(o[k]).length)delete o[k]});if(!Object.keys(o).length)delete cont.especies[n]}
 function verEsp(n){const w=W();if(!w||!w.CONTENIDO||!w.redibujarEspecie)return;w.CONTENIDO.especies=cont.especies;w.redibujarEspecie(n)}
 function listaEsp(){const q=nrm(espQ.trim()),ch=cont.especies,r=sp().filter(e=>(!q||nrm(e.n+' '+e.com).includes(q))&&(espF===''||(espF==='c'?!!ch[e.n]:espF==='f'?!e.p:e.c==espF))).sort((a,b)=>!!ch[b.n]-!!ch[a.n]);
-  return `<p class="sub">${r.length} ${r.length===1?'especie':'especies'}</p>`+r.map(e=>`<button class="esp" data-esp="${esc(e.n)}">${ch[e.n]?'<span class="pt" title="Con cambios"></span>':''}<b>${esc(e.sci)}</b><small>${esc(e.com||CATN[e.c])}</small></button>`).join('')}
+  return `<p class="sub">${r.length} ${r.length===1?'especie':'especies'}</p>`+r.map(e=>{const q=quitada(e.n);return `<div class="esp${q?' q':''}"><button data-esp="${esc(e.n)}">${ch[e.n]?'<span class="pt" title="Con cambios"></span>':''}<b>${esc(e.sci)}</b><small>${q?'Quitada del sitio':esc(e.com||CATN[e.c])}</small></button>`+
+    (q?`<button class="mini" data-esp-q="${esc(e.n)}">Volver a poner</button>`:`<button class="xq" data-esp-q="${esc(e.n)}" data-si="1" title="Quitar del sitio" aria-label="Quitar ${esc(e.sci)} del sitio">×</button>`)+'</div>'}).join('')}
+const quitada=n=>!!(cont.especies[n]&&cont.especies[n].q);
+function ponerQuitada(n,si){const o=cont.especies[n]=cont.especies[n]||{};if(si)o.q=true;else delete o.q;limpiarEsp(n);verEsp(n);guardar();const l=$('#esp-l');if(l)l.innerHTML=listaEsp();else pintar()}
 function editorEsp(e){const o=cont.especies[e.n]||{},l=fotosEsp(e),enF=enFab(e.n),f0=e.f0||{};
   const campo=([k,n,t,ops,en])=>{const cam=(o.f&&k in o.f)||(o.en&&k in o.en),v=o.f&&k in o.f?o.f[k]:f0[k],ev=o.en&&k in o.en?o.en[k]:enF[k]||'';let ctl;
     if(t==='area')ctl=`<textarea data-ev rows="${k==='dl'?8:3}" aria-label="${esc(n)}">${esc(v||'')}</textarea>`;
@@ -485,7 +493,7 @@ function editorEsp(e){const o=cont.especies[e.n]||{},l=fotosEsp(e),enF=enFab(e.n
     else ctl=`<input data-ev value="${esc(v||'')}"${t==='lista'?` list="dl-${k}"`:''} aria-label="${esc(n)}">`;
     return `<div class="cmp${cam?' cambio':''}" data-e="${k}"><header><span>${n}</span>${en?'<button class="mini" data-ver-en>Inglés</button>':''}<button class="mini" data-rest-e>Volver al original</button></header>${ctl}
       ${en?`<div class="en"><span>En inglés</span>${t==='area'?`<textarea data-en-v rows="${k==='dl'?8:3}" aria-label="${esc(n)} en inglés">${esc(ev)}</textarea>`:`<input data-en-v value="${esc(ev)}" aria-label="${esc(n)} en inglés">`}</div>`:''}</div>`};
-  return `<button class="mini" data-esp-volver>‹ Todas las especies</button><p class="nomesp">${esc(e.sci)}</p>${e.f0?'':'<p class="sub">Esta especie todavía no tiene ficha. Con lo que cargues acá, el sitio la arma.</p>'}
+  return `<button class="mini" data-esp-volver>‹ Todas las especies</button><p class="nomesp">${esc(e.sci)}</p>${o.q?`<p class="sub">Esta especie está quitada: no se muestra en el sitio. <button class="mini" data-esp-q="${esc(e.n)}">Volver a poner</button></p>`:''}${e.f0?'':'<p class="sub">Esta especie todavía no tiene ficha. Con lo que cargues acá, el sitio la arma.</p>'}
    <div class="cmp${'com' in o?' cambio':''}" data-ecom><header><span>Nombre común</span><button class="mini" data-rest-com>Volver al original</button></header><input data-ev value="${esc('com' in o?o.com:comFab(e))}" aria-label="Nombre común"></div>
    <div class="cmp${o.p?' cambio':''}" data-efotos><header><span>Fotos</span><button class="mini" data-rest-ef>Volver a las originales</button></header>
     <div class="gal ef">${l.map((u,i)=>`<button data-efi="${i}" title="${i?'':'Foto principal'}"><img loading="lazy" src="/${esc(u)}" alt=""></button>`).join('')}${l.length<3?'<button class="mas" data-efa>+ Agregar foto</button>':''}</div>
@@ -671,7 +679,8 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let b;
   if(c('[data-rest-h]')){HORAS.forEach(k=>delete cont.datos[k]);guardar();return pintar()}
   if(b=c('[data-rest-g]')){delete cont.seo[b.closest('.cmp').dataset.g];guardar();return pintar()}
   if(b=c('[data-rest-s]')){delete cont[b.dataset.restS];sincronizar();guardar();return pintar()}
-  if(b=c('[data-esp]')){espSel=b.dataset.esp;pintar();$('#lista').scrollTop=0;const e=espS();return e&&verEn('#/especie/'+e.sl)}
+  if(b=c('[data-esp-q]'))return ponerQuitada(b.dataset.espQ,b.dataset.si==='1');
+  if(b=c('[data-esp]')){espSel=b.dataset.esp;pintar();$('#lista').scrollTop=0;const e=espS();return e&&verEn(quitada(e.n)?'#/catalogo':'#/especie/'+e.sl)}
   if(c('[data-esp-volver]')){espSel=null;pintar();$('#lista').scrollTop=0;return verEn('#/catalogo')}
   if(b=c('[data-rest-e]'))return quitarEsp('dato',b.closest('.cmp').dataset.e);
   if(c('[data-rest-com]'))return quitarEsp('com');

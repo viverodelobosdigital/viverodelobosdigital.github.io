@@ -24,6 +24,7 @@ function validarEspecie(n, v) {
   const mal = () => { throw new Error('Dato no válido en la especie ' + n); };
   if (!v || typeof v !== 'object') mal();
   const o = {};
+  if (v.q != null) { if (v.q !== true) mal(); o.q = true; }  // quitada del sitio
   if (v.com != null) { if (!CORTO(v.com, 80)) mal(); o.com = v.com; }
   if (v.f != null) {
     const f = {};

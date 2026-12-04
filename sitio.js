@@ -33,7 +33,7 @@ let lang=window.VDL_PUB&&/^\/en(\/|$)/.test(location.pathname)?'en':'es';const L
 const PUB=window.VDL_PUB||null,LIM=PUB||window.VDL_VOLCADO?1e9:48,BR=' | Vivero de Lobos';
 const CSL=[['arboles','trees'],['coniferas','conifers'],['arbustos','shrubs'],['frutales','fruit-trees'],['herbaceas','perennials'],['palmeras','palms'],['trepadoras','climbers'],['bambues','bamboos']];
 const GSL={min:['clientes-minoristas','retail'],pro:['proyectos-y-desarrollos','projects'],ofi:['organismos-oficiales','public-sector'],exp:['comex','export']};
-const PSL={catalogo:['catalogo','catalogue'],ejemplares:['ejemplares','specimen-trees'],empresa:['empresa','about'],contacto:['contacto','contact'],blog:['blog','blog'],especie:['especie','species'],clientes:['clientes','clients']};
+const PSL={catalogo:['catalogo','catalogue'],ejemplares:['ejemplares','specimen-trees'],empresa:['empresa','about'],contacto:['contacto','contact'],blog:['blog','blog'],especie:['especie','species'],clientes:['clientes','clients'],privacidad:['politicas-de-privacidad','privacy-policy'],terminos:['terminos-y-condiciones','terms-and-conditions']};
 function toPath(h,l=lang){const [path,qs]=h.replace(/^#\/?/,'').split('?'),[pg,slug]=path.split('/'),p=new URLSearchParams(qs||''),e=l==='en'?1:0;let u=e?'/en/':'/';
   if(pg==='catalogo'&&CSL[p.get('c')]){u+=CSL[p.get('c')][e]+'/';p.delete('c')}
   else if(pg==='clientes'){u+=(GSL[p.get('s')]||PSL.clientes)[e]+'/';p.delete('s')}
@@ -84,7 +84,11 @@ const SEOT={
  contacto:[['Contacto, horarios y cómo llegar | Vivero de Lobos','Ruta 205 y Turdó, Lobos, Buenos Aires. Horarios de atención, cómo llegar al vivero y presupuesto por WhatsApp al +54 9 2227 52-0020.'],
          ['Contact, opening hours and directions | Vivero de Lobos','Ruta 205 and Turdó, Lobos, Buenos Aires, Argentina. Opening hours, directions to the nursery and quotes on WhatsApp: +54 9 2227 52-0020.']],
  blog:[['Blog: guías de plantación, riego y novedades | Vivero de Lobos','Guías y tutoriales para elegir, plantar y cuidar árboles, escritos por un vivero productor, y las novedades de Vivero de Lobos.'],
-         ['Blog: planting and watering guides, nursery news | Vivero de Lobos','Guides and tutorials to choose, plant and care for trees, written by a grower nursery, plus news from Vivero de Lobos.']]
+         ['Blog: planting and watering guides, nursery news | Vivero de Lobos','Guides and tutorials to choose, plant and care for trees, written by a grower nursery, plus news from Vivero de Lobos.']],
+ privacidad:[['Política de privacidad | Vivero de Lobos','Qué datos recibe Vivero de Lobos cuando visitás el sitio o pedís un presupuesto, para qué se usan y cómo ejercer tus derechos según la Ley 25.326.'],
+         ['Privacy policy | Vivero de Lobos','What data Vivero de Lobos receives when you visit the site or ask for a quote, what it is used for and how to exercise your rights under Argentine law.']],
+ terminos:[['Términos y condiciones | Vivero de Lobos','Condiciones de uso del sitio de Vivero de Lobos: información del catálogo, presupuestos, propiedad intelectual y ley aplicable.'],
+         ['Terms and conditions | Vivero de Lobos','Terms of use of the Vivero de Lobos website: catalogue information, quotes, intellectual property and applicable law.']]
 };
 const SEOC=[['Clientes: jardines, proyectos y obra pública | Vivero de Lobos','Cuatro formas de trabajar con el vivero: clientes minoristas, proyectos y desarrollos, organismos oficiales y comercio exterior. Cada caso tiene su equipo y su forma de presupuestar.'],
   ['Who we work with: gardens, projects, export | Vivero de Lobos','Four ways to work with the nursery: retail clients, projects and developments, public bodies and export. Each case has its own team and its own way of quoting.']];
@@ -474,7 +478,7 @@ function redibujarBlog(){POSTS.length=0;POSTS.push(...(CT.blog||window.POSTS||[]
   if(h[0]==='blog'){if(h[1]&&!POSTS.some(x=>x.sl===h[1]))go('#/blog',1);else drawBlog(h[1])}}
 
 /* ---- rutas ---- */
-const PAGES=['inicio','catalogo','ejemplares','clientes','empresa','contacto','especie','blog'];
+const PAGES=['inicio','catalogo','ejemplares','clientes','empresa','contacto','especie','blog','privacidad','terminos'];
 let prev='';
 function route(first){const [path,qs]=here().split('?');const [pg,slug]=path.split('/');const page=PAGES.includes(pg)?pg:'inicio';if(page==='especie'&&!showFicha(slug)){go('#/catalogo',1);return}if(page==='blog'&&slug&&!POSTS.some(x=>x.sl===slug)){go('#/blog',1);return}const p=new URLSearchParams(qs||'');
   const vis=page==='blog'&&slug?'nota':page; /* la nota del blog tiene su propio <main> */

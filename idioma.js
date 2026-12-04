@@ -157,7 +157,7 @@ D: {
 "Diseño y paisajismo a medida": "Bespoke design and landscaping", "Te ayudamos a planificar tu espacio.": "We help you plan your space.",
 "Asesoramos en diseño, proveemos e implantamos todas las plantas para proyectos en grandes superficies.": "We advise on design, supply and plant everything for large-scale projects.",
 "Provisión para grandes proyectos": "Supply for large projects",
-"Como productores mayoristas te acompañamos desde el diseño paisajístico hasta la plantación final. Con el servicio llave en mano nos encargamos del stock, la logística y la plantación.": "As wholesale growers we work with you from landscape design to final planting. With our turnkey service we take care of stock, logistics and planting.",
+"Como productores te acompañamos desde el diseño paisajístico hasta la plantación final. Con el servicio llave en mano nos encargamos del stock, la logística y la plantación.": "As growers we work with you from landscape design to final planting. With our turnkey service we take care of stock, logistics and planting.",
 "El trabajo no termina en la obra: te capacitamos en los primeros cuidados y damos soporte posventa continuo.": "The job does not end on site: we train you in early care and provide ongoing after-sales support.",
 "Presupuestar un proyecto": "Quote a project", "Desarrollos inmobiliarios": "Property developments", "Barrios cerrados, loteos, countries y complejos. Stock para etapas múltiples.": "Gated communities, subdivisions and complexes. Stock for multi-phase projects.",
 "Plantas y soporte técnico de clima, suelo y riego para ejecutar tu diseño.": "Plants and technical support on climate, soil and irrigation to deliver your design.",

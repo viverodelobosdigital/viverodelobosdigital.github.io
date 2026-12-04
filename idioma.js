@@ -198,6 +198,11 @@ D: {
 "Sí. La visita es libre y gratuita, sin turno, en el horario de atención. Escuelas, estudios y grupos, coordinen la visita antes con nosotros.": "Yes. Visits are free and need no appointment during opening hours. Schools, design studios and groups, please arrange your visit with us first.",
 "¿Y para proyectos, obra pública o exportación?": "What about projects, public works or export?",
 "Los atiende un asesor, desde la elección de especies hasta la entrega.": "An advisor handles them, from choosing the species to delivery.", "Ver cómo trabajamos con cada cliente": "See how we work with each type of client",
+// contacto: cómo llegar
+"llegar": "find us", "Entrada": "Entrance", "Estacionamiento": "Parking", "Al llegar": "When you arrive", "(km 97,5),": "(km 97.5),",
+"Sobre la mano derecha si venís desde Cañuelas, con un cartel que dice «Entrada».": "On the right-hand side if you are coming from Cañuelas, with a sign that reads «Entrada» (entrance).",
+"En el playón de la entrada.": "In the open parking area at the entrance.",
+"Pasá por la oficina y te asesoramos, o recorré el vivero por tu cuenta. La visita es libre y gratuita, sin turno. Escuelas, estudios y grupos: coordinemos la visita antes.": "Stop by the office and we will advise you, or walk around the nursery on your own. Visits are free and need no appointment. Schools, design studios and groups: please arrange your visit in advance.",
 // páginas legales y su enlace en el pie
 "Política de privacidad": "Privacy policy", "Términos y condiciones": "Terms and conditions",
 "Política de": "Privacy", "privacidad": "policy", "Términos": "Terms", "y condiciones": "and conditions",

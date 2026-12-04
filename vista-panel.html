@@ -438,6 +438,12 @@ form.card{gap:0;min-height:0;padding:34px}
 .info div{background:var(--surface);border-radius:20px;padding:22px}
 .info small{color:var(--muted);display:block;margin-bottom:6px;font-weight:500}
 .info b{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.005em;line-height:1.2}
+.llegar{margin-top:70px}.llegar h2{font-size:clamp(30px,3.4vw,50px);margin-bottom:22px}
+.ll{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ll div{background:var(--surface);border-radius:20px;padding:22px}
+.ll small{color:var(--muted);display:block;margin-bottom:6px;font-weight:500}.ll p{font-size:16.5px;line-height:1.45}
+@media (max-width:1040px){.ll{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ll{grid-template-columns:minmax(0,1fr)}.llegar{margin-top:50px}}
 
 /* ---------- footer ---------- */
 footer{background:#1F3F27;color:#F5EFE4;border-radius:calc(var(--r) + 12px) calc(var(--r) + 12px) 0 0;margin:60px 10px 0;padding:70px 0 0;overflow:hidden}
@@ -936,6 +942,16 @@ form.card .fld textarea{flex:1}
         <a class="card c-photo" style="min-height:260px" target="_blank" rel="noopener" data-va="mapa" href="https://www.google.com/maps/place/Vivero+de+Lobos/@-35.1747072,-59.061706,15z"><img data-ed="contacto.f1" loading="lazy" src="img/vivero-de-lobos-vista-aerea-frente.webp" alt="El vivero desde el aire"><div class="foot"><h3 data-ed="contacto.t18">Visitanos</h3><span data-ed="contacto.t19" class="btn b-lime">Abrir en Google Maps</span></div></a>
       </div>
     </div>
+    <!-- cómo llegar: datos confirmados por el vivero el 04/12/2026 -->
+    <section class="llegar" aria-labelledby="ll-h">
+      <h2 id="ll-h" data-ed="contacto.t20"><span class="it">Cómo</span> llegar</h2>
+      <div class="ll">
+        <div><small data-ed="contacto.t21">Dirección</small><p data-ed-no="contacto.t22"><span data-dato="dir">Ruta 205 y Turdó</span> (km 97,5), <span data-dato="loc">Lobos, Bs. As.</span></p></div>
+        <div><small data-ed="contacto.t23">Entrada</small><p data-ed="contacto.t24">Sobre la mano derecha si venís desde Cañuelas, con un cartel que dice «Entrada».</p></div>
+        <div><small data-ed="contacto.t25">Estacionamiento</small><p data-ed="contacto.t26">En el playón de la entrada.</p></div>
+        <div><small data-ed="contacto.t27">Al llegar</small><p data-ed="contacto.t28">Pasá por la oficina y te asesoramos, o recorré el vivero por tu cuenta. La visita es libre y gratuita, sin turno. Escuelas, estudios y grupos: coordinemos la visita antes.</p></div>
+      </div>
+    </section>
   </div>
 </main>
 

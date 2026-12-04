@@ -1,5 +1,9 @@
 
 /* títulos: Rawengulk, la fuente de la marca (licencia OFL, en fuentes/): negrita, y fina en la parte que acompaña (.it) */
+/* Instrument Sans (texto, variable de 400 a 700) e Instrument Serif (acentos en cursiva): servidas desde el sitio, licencia OFL en fuentes/ */
+@font-face{font-family:"Instrument Sans";src:url(fuentes/instrument-sans.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fuentes/instrument-serif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fuentes/instrument-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Rawengulk";src:url(fuentes/rawengulk-light.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
 @font-face{font-family:"Rawengulk";src:url(fuentes/rawengulk-bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 :root{

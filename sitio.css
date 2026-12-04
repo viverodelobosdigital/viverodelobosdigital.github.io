@@ -209,7 +209,7 @@ section{padding:90px 0}
 .sp .sci{font-family:var(--serif);font-style:italic;font-size:25px;line-height:1.05;margin-top:auto;padding-right:44px;text-wrap:balance}
 .sp .sci::after{content:"";position:absolute;inset:0;border-radius:20px}
 .sp .com{font-size:14px;color:var(--muted);min-height:21px}
-.sp .pic{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;margin-bottom:12px;background:#27452F}
+.sp .pic{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;margin-bottom:12px;background:#27452F}
 .add{position:absolute;z-index:1;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:var(--bg);font-size:20px;font-weight:500;display:grid;place-items:center;transition:.25s var(--ease)}
 .add:hover{background:var(--lime);color:#2B2118;rotate:90deg}
 .add.in-list{background:var(--ink);color:var(--bg)}
@@ -431,6 +431,8 @@ footer{background:#1F3F27;color:#F5EFE4;border-radius:calc(var(--r) + 12px) calc
 .fcta h2{font-size:clamp(40px,6.4vw,100px);letter-spacing:-.015em;max-width:16ch}
 .fcta h2 .it{display:block;color:var(--lime);font-weight:300}
 .fcopy{padding-top:16px;font-size:12.5px;color:#C3BCA6;opacity:.8}
+.ej-esp-p{color:var(--muted);font-size:17px;max-width:620px;margin:-6px 0 26px}.ej-esp-h{font-size:22px;margin:26px 0 12px}#ej-esp .fx-rel a{background:var(--surface)}#ej-esp .fx-rel a:hover{background:var(--soft)}
+.facts .fx-ej{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .flegal{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:8px;font-size:12.5px}.flegal a{color:#C3BCA6;opacity:.8;text-decoration:underline;text-underline-offset:3px}.flegal a:hover{opacity:1}
 .legal h2{font-size:clamp(22px,2.2vw,28px)}.legal p,.legal li{color:var(--muted)}.legal-f{font-size:14px}.legal-c{list-style:none;padding-left:0!important}.legal-c li+li{margin-top:.2em!important}
 .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding:44px 0 50px;font-size:15px;color:#C3BCA6}

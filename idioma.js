@@ -172,6 +172,10 @@ D: {
 "Empresas constructoras": "Construction companies", "Trabajo conjunto con adjudicatarias de obra pública.": "Joint work with public works contractors.",
 // empresa
 "Nuestra empresa": "Our company", "El corazón": "Our heart", "en la tierra": "in the soil",
+// Ejemplares: especies que se cultivan como ejemplar
+"Especies que cultivamos": "Species we grow", "como ejemplar": "as specimens",
+"Cada una lleva a su ficha. La disponibilidad y los tamaños se confirman en el presupuesto.": "Each one links to its profile. Availability and sizes are confirmed in the quote.",
+"Se consigue como ejemplar envasado": "Available as a container-grown specimen",
 // páginas legales y su enlace en el pie
 "Política de privacidad": "Privacy policy", "Términos y condiciones": "Terms and conditions",
 "Política de": "Privacy", "privacidad": "policy", "Términos": "Terms", "y condiciones": "and conditions",

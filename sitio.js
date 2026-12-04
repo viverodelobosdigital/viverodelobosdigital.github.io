@@ -12,7 +12,7 @@ function aplicarContenido(l){const T=CT.textos||{},F=CT.fotos||{};
 aplicarContenido('es');
 /* datos del negocio que se repiten en el sitio. Los de fábrica van acá (JSON, en un renglón: también los lee armar-sitio.py);
    lo que se cambie desde el panel llega en CONTENIDO.datos. En la página: data-dato="clave" muestra el dato y data-va="clave" lo usa de enlace. */
-const DT0={"wa_ventas":"5492227520020","wa_comex":"5492227533094","tel":"+549 2227 52-0020","mail":"info@viverodelobos.com","dir":"Ruta 205 y Turdó","loc":"Lobos, Bs. As.","hor1":"Lun a Vie 9 a 17","hor2":"Sábados 9 a 13","abre_sem":"09:00","cierra_sem":"17:00","abre_sab":"09:00","cierra_sab":"13:00","mapa":"https://www.google.com/maps/place/Vivero+de+Lobos/@-35.1747072,-59.061706,15z","instagram":"https://www.instagram.com/viverolobos/","facebook":"https://www.facebook.com/viverolobos","linkedin":"https://www.linkedin.com/company/vivero-de-lobos/","ig_historias":"https://www.instagram.com/stories/highlights/17887100895538934/"};
+const DT0={"wa_ventas":"5492227520020","wa_comex":"5492227533094","tel":"+54 9 2227 52-0020","mail":"info@viverodelobos.com","dir":"Ruta 205 y Turdó","loc":"Lobos, Bs. As.","hor1":"Lun a Vie 9 a 17","hor2":"Sábados 9 a 13","abre_sem":"09:00","cierra_sem":"17:00","abre_sab":"09:00","cierra_sab":"13:00","mapa":"https://www.google.com/maps/place/Vivero+de+Lobos/@-35.1747072,-59.061706,15z","instagram":"https://www.instagram.com/viverolobos/","facebook":"https://www.facebook.com/viverolobos","linkedin":"https://www.linkedin.com/company/vivero-de-lobos/","ig_historias":"https://www.instagram.com/stories/highlights/17887100895538934/"};
 const dato=k=>CT.datos&&CT.datos[k]!=null?CT.datos[k]:DT0[k];
 function aplicarDatos(l){const d=CT.datos||{};for(const k in d){if(!(k in DT0))continue;const v=l==='en'&&d[k+'_en']?d[k+'_en']:d[k],h=k.slice(0,3)==='wa_'?'https://wa.me/'+v:v;
   $$('[data-dato="'+k+'"]').forEach(e=>{if(e.textContent!==v)e.textContent=v});
@@ -24,7 +24,7 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* ficha escrita a mano + datos de referencia (Vannucci): mandan porte, crecimiento e íconos de la referencia */
 const mergeF=(m,a)=>!a?m:!m?a:Object.assign({},a,m,{h:a.h||m.h,cp:a.cp||m.cp,cr:a.cr||m.cr,ic:a.ic,src:a.src});
-const SP=(window.SPECIES||[]).map(([n,c,cm,g],i)=>{const sci=n,com=cm||'',k=norm(n+' '+com);return{i,n,sci,com,c,g:!!g,k,sl:norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),f:mergeF((window.FICHAS||{})[sci.replace(/ árbol$/,'')],(window.FICHAS_AUTO||{})[n]),p:(window.FOTOS||{})[n]}});
+const SP=(window.SPECIES||[]).map(([n,c,cm,g,tz],i)=>{const sci=n,com=cm||'',k=norm(n+' '+com);return{i,n,sci,com,c,g:!!g,tz:tz||0,k,sl:norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),f:mergeF((window.FICHAS||{})[sci.replace(/ árbol$/,'')],(window.FICHAS_AUTO||{})[n]),p:(window.FOTOS||{})[n]}});
 let lang=window.VDL_PUB&&/^\/en(\/|$)/.test(location.pathname)?'en':'es';const L=(es,en)=>lang==='en'?en:es;
 
 /* ---- direcciones: en el prototipo la ruta va en el hash (#/catalogo). En el sitio publicado (armar-sitio.py define window.VDL_PUB)
@@ -187,6 +187,9 @@ let cur=null,fq=1;
 const LV={ri:{'Bajo':1,'Medio':2,'Medio-alto':3,'Alto':4},he:{'Baja':1,'Media':2,'Alta':3},cr:{'Lento':1,'Medio':2,'Rápido':3,'Muy rápido':4},sa:{'Baja':1,'Media':2,'Alta':3}};
 const meter=(v,k,max)=>{const n=LV[k][v]||0;return n?'<span class="mt" aria-hidden="true">'+'<i class="on"></i>'.repeat(n)+'<i></i>'.repeat(max-n)+'</span>':''};
 const row=(k,v,m='')=>v?`<div><span>${k}</span><b>${m}${esc(v)}</b></div>`:'';
+/* tamaños que se venden (de la lista de precios, armar-catalogo.py): [litros mín, litros máx, 1 si también va en terrón] */
+const tamTxt=(s,prosa)=>{const z=s.tz;if(!z)return'';const n=x=>String(x).replace('.',lang==='en'?'.':','),e=z[1]?(z[0]===z[1]?L(`En envase de ${n(z[0])} L`,`In ${n(z[0])} L containers`):L(`En envases de ${n(z[0])} a ${n(z[1])} L`,`In containers from ${n(z[0])} to ${n(z[1])} L`)):'';
+  return z[2]?(e?e+(prosa?L(', y también en terrón',', and also root-balled'):L(' · también en terrón',' · also root-balled')):L('En terrón','Root-balled')):e};
 const mt=v=>v>=1?String(v).replace('.',','):Math.round(v*100);
 const rng=a=>!a?'':a[1]<1?(a[0]===a[1]?mt(a[0]):mt(a[0])+'–'+mt(a[1]))+' cm':a[0]<1?mt(a[0])+' cm–'+mt(a[1])+' m':(a[0]===a[1]?mt(a[0]):mt(a[0])+'–'+mt(a[1]))+' m';
 const REFS={
@@ -254,6 +257,7 @@ function faqHTML(f,s,t){const e=lang==='en',V=x=>e?TR(x):x,R=a=>V(rng(a)),A=esAr
   if(f.ve)q.push(e?['Is it suitable as a street tree?',`${f.ve}.`]:['¿Se puede plantar en la vereda?',`${f.ve}.`]);
   if(f.ra){const ag=/agresiva|invasora/.test(norm(f.ra0||f.ra))&&!/no agresiva/.test(norm(f.ra0||f.ra));q.push(e?['What are its roots like?',`Root system: ${lc(f.ra)}.${ag?' Plant it away from pipes, paving and buildings.':''}`]:['¿Cómo son sus raíces?',`Sistema radicular: ${lc(f.ra)}.${ag?' Conviene plantarlo lejos de cañerías, veredas y construcciones.':''}`])}
   if(f.fe)q.push(e?['When does it flower?',`Flowering season: ${lc(V(f.fe))}.${f.fv?` Flowering: ${lc(V(f.fv))}.`:''}`]:['¿Cuándo florece?',`Época de floración: ${lc(f.fe)}.${f.fv?` Floración ${lc(f.fv)}.`:''}`]);
+  if(s.g)q.push(e?['Is it available as a large tree?',`Yes. We grow it in our nursery in Lobos as a container-grown semi-specimen and specimen tree, ready to plant.${s.tz&&s.tz[1]?` ${tamTxt(s,1)}.`:''}`]:['¿Se consigue en tamaño grande?',`Sí. La cultivamos en nuestro vivero de Lobos como semiejemplar y ejemplar envasado, lista para plantar.${s.tz&&s.tz[1]?` ${tamTxt(s,1)}.`:''}`]);
   return q.length?`<section class="fx-card w6 fx-faq"><h2>${esc(t)}: ${e?'frequently asked questions':'preguntas frecuentes'}</h2>${q.map(x=>`<details><summary>${x[0]}</summary><p>${esc(x[1])}</p></details>`).join('')}</section>`:''}
 /* especies relacionadas: primero las del mismo género y después las vecinas de la misma categoría (enlaces internos entre fichas) */
 function relHTML(s){const g=s.sci.split(' ')[0],r=SP.filter(x=>x!==s&&x.sci.split(' ')[0]===g).slice(0,6);
@@ -261,8 +265,10 @@ function relHTML(s){const g=s.sci.split(' ')[0],r=SP.filter(x=>x!==s&&x.sci.spli
   return r.length?`<section class="fx-card w6 fx-relc"><h2>${lang==='en'?'Related species':'Especies relacionadas'}</h2><div class="fx-rel">${r.map(x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||CATS[x.c])}</span></a>`).join('')}</div></section>`:''}
 /* herbáceas y gramíneas (categoría 4) no son de producción propia: en sus páginas no se afirma */
 const PROPIA=s=>s.c!==4,SINF=s=>(PROPIA(s)?'Producción propia en nuestro vivero de Lobos. ':'')+'Consultanos tamaños, envases y disponibilidad.';
-function seoFicha(s,f,t){const e=lang==='en',V=x=>e?TR(x):x,c=t.split(' · ')[0],nm=c===s.sci?s.sci:e?s.sci+' ('+c+')':c+' ('+s.sci+')',x1=e?': size, hardiness and care':': ficha técnica y cuidados',x2=e?': plant profile':': ficha técnica';
-  const ti=[nm+x1+BR,nm+x1,nm+x2,nm].find((x,i)=>x.length<=62||i===3);
+function seoFicha(s,f,t){const e=lang==='en',V=x=>e?TR(x):x,c=t.split(' · ')[0],nm=c===s.sci?s.sci:e?s.sci+' ('+c+')':c+' ('+s.sci+')',x1=e?': size, hardiness and care':': ficha técnica y cuidados',x2=e?': plant profile':': ficha técnica',
+    xg=e?': container-grown specimens':': ejemplares envasados';
+  /* las especies que se venden como ejemplar llevan la intención de compra en el título */
+  const ti=(s.g?[nm+xg+BR,nm+xg]:[]).concat([nm+x1+BR,nm+x1,nm+x2,nm]).find((x,i,a)=>x.length<=62||i===a.length-1);
   let d=f?f.d:(e?(PROPIA(s)?'Grown in our own nursery in Lobos, Argentina. ':'')+'Ask us about sizes, containers and availability.':SINF(s));
   if(f){let x='';[f.h&&(e?'mature height ':'altura adulta ')+V(rng(f.h)),f.fo&&(e?lc(V(f.fo))+' foliage':'follaje '+lc(f.fo)),f.ex&&lc(V(f.ex)),f.he&&(e?'frost hardiness '+lc(V(f.he)):'resistencia a heladas '+lc(f.he))].filter(Boolean).every(y=>{const n=x?x+', '+y:y;if((d+' '+n+'.').length>158)return false;x=n;return true});
     if(x)d+=' '+x.charAt(0).toUpperCase()+x.slice(1)+'.'}
@@ -275,7 +281,7 @@ function fichaHTML(f,s,t){const sil=f.h&&f.cp&&esArbol(f),ve=f.ve||'',us=f.us||[
   <section class="fx-card"><h2>${f.fe||f.fv||f.co?'Floración y follaje':'Follaje y porte'}</h2><div class="facts">${row('Follaje',f.fo)}${row('Época de floración',f.fe)}${row('Floración',f.fv)}${row('Color en otoño',f.co)}${row('Época de esplendor',f.es)}${sil?'':row('Porte',f.fc)+row('Altura adulta',rng(f.h))+row('Ancho adulto',rng(f.cp))}</div></section>
   ${f.su||f.to||f.ps?`<section class="fx-card"><h2>Suelo y tolerancias</h2><div class="facts">${row('Suelo',f.su)}${row('Profundidad de suelo',f.ps)}${row('Humedad del suelo',f.hs)}${row('pH del suelo',f.ph)}${row('Suelo calcáreo',f.ca)}${row('Tolerancia a salinidad',f.sa,meter(f.sa,'sa',3))}${row('Tolerancias',f.to)}</div></section>`:''}
   ${ve||us.length?`<section class="fx-card"><h2>Aptitud urbana y usos</h2>${ve?`<div class="facts"><div><span>Vereda</span><b><span class="vb ${vk}">${esc(ve)}</span></b></div></div>`:''}<div class="fx-usos">${us.map(u=>'<span>'+esc(u)+'</span>').join('')}</div></section>`:''}
-  <section class="fx-card fx-solo-print"><h2>Presentación comercial</h2><div class="facts">${row('Formato',f.fm)}${row('Clases de tamaño',f.cl||'')}${row('Disponibilidad','Consultá con tu asesor')}</div></section>
+  <section class="fx-card fx-solo-print"><h2>Presentación comercial</h2><div class="facts">${row('Formato',f.fm)}${row('Clases de tamaño',f.cl||tamTxt(s))}${row('Disponibilidad','Consultá con tu asesor')}</div></section>
   ${f.dl?`<section class="fx-card w6"><h2>Descripción</h2><p>${esc(f.dl)}</p></section>`:''}
   ${faqHTML(f,s,t)}${relHTML(s)}
   </div><p class="fx-note">${f.src==='v'?'Porte, rusticidad y usos según bibliografía de referencia europea; pueden variar en la región pampeana.':'Valores orientativos para la región pampeana.'} El desarrollo de cada planta depende del suelo, el clima y el manejo; ante la duda, consultá a nuestro equipo técnico.</p>`}
@@ -285,7 +291,8 @@ function showFicha(sl){const s=SP.find(x=>x.sl===sl);if(!s)return false;cur=s;fq
   /* panel lateral: lo principal del árbol de un vistazo (el detalle completo va en las tarjetas de abajo); sin ficha, solo lo comercial */
   {const ve=f&&f.ve||'',v0=f&&f.ve0||ve,vk=v0.startsWith('Apto')?'ok':v0.startsWith('No')?'no':'';
    $('#f-lbl').textContent='Sumala a tu presupuesto';
-   $('#f-key').innerHTML=(f?row('Formato',f.fm):'')+row('Tamaños',f&&f.cl||'A confirmar según stock')+(PROPIA(s)?row('Producción','Propia, en Lobos'):'')+row('Disponibilidad','Consultá con tu asesor')}
+   $('#f-key').innerHTML=(f?row('Formato',f.fm):'')+row('Tamaños',f&&f.cl||tamTxt(s)||'A confirmar según stock')+(PROPIA(s)?row('Producción','Propia, en Lobos'):'')+row('Disponibilidad','Consultá con tu asesor')
+    +(s.g?`<a class="fx-ej" href="#/ejemplares">${L('Se consigue como ejemplar envasado','Available as a container-grown specimen')} <span class="ar"></span></a>`:'')}
   /* fotos: el árbol entero en vertical y, al lado, cuadrados con los detalles de flor, hoja o fruto y las demás fotos; cada una se abre entera */
   {const p=s.p,nom=t===s.sci?t:t+' ('+s.sci+')',fs=p?[{u:p.g[0],alt:nom,o:p.o},...(p.d||[]).map(u=>({u,alt:L('Detalle de ','Detail of ')+nom})),...p.g.slice(1).map(u=>({u,alt:nom}))].slice(0,3):[];
    $('#f-fotos').innerHTML=fs.map((x,i)=>`<button type="button" class="${i?'q':'v'}"><img ${i?'loading="lazy"':'fetchpriority="high"'} src="${x.u}" alt="${esc(x.alt)}"${x.o?` style="object-position:${x.o}"`:''}></button>`).join('');
@@ -322,7 +329,7 @@ function drawCat(){const q=norm(st.q.trim()),fs=FILT.filter(x=>st.f.has(x[0]));c
   $('#ftog').textContent=L('Filtros','Filters')+(st.f.size?' · '+st.f.size:'');$('#ftog').classList.toggle('on',!!st.f.size);
   $('#res').innerHTML=r.length+' '+L(r.length===1?'especie':'especies','species')+(st.f.size||q?` <button type="button" id="clr">${L('Borrar filtros','Clear filters')}</button>`:'');
   /* en el sitio publicado se escriben todas las tarjetas (para que Google vea todos los enlaces) y las que pasan de la tanda quedan ocultas */
-  $('#grid').innerHTML=r.slice(0,LIM>48?LIM:st.vis).map((s,i)=>`<article class="sp"${i>=st.vis?' hidden':''}>${s.p?`<img class="pic" loading="lazy" src="${s.p.t}" alt="${esc(s.com||(s.f&&s.f.nc)||s.sci)}">`:""}<span class="cat">${CATS[s.c]}</span><a class="sci" href="#/especie/${s.sl}">${esc(s.sci)}</a><span class="com">${esc(s.com||(s.f&&s.f.nc)||"")}</span><button class="add" data-i="${s.i}"></button></article>`).join('');
+  $('#grid').innerHTML=r.slice(0,LIM>48?LIM:st.vis).map((s,i)=>`<article class="sp"${i>=st.vis?' hidden':''}>${s.p?`<img class="pic" loading="lazy" width="480" height="640" src="${s.p.t}" alt="${esc(s.com||(s.f&&s.f.nc)||s.sci)}">`:""}<span class="cat">${CATS[s.c]}</span><a class="sci" href="#/especie/${s.sl}">${esc(s.sci)}</a><span class="com">${esc(s.com||(s.f&&s.f.nc)||"")}</span><button class="add" data-i="${s.i}"></button></article>`).join('');
   $$('#grid .add').forEach(mark);$('#count').textContent=r.length+' de '+SP.length;$('#empty').hidden=!!r.length;$('#more').parentElement.hidden=r.length<=st.vis}
 $('#q').oninput=e=>{st.q=e.target.value;st.vis=48;drawCat()};$('#q').form.onsubmit=e=>e.preventDefault();
 $('#more').onclick=()=>{st.vis+=48;drawCat()};
@@ -332,7 +339,9 @@ $('#res').onclick=e=>{if(e.target.id==='clr'){st.f.clear();st.q='';$('#q').value
 $('#grid').onclick=e=>{const a=e.target.closest('.add');if(a)toggle(SP[a.dataset.i].n)};
 
 /* ---- inicio ---- */
-function contarSP(){$('#n-sp').textContent=SP.length;$$('.tipos [data-n]').forEach(e=>e.textContent=SP.filter(s=>s.c==e.dataset.n).length)}contarSP();
+function contarSP(){$('#n-sp').textContent=SP.length;$$('.tipos [data-n]').forEach(e=>e.textContent=SP.filter(s=>s.c==e.dataset.n).length);drawEjEsp()}
+function drawEjEsp(){$('#ej-esp').innerHTML=CATS.map((c,i)=>{const r=SP.filter(s=>s.g&&s.c===i);return r.length?`<h3 class="ej-esp-h">${c}</h3><div class="fx-rel">${r.map(x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||c)}</span></a>`).join('')}</div>`:''}).join('')}
+contarSP();
 /* visor de fotos en grande: recibe la lista ({src, alt, ar = proporción}), la posición y desde dónde se abrió */
 const visor=(()=>{const v=$('#vis'),vi=v.querySelector('img');let L=[],n=0,antes=null;
  const ver=i=>{n=(i+L.length)%L.length;vi.style.aspectRatio=L[n].ar||'3/4';vi.src=L[n].src;vi.alt=L[n].alt},

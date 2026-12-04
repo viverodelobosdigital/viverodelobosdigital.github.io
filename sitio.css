@@ -431,11 +431,15 @@ footer{background:#1F3F27;color:#F5EFE4;border-radius:calc(var(--r) + 12px) calc
 .fcta h2{font-size:clamp(40px,6.4vw,100px);letter-spacing:-.015em;max-width:16ch}
 .fcta h2 .it{display:block;color:var(--lime);font-weight:300}
 .fcopy{padding-top:16px;font-size:12.5px;color:#C3BCA6;opacity:.8}
+.c-guias{margin-top:40px;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:6px 18px}.c-guias a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#g-list .fx-rel a,#g-otras a{background:var(--surface)}#g-list .fx-rel a:hover,#g-otras a:hover{background:var(--soft)}.g-o{font-weight:600}
+.g-nota{color:var(--muted);font-size:15px;max-width:620px;margin-top:26px}.g-pie{display:flex;gap:10px;flex-wrap:wrap;margin:34px 0 50px}
+.cp-faq{margin-top:40px;max-width:900px}
 .ej-esp-p{color:var(--muted);font-size:17px;max-width:620px;margin:-6px 0 26px}.ej-esp-h{font-size:22px;margin:26px 0 12px}#ej-esp .fx-rel a{background:var(--surface)}#ej-esp .fx-rel a:hover{background:var(--soft)}
 .facts .fx-ej{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .flegal{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:8px;font-size:12.5px}.flegal a{color:#C3BCA6;opacity:.8;text-decoration:underline;text-underline-offset:3px}.flegal a:hover{opacity:1}
 .legal h2{font-size:clamp(22px,2.2vw,28px)}.legal p,.legal li{color:var(--muted)}.legal-f{font-size:14px}.legal-c{list-style:none;padding-left:0!important}.legal-c li+li{margin-top:.2em!important}
-.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding:44px 0 50px;font-size:15px;color:#C3BCA6}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:30px;padding:44px 0 50px;font-size:15px;color:#C3BCA6}
 .fg h4{font-size:13px;color:#F5EFE4;font-weight:600;margin-bottom:14px}
 .fg a{display:block;padding:4px 0;transition:color .2s}.fg a:hover{color:var(--lime)}
 .word{font-family:var(--display);font-weight:800;font-size:clamp(44px,12.4vw,236px);letter-spacing:-.035em;line-height:.76;white-space:nowrap;text-align:center;color:#28492F;user-select:none;margin-bottom:-.06em}

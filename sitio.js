@@ -33,15 +33,34 @@ let lang=window.VDL_PUB&&/^\/en(\/|$)/.test(location.pathname)?'en':'es';const L
 const PUB=window.VDL_PUB||null,LIM=PUB||window.VDL_VOLCADO?1e9:48,BR=' | Vivero de Lobos';
 const CSL=[['arboles','trees'],['coniferas','conifers'],['arbustos','shrubs'],['frutales','fruit-trees'],['herbaceas','perennials'],['palmeras','palms'],['trepadoras','climbers'],['bambues','bamboos']];
 const GSL={min:['clientes-minoristas','retail'],pro:['proyectos-y-desarrollos','projects'],ofi:['organismos-oficiales','public-sector'],exp:['comex','export']};
-const PSL={catalogo:['catalogo','catalogue'],ejemplares:['ejemplares','specimen-trees'],empresa:['empresa','about'],contacto:['contacto','contact'],blog:['blog','blog'],especie:['especie','species'],clientes:['clientes','clients'],privacidad:['politicas-de-privacidad','privacy-policy'],terminos:['terminos-y-condiciones','terms-and-conditions']};
+const PSL={catalogo:['catalogo','catalogue'],ejemplares:['ejemplares','specimen-trees'],empresa:['empresa','about'],contacto:['contacto','contact'],blog:['blog','blog'],especie:['especie','species'],clientes:['clientes','clients'],privacidad:['politicas-de-privacidad','privacy-policy'],terminos:['terminos-y-condiciones','terms-and-conditions'],comprar:['como-comprar','how-to-buy']};
+/* guías de especies (#/guia/clave): cada una es una página propia con las especies del catálogo que cumplen una condición de su ficha.
+   ok = condición · gr = grupo en el que va (índice; sin grn, el grupo es la categoría) · t, p = título y bajada · seo = [título, descripción] ({n} = cantidad) */
+const GUI={
+ nat:{sl:['plantas-nativas','native-plants'],ok:s=>/\bna\b/.test(s.f.rf||''),gr:s=>s.c,
+  t:['<span class="it">Plantas</span> nativas','Native <span class="it">plants</span>'],
+  p:['Árboles, arbustos, trepadoras y herbáceas originarios de la Argentina. Están adaptados al clima de la región y dan alimento y refugio a la fauna local.','Trees, shrubs, climbers and perennials native to Argentina. They are adapted to the local climate and provide food and shelter for wildlife.'],
+  seo:[['Plantas y árboles nativos de Argentina | Vivero de Lobos','{n} especies nativas de la Argentina en un vivero productor: tala, ceibo, jacarandá, lapacho, palo borracho y más, cada una con su ficha técnica.'],['Native Argentine trees and plants | Vivero de Lobos','{n} species native to Argentina from a grower nursery: tala, ceibo, jacaranda, lapacho, silk floss tree and more, each with its plant profile.']]},
+ ver:{sl:['arboles-para-vereda','street-trees'],ok:s=>/^Apto/.test(s.f.ve||''),gr:s=>/angost/.test(s.f.ve)?0:/anch/.test(s.f.ve)?1:2,
+  grn:[['También para calles angostas','Also for narrow streets'],['Para avenidas y calles anchas','For avenues and wide streets'],['Otras aptas para vereda','Other street trees']],
+  t:['<span class="it">Árboles</span> <span class="nb">para vereda</span>','Street <span class="it">trees</span>'],
+  p:['Especies de raíz poco agresiva y porte adecuado para plantar en la vereda, ordenadas según el ancho de la calle.','Species with non-invasive roots and a suitable size for sidewalks, grouped by street width.'],
+  nota:['Antes de plantar, consultá la ordenanza de arbolado de tu municipio: muchas indican qué especies se permiten en la vereda.','Before planting, check your local street-tree regulations: many list which species are allowed on sidewalks.'],
+  seo:[['Árboles para vereda: cuáles plantar | Vivero de Lobos','{n} especies aptas para vereda, ordenadas según el ancho de la calle: fresnos, robles, crespones, lapachos y más, cada una con su ficha técnica.'],['Street trees: which species to plant | Vivero de Lobos','{n} species suitable for sidewalks, grouped by street width: ash, oak, crape myrtle, lapacho and more, each with its plant profile.']]},
+ rap:{sl:['arboles-de-crecimiento-rapido','fast-growing-trees'],ok:s=>s.c<2&&/ápido/.test(s.f.cr||''),gr:s=>s.f.fo==='Perenne'?0:s.f.fo==='Caducifolio'?1:2,
+  grn:[['De hoja perenne','Evergreen'],['De hoja caduca','Deciduous'],['Otros','Others']],
+  t:['<span class="it">Árboles de</span> <span class="nb">crecimiento rápido</span>','Fast-growing <span class="it">trees</span>'],
+  p:['Árboles y coníferas que en pocos años dan sombra, forman cortinas o cubren un espacio. Plantados como ejemplar envasado, el efecto es inmediato.','Trees and conifers that give shade, form windbreaks or fill a space within a few years. Planted as container-grown specimens, the effect is immediate.'],
+  seo:[['Árboles de crecimiento rápido | Vivero de Lobos','{n} árboles y coníferas de crecimiento rápido, de hoja perenne y caduca, para sombra, cortinas y cercos. Cada uno con su ficha técnica.'],['Fast-growing trees | Vivero de Lobos','{n} fast-growing trees and conifers, evergreen and deciduous, for shade, windbreaks and screens. Each with its plant profile.']]}};
 function toPath(h,l=lang){const [path,qs]=h.replace(/^#\/?/,'').split('?'),[pg,slug]=path.split('/'),p=new URLSearchParams(qs||''),e=l==='en'?1:0;let u=e?'/en/':'/';
   if(pg==='catalogo'&&CSL[p.get('c')]){u+=CSL[p.get('c')][e]+'/';p.delete('c')}
+  else if(pg==='guia'&&GUI[slug])u+=GUI[slug].sl[e]+'/';
   else if(pg==='clientes'){u+=(GSL[p.get('s')]||PSL.clientes)[e]+'/';p.delete('s')}
   else if(PSL[pg])u+=PSL[pg][e]+'/'+(slug?slug+'/':'');
   const q=p.toString();return u+(q?'?'+q:'')}
 function fromPath(){const s=location.pathname.split('/').filter(Boolean),e=s[0]==='en'?1:0;if(e)s.shift();const a=s[0],p=new URLSearchParams(location.search);let h='inicio';
-  if(a){const i=CSL.findIndex(x=>x[e]===a),g=Object.keys(GSL).find(k=>GSL[k][e]===a),pg=Object.keys(PSL).find(k=>PSL[k][e]===a);
-    if(i>=0){h='catalogo';p.set('c',i)}else if(g){h='clientes';p.set('s',g)}else if(pg)h=pg+(s[1]?'/'+s[1]:'')}
+  if(a){const i=CSL.findIndex(x=>x[e]===a),g=Object.keys(GSL).find(k=>GSL[k][e]===a),gu=Object.keys(GUI).find(k=>GUI[k].sl[e]===a),pg=Object.keys(PSL).find(k=>PSL[k][e]===a);
+    if(i>=0){h='catalogo';p.set('c',i)}else if(g){h='clientes';p.set('s',g)}else if(gu)h='guia/'+gu;else if(pg)h=pg+(s[1]?'/'+s[1]:'')}
   const q=p.toString();return h+(q?'?'+q:'')}
 const here=()=>window.VDL_RUTA||(PUB?fromPath():location.hash.slice(2)||'inicio'); /* VDL_RUTA: la fija armar-sitio.py al recorrer las rutas */
 function go(h,rep,quiet){if(PUB){history[rep?'replaceState':'pushState'](null,'',toPath(h));quiet||route()}else if(quiet)history.replaceState(null,'',h);else if(rep)location.replace(location.href.split('#')[0]+h);else location.hash=h}   /* dirección completa: si la llama el panel, «#/…» solo se leería contra la dirección del panel */
@@ -88,7 +107,9 @@ const SEOT={
  privacidad:[['Política de privacidad | Vivero de Lobos','Qué datos recibe Vivero de Lobos cuando visitás el sitio o pedís un presupuesto, para qué se usan y cómo ejercer tus derechos según la Ley 25.326.'],
          ['Privacy policy | Vivero de Lobos','What data Vivero de Lobos receives when you visit the site or ask for a quote, what it is used for and how to exercise your rights under Argentine law.']],
  terminos:[['Términos y condiciones | Vivero de Lobos','Condiciones de uso del sitio de Vivero de Lobos: información del catálogo, presupuestos, propiedad intelectual y ley aplicable.'],
-         ['Terms and conditions | Vivero de Lobos','Terms of use of the Vivero de Lobos website: catalogue information, quotes, intellectual property and applicable law.']]
+         ['Terms and conditions | Vivero de Lobos','Terms of use of the Vivero de Lobos website: catalogue information, quotes, intellectual property and applicable law.']],
+ comprar:[['Cómo comprar: pagos, envíos y plantación | Vivero de Lobos','Cómo pedir un presupuesto en Vivero de Lobos, formas de pago, envíos a todo el país, plantación con garantía de prendimiento y visitas al vivero.'],
+         ['How to buy: payment, delivery and planting | Vivero de Lobos','How to ask Vivero de Lobos for a quote, payment methods, delivery across Argentina, planting with an establishment guarantee and nursery visits.']]
 };
 const SEOC=[['Clientes: jardines, proyectos y obra pública | Vivero de Lobos','Cuatro formas de trabajar con el vivero: clientes minoristas, proyectos y desarrollos, organismos oficiales y comercio exterior. Cada caso tiene su equipo y su forma de presupuestar.'],
   ['Who we work with: gardens, projects, export | Vivero de Lobos','Four ways to work with the nursery: retail clients, projects and developments, public bodies and export. Each case has its own team and its own way of quoting.']];
@@ -339,6 +360,14 @@ $('#res').onclick=e=>{if(e.target.id==='clr'){st.f.clear();st.q='';$('#q').value
 $('#grid').onclick=e=>{const a=e.target.closest('.add');if(a)toggle(SP[a.dataset.i].n)};
 
 /* ---- inicio ---- */
+function drawGuia(k){const g=GUI[k],e=lang==='en'?1:0,r=SP.filter(s=>s.f&&g.ok(s)),gs=[],a=x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||'')}</span></a>`;
+  r.forEach(s=>{const i=g.gr(s);(gs[i]=gs[i]||[]).push(s)});
+  $('#g-h').innerHTML=g.t[e];$('#g-p').textContent=g.p[e];
+  $('#g-n').textContent=r.length+' '+L('especies. Cada una lleva a su ficha; la disponibilidad y los tamaños se confirman en el presupuesto.','species. Each one links to its profile; availability and sizes are confirmed in the quote.');
+  $('#g-list').innerHTML=gs.map((l,i)=>l?`<h2 class="ej-esp-h">${g.grn?g.grn[i][e]:(e?CATEN:CATS)[i]}</h2><div class="fx-rel">${l.map(a).join('')}</div>`:'').join('');
+  $('#g-nota').hidden=!g.nota;$('#g-nota').textContent=g.nota?g.nota[e]:'';
+  $('#g-otras').innerHTML=Object.keys(GUI).filter(x=>x!==k).map(x=>`<a href="#/guia/${x}"><span class="g-o">${GUI[x].t[e].replace(/<[^>]+>/g,'')}</span></a>`).join('');
+  seo(g.seo[e][0],g.seo[e][1].replace('{n}',r.length))}
 function contarSP(){$('#n-sp').textContent=SP.length;$$('.tipos [data-n]').forEach(e=>e.textContent=SP.filter(s=>s.c==e.dataset.n).length);drawEjEsp()}
 function drawEjEsp(){$('#ej-esp').innerHTML=CATS.map((c,i)=>{const r=SP.filter(s=>s.g&&s.c===i);return r.length?`<h3 class="ej-esp-h">${c}</h3><div class="fx-rel">${r.map(x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||c)}</span></a>`).join('')}</div>`:''}).join('')}
 contarSP();
@@ -487,15 +516,16 @@ function redibujarBlog(){POSTS.length=0;POSTS.push(...(CT.blog||window.POSTS||[]
   if(h[0]==='blog'){if(h[1]&&!POSTS.some(x=>x.sl===h[1]))go('#/blog',1);else drawBlog(h[1])}}
 
 /* ---- rutas ---- */
-const PAGES=['inicio','catalogo','ejemplares','clientes','empresa','contacto','especie','blog','privacidad','terminos'];
+const PAGES=['inicio','catalogo','ejemplares','clientes','empresa','contacto','especie','blog','privacidad','terminos','comprar','guia'];
 let prev='';
-function route(first){const [path,qs]=here().split('?');const [pg,slug]=path.split('/');const page=PAGES.includes(pg)?pg:'inicio';if(page==='especie'&&!showFicha(slug)){go('#/catalogo',1);return}if(page==='blog'&&slug&&!POSTS.some(x=>x.sl===slug)){go('#/blog',1);return}const p=new URLSearchParams(qs||'');
+function route(first){const [path,qs]=here().split('?');const [pg,slug]=path.split('/');const page=PAGES.includes(pg)?pg:'inicio';if(page==='especie'&&!showFicha(slug)||page==='guia'&&!GUI[slug]){go('#/catalogo',1);return}if(page==='blog'&&slug&&!POSTS.some(x=>x.sl===slug)){go('#/blog',1);return}const p=new URLSearchParams(qs||'');
   const vis=page==='blog'&&slug?'nota':page; /* la nota del blog tiene su propio <main> */
-  const run=()=>{$$('[data-page]').forEach(e=>e.hidden=e.dataset.page!==vis);$$('[data-page]:not([hidden]) video[data-poster]').forEach(v=>{v.poster=v.dataset.poster;delete v.dataset.poster});$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===(page==='especie'?'catalogo':page)));
+  const run=()=>{$$('[data-page]').forEach(e=>e.hidden=e.dataset.page!==vis);$$('[data-page]:not([hidden]) video[data-poster]').forEach(v=>{v.poster=v.dataset.poster;delete v.dataset.poster});$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===(page==='especie'||page==='guia'?'catalogo':page)));
     if(page==='catalogo'){st.c=p.get('c')??'all';st.q=p.get('q')||'';st.vis=48;$('#q').value=st.q;drawCat()}
     if(SEOT[page]&&!(page==='blog'&&slug))seo(...SEOT[page][lang==='en'?1:0]);
     if(page==='clientes')setClient(p.get('s'));
     if(page==='blog')drawBlog(slug);
+    if(page==='guia')drawGuia(slug);
     if(page==='contacto'&&p.get('s')&&SEGN[p.get('s')])setSeg(p.get('s'));
     scrollTo(0,0)};
   closeMenu();run();if(!first&&vis!==prev){const m=$('[data-page="'+vis+'"]');m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter')}prev=vis;medirVista();dispatchEvent(new Event('vdl-ruta'))}

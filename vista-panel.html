@@ -537,7 +537,7 @@ main.enter{animation:vn .5s var(--ease) both}
 .bl-falta{border:1.5px dashed var(--muted);border-radius:var(--r);padding:26px 30px;margin-top:14px}
 .bl-falta h4{font-family:var(--display);font-size:20px;letter-spacing:-.005em;margin-bottom:6px}
 .bl-falta p{color:var(--muted);margin-bottom:12px}.bl-falta ul{padding-left:1.2em}.bl-falta li+li{margin-top:.35em}
-.bl-more{margin-top:70px}.bl-more h2{font-size:clamp(30px,3.4vw,50px)}
+.bl-more{margin-top:70px}.bl-more>h2{font-size:clamp(30px,3.4vw,50px)}
 @media (max-width:1040px){.bl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.bl-grid{grid-template-columns:minmax(0,1fr)}.bl-card.big{grid-column:auto}.bl-card.big .bl-cv{min-height:0;aspect-ratio:16/10}.bl-body{font-size:17px}.bl-h>p{font-size:18px}.bl-falta{padding:20px}.bl-more{margin-top:50px}}
 /* ---------- raíces: envasado frente a terrón, dos recorridos en paralelo por las mismas cuatro etapas ---------- */
@@ -703,7 +703,7 @@ form.card .fld textarea{flex:1}
 <main data-page="inicio">
   <div class="wrap hero">
     <div class="hero-top">
-    <img data-ed="inicio.f1" class="hero-bg" fetchpriority="high" src="img/vivero-de-lobos-vista-aerea-frente.webp" alt="Vista aérea del frente del vivero en Lobos">
+    <picture><source media="(max-width:760px)" srcset="img/vivero-de-lobos-video-aereo-portada-celular.webp" width="540" height="960"><img data-ed="inicio.f1" class="hero-bg" fetchpriority="high" src="img/vivero-de-lobos-video-aereo-portada.webp" alt="El vivero visto desde arriba, en Lobos" width="1600" height="900"></picture>
     <video class="hero-bg hero-vid" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="img/vivero-de-lobos-video-aereo.mp4" data-movil-src="img/vivero-de-lobos-video-aereo-celular.mp4"></video>
     
     <h1 data-ed="inicio.t1" class="in d1">Cultivamos paisajes <span class="it">desde</span> 1947</h1>
@@ -1100,7 +1100,7 @@ const CT=window.CONTENIDO||{};
 function aplicarContenido(l){const T=CT.textos||{},F=CT.fotos||{};
   for(const k in T){const v=T[k],h=l==='en'&&v.en!=null?v.en:v.es;if(h!=null)$$('[data-ed="'+k+'"]').forEach(e=>{if(e.innerHTML!==h)e.innerHTML=h})}
   for(const k in F){const v=F[k],alt=l==='en'&&v.alt_en!=null?v.alt_en:v.alt;$$('img[data-ed="'+k+'"]').forEach(e=>{
-    if(v.src)['src','data-src'].forEach(a=>{if(e.getAttribute(a)&&e.getAttribute(a)!==v.src){e.setAttribute(a,v.src);e.removeAttribute('data-movil-src')}});
+    if(v.src)['src','data-src'].forEach(a=>{if(e.getAttribute(a)&&e.getAttribute(a)!==v.src){e.setAttribute(a,v.src);e.removeAttribute('data-movil-src');e.parentElement.tagName==='PICTURE'&&e.parentElement.querySelectorAll('source').forEach(s=>s.remove())}}); /* foto cambiada desde el panel: también en celular */
     if(alt!=null&&e.getAttribute('alt')!==alt)e.setAttribute('alt',alt)})}}
 aplicarContenido('es');
 /* datos del negocio que se repiten en el sitio. Los de fábrica van acá (JSON, en un renglón: también los lee armar-sitio.py);

@@ -7,7 +7,7 @@ const CT=window.CONTENIDO||{};
 function aplicarContenido(l){const T=CT.textos||{},F=CT.fotos||{};
   for(const k in T){const v=T[k],h=l==='en'&&v.en!=null?v.en:v.es;if(h!=null)$$('[data-ed="'+k+'"]').forEach(e=>{if(e.innerHTML!==h)e.innerHTML=h})}
   for(const k in F){const v=F[k],alt=l==='en'&&v.alt_en!=null?v.alt_en:v.alt;$$('img[data-ed="'+k+'"]').forEach(e=>{
-    if(v.src)['src','data-src'].forEach(a=>{if(e.getAttribute(a)&&e.getAttribute(a)!==v.src){e.setAttribute(a,v.src);e.removeAttribute('data-movil-src')}});
+    if(v.src)['src','data-src'].forEach(a=>{if(e.getAttribute(a)&&e.getAttribute(a)!==v.src){e.setAttribute(a,v.src);e.removeAttribute('data-movil-src');e.parentElement.tagName==='PICTURE'&&e.parentElement.querySelectorAll('source').forEach(s=>s.remove())}}); /* foto cambiada desde el panel: también en celular */
     if(alt!=null&&e.getAttribute('alt')!==alt)e.setAttribute('alt',alt)})}}
 aplicarContenido('es');
 /* datos del negocio que se repiten en el sitio. Los de fábrica van acá (JSON, en un renglón: también los lee armar-sitio.py);

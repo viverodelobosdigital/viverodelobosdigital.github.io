@@ -524,7 +524,7 @@ main.enter{animation:vn .5s var(--ease) both}
 .bl-falta{border:1.5px dashed var(--muted);border-radius:var(--r);padding:26px 30px;margin-top:14px}
 .bl-falta h4{font-family:var(--display);font-size:20px;letter-spacing:-.005em;margin-bottom:6px}
 .bl-falta p{color:var(--muted);margin-bottom:12px}.bl-falta ul{padding-left:1.2em}.bl-falta li+li{margin-top:.35em}
-.bl-more{margin-top:70px}.bl-more h2{font-size:clamp(30px,3.4vw,50px)}
+.bl-more{margin-top:70px}.bl-more>h2{font-size:clamp(30px,3.4vw,50px)}
 @media (max-width:1040px){.bl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.bl-grid{grid-template-columns:minmax(0,1fr)}.bl-card.big{grid-column:auto}.bl-card.big .bl-cv{min-height:0;aspect-ratio:16/10}.bl-body{font-size:17px}.bl-h>p{font-size:18px}.bl-falta{padding:20px}.bl-more{margin-top:50px}}
 /* ---------- raíces: envasado frente a terrón, dos recorridos en paralelo por las mismas cuatro etapas ---------- */

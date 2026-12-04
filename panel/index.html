@@ -351,10 +351,8 @@ const V={
   const campo=([k,n,t,en])=>`<div class="cmp${k in cont.datos?' cambio':''}" data-d="${k}"><header><span>${n}</span>${en?'<button class="mini" data-ver-en>Inglés</button>':''}<button class="mini" data-rest-d>Volver al original</button></header>
     <input data-dv value="${esc(dv(k))}" ${t==='wa'?'inputmode="numeric"':t==='url'?'type="url"':''} aria-label="${esc(n)}">
     ${en?`<div class="en"><span>En inglés</span><input data-dv-en value="${esc(cont.datos[k+'_en']||(k in cont.datos?'':trad(FAB.datos[k])))}" placeholder="Si queda vacío, en inglés se lee igual que en español"></div>`:''}</div>`;
-  const hi=k=>`<input type="time" data-dh="${k}" value="${esc(dv(k))}" aria-label="${ETQ[k]}">`;
   return `<p class="sub">Estos datos se repiten en varias partes del sitio. Se cambian acá una sola vez.</p>`+DAT.map(g=>`<h2 class="sec">${g[0]}</h2>${g[1].map(campo).join('')}${g[0]==='Horarios'?
-   `<div class="cmp${HORAS.some(k=>k in cont.datos)?' cambio':''}" data-horas><header><span>Horario que lee Google</span><button class="mini" data-rest-h>Volver al original</button></header>
-    <div class="horas"><span>Lunes a viernes</span>${hi('abre_sem')}<span>a</span>${hi('cierra_sem')}<span>· Sábados</span>${hi('abre_sab')}<span>a</span>${hi('cierra_sab')}</div></div>`:''}`).join('')},
+   `<p class="sub">Google lee el horario de estos mismos textos (por ejemplo «Lun a Vie 8 a 13 - 15 a 18»): escribí las horas con «a» entre la apertura y el cierre.</p>`:''}`).join('')},
  google(){if(!FAB)return leyendo;
   return `<p class="sub">El título y la descripción que muestra Google para cada página. El contador avisa cuando el texto es tan largo que Google lo corta.</p>`+PAGS.map(([k,n,dir])=>{const [t,d]=seoV(k,'es'),[te,de]=seoV(k,'en'),en=k!=='exp';
    return `<div class="caja cmp${cont.seo[k]?' cambio':''}" data-g="${k}"><header><span>${n}</span>${en?'<button class="mini" data-ver-en>Inglés</button>':''}<button class="mini" data-rest-g>Volver al original</button></header>

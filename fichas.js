@@ -13,7 +13,7 @@
 window.FICHAS={
 "Liquidambar styraciflua":{nc:"Liquidámbar",d:"Rey del otoño por su follaje multicolor; pide suelo fresco y espacio para su raíz.",
  dl:"El liquidámbar es uno de los árboles caducifolios más valorados por su espectacular cambio de color otoñal, que va del amarillo al rojo bordó pasando por el naranja, muchas veces conviviendo varios tonos en el mismo ejemplar. De porte alto y copa piramidal a redondeada, necesita suelo profundo, fresco y algo ácido para desarrollarse sin problemas; en suelos calcáreos puede sufrir clorosis. Es ideal como punto focal en parques y jardines grandes, o en alineaciones con espacio suficiente para su sistema radicular.",
- h:[12,20],cp:[8,12],fc:"Piramidal a redondeada",fo:"Caducifolio",cr:"Medio",ex:"Sol pleno",ri:"Medio-alto",he:"Alta",tm:"-15 ºC / -12 ºC",ra:"Media-fuerte, superficial",
+ h:[12,20],cp:[8,12],fc:"Piramidal a redondeada",fo:"Caducifolio",cr:"Medio",ex:"Sol pleno",ri:"Medio-alto",he:"Alta",tm:"-29 ºC",ra:"Media-fuerte, superficial",
  su:"Profundo, fresco, algo ácido",to:"Sensible a clorosis en suelo calcáreo",fe:"Primavera",fv:"Poco vistosa",co:"Multicolor",es:"Otoño",
  ve:"Con reparos · vereda ancha",us:["Parque","Alineación","Punto focal de otoño"],z:"5",rf:"so ph",fm:"Árbol",cl:"Estándar · Semi-ejemplar · Ejemplar"},
 
@@ -31,13 +31,13 @@ window.FICHAS={
 
 "Platanus acerifolia":{nc:"Plátano",d:"Clásico de avenidas y plazas: robusto, longevo y de sombra densa.",
  dl:"El plátano es uno de los árboles urbanos más usados del mundo por su resistencia a la poda, a la contaminación y a los suelos compactados. Tiene tronco de corteza que se desprende en placas, copa amplia y follaje que vira al amarillo ocre en otoño. Es de gran tamaño: conviene reservarlo para avenidas, bulevares, plazas y parques.",
- h:[20,30],cp:[12,18],fc:"Oval",fo:"Caducifolio",cr:"Rápido",ex:"Sol pleno",ri:"Medio",he:"Alta",tm:"-20 ºC / -15 ºC",ra:"Fuerte",
+ h:[20,30],cp:[12,18],fc:"Oval",fo:"Caducifolio",cr:"Rápido",ex:"Sol pleno",ri:"Medio",he:"Alta",tm:"-29 ºC",ra:"Fuerte",
  su:"Profundo y fresco; muy adaptable",to:"Tolera poda intensa, contaminación y suelos compactados",fe:"Primavera",fv:"Poco vistosa",co:"Amarillo",es:"Verano–Otoño",
  ve:"Con reparos · vereda ancha",us:["Alineación","Parque","Plaza / espacio público"],z:"5",rf:"so po",fm:"Árbol",cl:"Estándar · Semi-ejemplar · Ejemplar"},
 
 "Quercus palustris":{nc:"Roble de los pantanos",d:"Roble de copa piramidal y otoño rojo intenso; prefiere suelos frescos y algo ácidos.",
  dl:"Es el roble de crecimiento más ágil y uno de los mejores árboles para color otoñal: su follaje pasa del verde brillante al rojo escarlata. De joven tiene copa piramidal muy ordenada, con ramas bajas que tienden a colgar. Tolera suelos húmedos e incluso encharcamientos temporarios, pero en suelos alcalinos puede mostrar clorosis.",
- h:[15,25],cp:[8,12],fc:"Piramidal",fo:"Caducifolio",cr:"Medio",ex:"Sol pleno",ri:"Medio-alto",he:"Alta",tm:"-20 ºC / -15 ºC",ra:"Media, superficial",
+ h:[15,25],cp:[8,12],fc:"Piramidal",fo:"Caducifolio",cr:"Medio",ex:"Sol pleno",ri:"Medio-alto",he:"Alta",tm:"-34 ºC",ra:"Media, superficial",
  su:"Fresco a húmedo, ácido a neutro",to:"Tolera encharcamiento temporario; sensible a clorosis en suelo alcalino",fe:"Primavera",fv:"Poco vistosa",co:"Rojo",es:"Otoño",
  ve:"Con reparos · vereda ancha",us:["Parque","Alineación","Punto focal de otoño","Plaza / espacio público"],z:"4",rf:"so an ph pa",fm:"Árbol",cl:"Estándar · Semi-ejemplar · Ejemplar"},
 
@@ -67,13 +67,13 @@ window.FICHAS={
 
 "Fraxinus americano":{nc:"Fresno americano",d:"Rústico, de crecimiento rápido y otoño amarillo: el clásico del arbolado de calles.",
  dl:"El fresno americano es de los árboles más plantados en calles y rutas de la región pampeana por su rusticidad y su crecimiento rápido. Se adapta a suelos pesados y húmedos, soporta el viento y el ambiente urbano, y en otoño vira a un amarillo muy parejo. Da sombra densa en verano y deja pasar el sol en invierno.",
- h:[12,18],cp:[8,12],fc:"Oval",fo:"Caducifolio",cr:"Rápido",ex:"Sol pleno",ri:"Medio",he:"Alta",tm:"< -20 ºC",ra:"Media-fuerte, superficial",
+ h:[12,18],cp:[8,12],fc:"Oval",fo:"Caducifolio",cr:"Rápido",ex:"Sol pleno",ri:"Medio",he:"Alta",tm:"-40 ºC",ra:"Media-fuerte, superficial",
  su:"Muy adaptable; admite suelos pesados y húmedos",to:"Tolera viento, frío intenso y ambiente urbano",fe:"Primavera",fv:"Poco vistosa",co:"Amarillo",es:"Otoño",
  ve:"Apto",us:["Alineación","Vereda","Parque","Plaza / espacio público"],z:"3",rf:"so po vi an",fm:"Árbol",cl:"Estándar · Semi-ejemplar · Ejemplar"},
 
 "Acer palmatum":{nc:"Arce japonés",d:"Árbol pequeño de hojas finas y otoño rojo; para rincones reparados y media sombra.",
  dl:"El arce japonés es un árbol de porte chico y crecimiento lento, muy apreciado por la delicadeza de su follaje y por el rojo intenso que toma en otoño. Necesita un lugar reparado del sol fuerte de la tarde y de los vientos secos, con suelo fresco y bien drenado. Funciona muy bien en jardines pequeños, patios y macetas grandes.",
- h:[3,6],cp:[3,5],fc:"Redondeada",fo:"Caducifolio",cr:"Lento",ex:"Media sombra",ri:"Medio-alto",he:"Alta",tm:"-20 ºC / -15 ºC",ra:"Débil, superficial",
+ h:[3,6],cp:[3,5],fc:"Redondeada",fo:"Caducifolio",cr:"Lento",ex:"Media sombra",ri:"Medio-alto",he:"Alta",tm:"-26 ºC",ra:"Débil, superficial",
  su:"Fresco, bien drenado, algo ácido y rico en materia orgánica",to:"Sensible al sol fuerte de la tarde, a los vientos secos y al suelo calcáreo",fe:"Primavera",fv:"Poco vistosa",co:"Rojo",es:"Otoño",
  ve:"No apto",us:["Jardín pequeño","Maceta / contenedor","Punto focal de otoño"],z:"5b",rf:"ph",fm:"Árbol",cl:"Estándar · Semi-ejemplar"},
 

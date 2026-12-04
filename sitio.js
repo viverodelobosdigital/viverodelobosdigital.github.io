@@ -5,6 +5,8 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
    que lleva la misma clave en data-ed (las claves las pone marcar-contenido.py). Sin cambios guardados no hace nada. ---- */
 const CT=window.CONTENIDO||{};
 function aplicarContenido(l){const T=CT.textos||{},F=CT.fotos||{};
+  /* títulos que en inglés cambian el orden de las palabras: data-en trae el HTML en inglés (si el panel cambió ese texto, manda el panel) */
+  $$('[data-en]').forEach(e=>{if(e._es==null)e._es=e.innerHTML;if(T[e.dataset.ed])return;const h=l==='en'?e.dataset.en:e._es;if(e.innerHTML!==h)e.innerHTML=h});
   for(const k in T){const v=T[k],h=l==='en'&&v.en!=null?v.en:v.es;if(h!=null)$$('[data-ed="'+k+'"]').forEach(e=>{if(e.innerHTML!==h)e.innerHTML=h})}
   for(const k in F){const v=F[k],alt=l==='en'&&v.alt_en!=null?v.alt_en:v.alt;$$('img[data-ed="'+k+'"]').forEach(e=>{
     if(v.src)['src','data-src'].forEach(a=>{if(e.getAttribute(a)&&e.getAttribute(a)!==v.src){e.setAttribute(a,v.src);e.removeAttribute('data-movil-src');e.parentElement.tagName==='PICTURE'&&e.parentElement.querySelectorAll('source').forEach(s=>s.remove())}}); /* foto cambiada desde el panel: también en celular */
@@ -24,7 +26,7 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* ficha escrita a mano + datos de referencia (Vannucci): mandan porte, crecimiento e íconos de la referencia */
 const mergeF=(m,a)=>!a?m:!m?a:Object.assign({},a,m,{h:a.h||m.h,cp:a.cp||m.cp,cr:a.cr||m.cr,ic:a.ic,src:a.src});
-const SP=(window.SPECIES||[]).map(([n,c,cm,g,tz],i)=>{const sci=n,com=cm||'',k=norm(n+' '+com);return{i,n,sci,com,c,g:!!g,tz:tz||0,k,sl:norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),f:mergeF((window.FICHAS||{})[sci.replace(/ árbol$/,'')],(window.FICHAS_AUTO||{})[n]),p:(window.FOTOS||{})[n]}});
+const SP=(window.SPECIES||[]).map(([n,c,cm,g,tz,sv],i)=>{const sci=sv||n,com=cm||'',k=norm(n+' '+(sv||'')+' '+com);return{i,n,sci,com,c,g:!!g,tz:tz||0,k,sl:norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),f:mergeF((window.FICHAS||{})[n.replace(/ árbol$/,'')],(window.FICHAS_AUTO||{})[n]),p:(window.FOTOS||{})[n]}});
 let lang=window.VDL_PUB&&/^\/en(\/|$)/.test(location.pathname)?'en':'es';const L=(es,en)=>lang==='en'?en:es;
 
 /* ---- direcciones: en el prototipo la ruta va en el hash (#/catalogo). En el sitio publicado (armar-sitio.py define window.VDL_PUB)
@@ -78,11 +80,18 @@ function armarEsp(s){const o=(CT.especies||{})[s.n]||{},of=o.f;let f=s.f0;
       f.ic=ic}}
   s.com=o.com!=null?o.com:s.com0;
   if(o.com!=null&&f&&f.nc){f=Object.assign({},f);if(o.com)f.nc=o.com;else delete f.nc}
-  s.f=f;s.p=o.p?(o.p.g&&o.p.g.length?{t:IMG(o.p.t||o.p.g[0]),g:o.p.g.map(IMG),o:o.p.o}:undefined):s.p0;s.k=norm(s.n+' '+s.com);return s}
+  s.f=f;s.p=o.p?(o.p.g&&o.p.g.length?{t:IMG(o.p.t||o.p.g[0]),g:o.p.g.map(IMG),o:o.p.o}:undefined):s.p0;s.k=norm(s.n+' '+(s.sci!==s.n?s.sci:'')+' '+s.com);return s}
 /* una especie quitada desde el panel (q) no se muestra en ningún lado; SPT las guarda todas para el panel y para volver a ponerlas */
 const SPT=SP.slice();
 function filtrarSP(){const q=n=>((CT.especies||{})[n]||{}).q;SP.splice(0,SP.length,...SPT.filter(s=>!q(s.n)));SP.forEach((s,i)=>s.i=i)}
 if(CT.especies){SPT.forEach(armarEsp);filtrarSP()}
+/* las fichas técnicas (fichas-auto.js y, en inglés, fichas-en.js) son lo más pesado: en el sitio publicado van solo en el catálogo,
+   las fichas y las guías. Las demás páginas traen <meta name="vdl-fichas"> con sus direcciones y se piden al navegar a una de esas */
+const FICHAS_PG=['catalogo','especie','guia'];let fichasPend=null;
+function pedirFichas(){const m=document.querySelector('meta[name="vdl-fichas"]');if(!m||window.FICHAS_AUTO)return null;
+  return fichasPend||(fichasPend=Promise.all(m.content.split('|').filter(Boolean).map(u=>new Promise((ok,mal)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=mal;document.head.appendChild(s)})))
+    .then(()=>{SPT.forEach(s=>{s.f0=mergeF((window.FICHAS||{})[s.n.replace(/ árbol$/,'')],window.FICHAS_AUTO[s.n]);armarEsp(s)})},()=>{})
+    .finally(()=>m.remove()))}
 /* textos libres de la ficha en inglés: los de fichas-en.js con lo cambiado desde el panel encima; un dato borrado en español tampoco se muestra en inglés */
 function fichaEn(s){const o=(CT.especies||{})[s.n]||{},e=Object.assign({},(window.FICHAS_EN||{})[s.n]);
   for(const k in o.en||{}){if(o.en[k])e[k]=o.en[k];else delete e[k]}
@@ -280,9 +289,12 @@ function faqHTML(f,s,t){const e=lang==='en',V=x=>e?TR(x):x,R=a=>V(rng(a)),A=esAr
   if(f.fe)q.push(e?['When does it flower?',`Flowering season: ${lc(V(f.fe))}.${f.fv?` Flowering: ${lc(V(f.fv))}.`:''}`]:['¿Cuándo florece?',`Época de floración: ${lc(f.fe)}.${f.fv?` Floración ${lc(f.fv)}.`:''}`]);
   if(s.g)q.push(e?['Is it available as a large tree?',`Yes. We grow it in our nursery in Lobos as a container-grown semi-specimen and specimen tree, ready to plant.${s.tz&&s.tz[1]?` ${tamTxt(s,1)}.`:''}`]:['¿Se consigue en tamaño grande?',`Sí. La cultivamos en nuestro vivero de Lobos como semiejemplar y ejemplar envasado, lista para plantar.${s.tz&&s.tz[1]?` ${tamTxt(s,1)}.`:''}`]);
   return q.length?`<section class="fx-card w6 fx-faq"><h2>${esc(t)}: ${e?'frequently asked questions':'preguntas frecuentes'}</h2>${q.map(x=>`<details><summary>${x[0]}</summary><p>${esc(x[1])}</p></details>`).join('')}</section>`:''}
-/* especies relacionadas: primero las del mismo género y después las vecinas de la misma categoría (enlaces internos entre fichas) */
-function relHTML(s){const g=s.sci.split(' ')[0],r=SP.filter(x=>x!==s&&x.sci.split(' ')[0]===g).slice(0,6);
-  for(let d=1;r.length<6&&d<SP.length;d++)[SP[s.i-d],SP[s.i+d]].forEach(x=>{if(x&&x.c===s.c&&!r.includes(x)&&r.length<6)r.push(x)});
+/* especies relacionadas: primero las del mismo género y después las de la misma categoría que sirven para lo mismo
+   (usos en común, vereda, follaje y altura parecida); a igual parecido, las que tienen ficha y foto */
+function relHTML(s){const g=s.sci.split(' ')[0],r=SP.filter(x=>x!==s&&x.sci.split(' ')[0]===g).slice(0,4),a=s.f||{},hm=f=>f&&f.h?(f.h[0]+f.h[1])/2:null;
+  const pts=x=>{const b=x.f||{},ua=a.us||[],ub=b.us||[],ha=hm(a),hb=hm(b);return ua.filter(u=>ub.includes(u)).length*2+(/^Apto/.test(a.ve||'')&&/^Apto/.test(b.ve||'')?2:0)+(a.fo&&a.fo===b.fo?1:0)
+    +(ha!=null&&hb!=null?Math.max(0,2-Math.abs(ha-hb)/4):0)+(x.f?.5:0)+(x.p?.5:0)};
+  SP.filter(x=>x!==s&&x.c===s.c&&!r.includes(x)&&x.sci.split(' ')[0]!==g).map(x=>[pts(x),Math.abs(x.i-s.i),x]).sort((p,q)=>q[0]-p[0]||p[1]-q[1]).slice(0,6-r.length).forEach(p=>r.push(p[2]));
   return r.length?`<section class="fx-card w6 fx-relc"><h2>${lang==='en'?'Related species':'Especies relacionadas'}</h2><div class="fx-rel">${r.map(x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||CATS[x.c])}</span></a>`).join('')}</div></section>`:''}
 /* herbáceas y gramíneas (categoría 4) no son de producción propia: en sus páginas no se afirma */
 const PROPIA=s=>s.c!==4,SINF=s=>(PROPIA(s)?'Producción propia en nuestro vivero de Lobos. ':'')+'Consultanos tamaños, envases y disponibilidad.';
@@ -309,7 +321,9 @@ function fichaHTML(f,s,t){const sil=f.h&&f.cp&&esArbol(f),ve=f.ve||'',us=f.us||[
 /* nombre común que comparten varias especies («Salvia», «Fresno dorado»…): suma lo que no comparten sus nombres científicos («Fresno dorado multitronco»), así cada ficha tiene su propio título */
 function conVar(s,t){const nom=x=>x.f?.nc||x.com||x.sci,l=SP.filter(x=>nom(x)===t);if(l.length<2||nom(s)!==t)return t;
   const w=l.map(x=>x.sci.split(' ')),a=s.sci.split(' ');let n=0;while(w.every(p=>p.length>n&&norm(p[n])===norm(w[0][n])))n++;
-  const q=n?a.slice(n).join(' '):norm(s.sci)===norm(t)?'':'('+s.sci+')';return q&&!norm(t).includes(norm(q))?t+' '+q:t}
+  const q=n?a.slice(n).join(' '):norm(s.sci)===norm(t)?'':'('+s.sci+')';
+  if(n===1&&a.length===2&&w.some(p=>p.length===1))return t;   /* la otra entrada es solo el género (la misma planta repetida en la lista): no se suma el epíteto */
+  return q&&!norm(t).includes(norm(q))?t+' '+q:t}
 function showFicha(sl){const s=SP.find(x=>x.sl===sl);if(!s)return false;cur=s;fq=inList(s.n)?.q||1;const en=lang==='en'&&fichaEn(s),f=s.f&&en?Object.assign({},s.f,en,{fc0:s.f.fc,ve0:s.f.ve,ra0:s.f.ra}):s.f,t=f?.nc||s.com||s.sci;
   /* título: en inglés el nombre científico (los nombres comunes no están traducidos); en español, si el nombre común se repite, suma la variedad */
   const h1=lang==='en'&&!(en&&en.nc)?s.sci:conVar(s,t);
@@ -524,7 +538,9 @@ function redibujarBlog(){POSTS.length=0;POSTS.push(...(CT.blog||window.POSTS||[]
 /* ---- rutas ---- */
 const PAGES=['inicio','catalogo','ejemplares','clientes','empresa','contacto','especie','blog','privacidad','terminos','comprar','guia'];
 let prev='';
-function route(first){const [path,qs]=here().split('?');const [pg,slug]=path.split('/');const page=PAGES.includes(pg)?pg:'inicio';if(page==='especie'&&!showFicha(slug)||page==='guia'&&!GUI[slug]){go('#/catalogo',1);return}if(page==='blog'&&slug&&!POSTS.some(x=>x.sl===slug)){go('#/blog',1);return}const p=new URLSearchParams(qs||'');
+function route(first){const [path,qs]=here().split('?');const [pg,slug]=path.split('/');const page=PAGES.includes(pg)?pg:'inicio';
+  if(FICHAS_PG.includes(page)){const w=pedirFichas();if(w){w.then(()=>route(first));return}}
+  if(page==='especie'&&!showFicha(slug)||page==='guia'&&!GUI[slug]){go('#/catalogo',1);return}if(page==='blog'&&slug&&!POSTS.some(x=>x.sl===slug)){go('#/blog',1);return}const p=new URLSearchParams(qs||'');
   const vis=page==='blog'&&slug?'nota':page; /* la nota del blog tiene su propio <main> */
   const run=()=>{$$('[data-page]').forEach(e=>e.hidden=e.dataset.page!==vis);$$('[data-page]:not([hidden]) video[data-poster]').forEach(v=>{v.poster=v.dataset.poster;delete v.dataset.poster});$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===(page==='especie'||page==='guia'?'catalogo':page)));
     if(page==='catalogo'){st.c=p.get('c')??'all';st.q=p.get('q')||'';st.vis=48;$('#q').value=st.q;drawCat()}

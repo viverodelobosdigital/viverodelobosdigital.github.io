@@ -92,7 +92,7 @@ function fichaEn(s){const o=(CT.especies||{})[s.n]||{},e=Object.assign({},(windo
 /* ---- SEO: título y descripción de cada página. En el sitio publicado van además escritos en el HTML de cada dirección. ---- */
 const MD=$('meta[name="description"]');
 const canon=l=>{const [path,qs]=here().split('?'),p=new URLSearchParams(qs||''),k=new URLSearchParams();if(path==='catalogo'&&CSL[p.get('c')])k.set('c',p.get('c'));if(path==='clientes'&&GSL[p.get('s')])k.set('s',p.get('s'));const q=k.toString();return toPath('#/'+path+(q?'?'+q:''),l)};
-function seo(t,d){document.title=t;MD.content=d;if(PUB)[['link[rel=canonical]',lang],['link[hreflang=es]','es'],['link[hreflang=en]','en'],['link[hreflang=x-default]','es']].forEach(([q,l])=>{const e=$(q);if(e)e.href=PUB.origen+canon(l)})}
+function seo(t,d){document.title=t;MD.content=d;if(PUB)$$('#lang a').forEach(a=>a.setAttribute('href',canon(a.dataset.l)));if(PUB)[['link[rel=canonical]',lang],['link[hreflang=es]','es'],['link[hreflang=en]','en'],['link[hreflang=x-default]','es']].forEach(([q,l])=>{const e=$(q);if(e)e.href=PUB.origen+canon(l)})}
 const SEOT={
  inicio:[['Vivero de Lobos | Árboles y ejemplares envasados desde 1947','Vivero productor en Lobos, Buenos Aires, desde 1947. Árboles, palmeras, coníferas y arbustos de producción propia y ejemplares envasados listos para plantar.'],
          ['Vivero de Lobos | Tree nursery in Argentina since 1947','Grower nursery in Lobos, Buenos Aires, since 1947. Trees, palms, conifers and shrubs grown on site, container-grown specimen trees and export since 1992.']],
@@ -306,8 +306,14 @@ function fichaHTML(f,s,t){const sil=f.h&&f.cp&&esArbol(f),ve=f.ve||'',us=f.us||[
   ${f.dl?`<section class="fx-card w6"><h2>Descripción</h2><p>${esc(f.dl)}</p></section>`:''}
   ${faqHTML(f,s,t)}${relHTML(s)}
   </div><p class="fx-note">${f.src==='v'?'Porte, rusticidad y usos según bibliografía de referencia europea; pueden variar en la región pampeana.':'Valores orientativos para la región pampeana.'} El desarrollo de cada planta depende del suelo, el clima y el manejo; ante la duda, consultá a nuestro equipo técnico.</p>`}
+/* nombre común que comparten varias especies («Salvia», «Fresno dorado»…): suma lo que no comparten sus nombres científicos («Fresno dorado multitronco»), así cada ficha tiene su propio título */
+function conVar(s,t){const nom=x=>x.f?.nc||x.com||x.sci,l=SP.filter(x=>nom(x)===t);if(l.length<2||nom(s)!==t)return t;
+  const w=l.map(x=>x.sci.split(' ')),a=s.sci.split(' ');let n=0;while(w.every(p=>p.length>n&&norm(p[n])===norm(w[0][n])))n++;
+  const q=n?a.slice(n).join(' '):norm(s.sci)===norm(t)?'':'('+s.sci+')';return q&&!norm(t).includes(norm(q))?t+' '+q:t}
 function showFicha(sl){const s=SP.find(x=>x.sl===sl);if(!s)return false;cur=s;fq=inList(s.n)?.q||1;const en=lang==='en'&&fichaEn(s),f=s.f&&en?Object.assign({},s.f,en,{fc0:s.f.fc,ve0:s.f.ve,ra0:s.f.ra}):s.f,t=f?.nc||s.com||s.sci;
-  $('#f-com').textContent=t;$('#f-sci').textContent=t===s.sci?'':s.sci;
+  /* título: en inglés el nombre científico (los nombres comunes no están traducidos); en español, si el nombre común se repite, suma la variedad */
+  const h1=lang==='en'&&!(en&&en.nc)?s.sci:conVar(s,t);
+  $('#f-com').textContent=h1;$('#f-sci').textContent=h1!==s.sci?s.sci:lang==='en'&&t!==s.sci?t:'';
   $('#f-lead').textContent=f?f.d:SINF(s);
   /* panel lateral: lo principal del árbol de un vistazo (el detalle completo va en las tarjetas de abajo); sin ficha, solo lo comercial */
   {const ve=f&&f.ve||'',v0=f&&f.ve0||ve,vk=v0.startsWith('Apto')?'ok':v0.startsWith('No')?'no':'';
@@ -501,7 +507,7 @@ const POSTS=(CT.blog||window.POSTS||[]).filter(verNota),BCAT={noticias:'Noticia'
  MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],MESEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const bdate=f=>{if(!f)return'';const [y,m]=f.split('-'),n=MES[m-1];return L(n[0].toUpperCase()+n.slice(1),MESEN[m-1])+' '+y};
 const bmeta=(p,k)=>`<div class="bl-meta">${k?`<span class="kicker">${BCAT[p.c]}</span>`:`<b>${BCAT[p.c]}</b>`}${p.f?`<span>${k?'':'· '}${bdate(p.f)}</span>`:''}${p.borrador?'<em class="bl-draft">Borrador</em>':''}</div>`;
-const bcard=(p,big)=>{const t=ntx(p);return `<a class="bl-card c-${p.c}${big?' big':''}" href="#/blog/${p.sl}"><div class="bl-cv"${p.img?` style="background-image:url('${IMG(p.img)}')"`:''}>${p.img?'':esc(L(p.k,p.ke||p.k)||'')}</div>${bmeta(p)}<h3>${esc(t.t)}</h3><p>${esc(t.x)}</p><span class="bl-go">Leer nota →</span></a>`};
+const bcard=(p,big)=>{const t=ntx(p);return `<a class="bl-card c-${p.c}${big?' big':''}" href="#/blog/${p.sl}"><div class="bl-cv"${p.img?` style="background-image:url('${IMG(p.img)}')"`:''}>${p.img?'':esc(L(p.k,p.ke||p.k)||'')}</div>${bmeta(p)}<h2>${esc(t.t)}</h2><p>${esc(t.x)}</p><span class="bl-go">Leer nota →</span></a>`};
 function drawBlog(slug){bl.slug=slug||null;const p=slug&&POSTS.find(x=>x.sl===slug);$('#bl-list').hidden=!!p;$('#bl-post').hidden=!p;
   if(!p){$('#bl-grid').innerHTML=POSTS.filter(x=>bl.c==='all'||x.c===bl.c).map((x,i)=>bcard(x,!i&&bl.c==='all')).join('');$$('#bl-cats .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===bl.c));return}
   const t=ntx(p);seo(t.t+BR,t.x);
@@ -755,7 +761,8 @@ $$('.yt').forEach(y=>{const a=$('.yt-play',y),c=navigator.connection||{},O='http
    for(let n;n=w.nextNode();)n.nodeType===3?text(n):attrs(n)};
  new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else attrs(m.target)}))
    .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
- const setLang=l=>{lang=l==='en'?'en':'es';document.documentElement.lang=lang;store.set('vdl-lang',lang);$$('#lang b').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
-   aplicarContenido(lang);aplicarDatos(lang);drawEquipo();walk(document.body);drawList();const h=here(),pg=h.split('?')[0].split('/')[0];if(cur){const q=fq;if(pg==='especie')showFicha(cur.sl);fq=q;drawFicha()}if(pg==='blog')drawBlog(bl.slug);if(pg==='clientes')setClient(new URLSearchParams(h.split('?')[1]||'').get('s'));if(pg==='catalogo')drawCat();if(SEOT[pg]&&!(pg==='blog'&&bl.slug))seo(...SEOT[pg][lang==='en'?1:0])};
- $('#lang').onclick=e=>{const b=e.target.closest('b'),l=b?b.dataset.l:lang==='en'?'es':'en';if(!PUB)setLang(l);else if(l!==lang)location.href=toPath('#/'+here(),l)};
+ const setLang=l=>{lang=l==='en'?'en':'es';document.documentElement.lang=lang;store.set('vdl-lang',lang);$$('#lang a').forEach(b=>{b.classList.toggle('on',b.dataset.l===lang);b.toggleAttribute('aria-current',b.dataset.l===lang)});
+   aplicarContenido(lang);aplicarDatos(lang);drawEquipo();walk(document.body);drawList();const h=here(),pg=h.split('?')[0].split('/')[0];if(cur){const q=fq;if(pg==='especie')showFicha(cur.sl);fq=q;drawFicha()}if(pg==='blog')drawBlog(bl.slug);if(pg==='clientes')setClient(new URLSearchParams(h.split('?')[1]||'').get('s'));if(pg==='catalogo')drawCat();if(pg==='guia')drawGuia(h.split('?')[0].split('/')[1]);if(SEOT[pg]&&!(pg==='blog'&&bl.slug))seo(...SEOT[pg][lang==='en'?1:0])};
+ /* ES / EN son enlaces reales a la misma página en el otro idioma (el href lo pone seo() en cada página); en el prototipo cambian el idioma sin recargar */
+ $('#lang').onclick=e=>{const a=e.target.closest('a');if(!a)return;if(!PUB){e.preventDefault();setLang(a.dataset.l)}else if(a.dataset.l===lang)e.preventDefault()};
  setLang(PUB?lang:new URLSearchParams(location.search).get('lang')||store.get('vdl-lang','es'))}

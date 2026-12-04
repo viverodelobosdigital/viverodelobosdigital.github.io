@@ -1,7 +1,7 @@
 
 /* títulos: Rawengulk, la fuente de la marca (licencia OFL, en fuentes/): negrita, y fina en la parte que acompaña (.it) */
-@font-face{font-family:"Rawengulk";src:url(fuentes/rawengulk-light.woff) format("woff");font-weight:300;font-style:normal;font-display:swap}
-@font-face{font-family:"Rawengulk";src:url(fuentes/rawengulk-bold.woff) format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Rawengulk";src:url(fuentes/rawengulk-light.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Rawengulk";src:url(fuentes/rawengulk-bold.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
 :root{
   --bg:#F5EFE4; --surface:#FFFCF7; --soft:#EBE1CE; --ink:#2B2118; --muted:#6E6052; --line:#DDD2BD;
   --deep:#1F3F27; --on-deep:#F5EFE4; --mint:#71A088; --lime:#EAB889; --r:28px; --r-s:16px;
@@ -49,7 +49,7 @@ h1,h2,h3,.menu a,.card .big,.year,.word,.info b{font-stretch:84%}
 .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:16px;transition:background .2s;position:relative}
 .ic:hover{background:rgba(255,255,255,.12)}
 .lang{display:flex;gap:2px;padding:3px;border-radius:99px;background:rgba(255,255,255,.1);font-size:12px;letter-spacing:.04em}
-.lang b{padding:6px 9px;border-radius:99px;font-weight:700;opacity:.65;transition:.2s}.lang b.on{background:#F5EFE4;color:#2B2118;opacity:1}
+.lang a{padding:6px 9px;border-radius:99px;font-weight:700;opacity:.65;transition:.2s}.lang a.on{background:#F5EFE4;color:#2B2118;opacity:1}
 .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .badge{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--lime);color:#2B2118;font-size:11px;font-weight:700;display:grid;place-items:center}
 .nav .btn{height:42px;padding:0 20px;font-size:14px}
@@ -498,10 +498,10 @@ main.enter{animation:vn .5s var(--ease) both}
 .bl-meta b{color:var(--ink)}
 .bl-draft{padding:3px 10px;border-radius:99px;border:1px dashed var(--muted);font-size:12px;font-style:normal}
 .bl-card .bl-meta{margin:18px 12px 10px}.bl-card .bl-draft{margin-left:auto}
-.bl-card h3{font-size:clamp(22px,2vw,28px);line-height:1.05;margin:0 12px 10px;text-wrap:balance}
+.bl-card h2{font-size:clamp(22px,2vw,28px);line-height:1.05;margin:0 12px 10px;text-wrap:balance}
 .bl-card p{font-size:15px;color:var(--muted);margin:0 12px 18px}
 .bl-go{margin:auto 12px 0;font-size:14px;font-weight:600}
-.bl-card.big{grid-column:span 2}.bl-card.big .bl-cv{aspect-ratio:auto;flex:1;min-height:240px;font-size:clamp(56px,8vw,120px)}.bl-card.big h3{font-size:clamp(28px,3vw,44px)}
+.bl-card.big{grid-column:span 2}.bl-card.big .bl-cv{aspect-ratio:auto;flex:1;min-height:240px;font-size:clamp(56px,8vw,120px)}.bl-card.big h2{font-size:clamp(28px,3vw,44px)}
 .bl-col{max-width:860px;margin:0 auto}
 .bl-h{padding:6px 0 28px}
 .bl-h h1{font-size:clamp(36px,5.4vw,76px);font-weight:750;letter-spacing:-.015em;line-height:.98;margin:20px 0 16px;text-wrap:balance}

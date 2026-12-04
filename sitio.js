@@ -520,7 +520,9 @@ const ntx=p=>lang==='en'&&p.en&&p.en.t&&p.en.b?p.en:p.es;   /* sin título o sin
 const POSTS=(CT.blog||window.POSTS||[]).filter(verNota),BCAT={noticias:'Noticia',guias:'Guía',tutoriales:'Tutorial'},bl={c:'all',slug:null},
  MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],MESEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const bdate=f=>{if(!f)return'';const [y,m]=f.split('-'),n=MES[m-1];return L(n[0].toUpperCase()+n.slice(1),MESEN[m-1])+' '+y};
-const bmeta=(p,k)=>`<div class="bl-meta">${k?`<span class="kicker">${BCAT[p.c]}</span>`:`<b>${BCAT[p.c]}</b>`}${p.f?`<span>${k?'':'· '}${bdate(p.f)}</span>`:''}${p.borrador?'<em class="bl-draft">Borrador</em>':''}</div>`;
+/* autor de las notas (confirmado por el vivero el 04/12/2026); una nota puede traer el suyo en p.autor / p.autor_en. Va solo en la nota, no en las tarjetas */
+const BAUTOR=p=>p.autor?L('Por ','By ')+L(p.autor,p.autor_en||p.autor):L('Por el equipo técnico de Vivero de Lobos','By the Vivero de Lobos technical team');
+const bmeta=(p,k)=>`<div class="bl-meta">${k?`<span class="kicker">${BCAT[p.c]}</span>`:`<b>${BCAT[p.c]}</b>`}${p.f?`<span>${k?'':'· '}${bdate(p.f)}</span>`:''}${k?`<span>${p.f?'· ':''}${esc(BAUTOR(p))}</span>`:''}${p.borrador?'<em class="bl-draft">Borrador</em>':''}</div>`;
 const bcard=(p,big)=>{const t=ntx(p);return `<a class="bl-card c-${p.c}${big?' big':''}" href="#/blog/${p.sl}"><div class="bl-cv"${p.img?` style="background-image:url('${IMG(p.img)}')"`:''}>${p.img?'':esc(L(p.k,p.ke||p.k)||'')}</div>${bmeta(p)}<h2>${esc(t.t)}</h2><p>${esc(t.x)}</p><span class="bl-go">Leer nota →</span></a>`};
 function drawBlog(slug){bl.slug=slug||null;const p=slug&&POSTS.find(x=>x.sl===slug);$('#bl-list').hidden=!!p;$('#bl-post').hidden=!p;
   if(!p){$('#bl-grid').innerHTML=POSTS.filter(x=>bl.c==='all'||x.c===bl.c).map((x,i)=>bcard(x,!i&&bl.c==='all')).join('');$$('#bl-cats .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===bl.c));return}

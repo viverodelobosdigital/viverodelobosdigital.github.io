@@ -319,7 +319,7 @@ function drawCat(){const q=norm(st.q.trim()),fs=FILT.filter(x=>st.f.has(x[0]));c
   /* en el sitio publicado se escriben todas las tarjetas (para que Google vea todos los enlaces) y las que pasan de la tanda quedan ocultas */
   $('#grid').innerHTML=r.slice(0,LIM>48?LIM:st.vis).map((s,i)=>`<article class="sp"${i>=st.vis?' hidden':''}>${s.p?`<img class="pic" loading="lazy" src="${s.p.t}" alt="${esc(s.com||(s.f&&s.f.nc)||s.sci)}">`:""}<span class="cat">${CATS[s.c]}</span><a class="sci" href="#/especie/${s.sl}">${esc(s.sci)}</a><span class="com">${esc(s.com||(s.f&&s.f.nc)||"")}</span><button class="add" data-i="${s.i}"></button></article>`).join('');
   $$('#grid .add').forEach(mark);$('#count').textContent=r.length+' de '+SP.length;$('#empty').hidden=!!r.length;$('#more').parentElement.hidden=r.length<=st.vis}
-$('#q').oninput=e=>{st.q=e.target.value;st.vis=48;drawCat()};
+$('#q').oninput=e=>{st.q=e.target.value;st.vis=48;drawCat()};$('#q').form.onsubmit=e=>e.preventDefault();
 $('#more').onclick=()=>{st.vis+=48;drawCat()};
 $('#ftog').onclick=e=>{const o=$('#fils').hidden;$('#fils').hidden=!o;e.currentTarget.setAttribute('aria-expanded',o)};
 $('#fils').onclick=e=>{const b=e.target.closest('[data-f]');if(b){st.f.has(b.dataset.f)?st.f.delete(b.dataset.f):st.f.add(b.dataset.f);st.vis=48;drawCat()}};

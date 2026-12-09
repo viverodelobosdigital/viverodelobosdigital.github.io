@@ -501,14 +501,14 @@ footer{background:#1F3F27;color:#F5EFE4;border-radius:calc(var(--r) + 12px) calc
 main.enter{animation:vn .5s var(--ease) both}
 @keyframes vn{from{opacity:0;translate:0 22px}}
 
-@media (max-width:1200px){.nav{left:14px;translate:none}} /* que la barra no tape el botón de idioma */
+@media (max-width:1240px){.nav{left:10px;translate:none}.lang{right:10px;padding:8px 5px}.lang a{min-width:32px;padding:0 5px}} /* que la barra no tape el botón de idioma */
 @media (max-width:1040px){
   .fx-top{grid-template-columns:minmax(0,1fr)}.fx-buy{position:static}.fx-card{grid-column:span 3}
   .t5{grid-area:2/1/3/2}.t8{grid-area:2/2/3/4}.t6{grid-area:2/4/3/5}
   .nav .links,.nav .btn{display:none}.burger{display:grid}
   /* con el menú al lado, «Mi lista» lleva su nombre para no confundirse con él */
   .nav #open-list{width:auto;display:flex;align-items:center;gap:8px;padding:0 14px 0 12px;border-radius:99px;font-size:13.5px;font-weight:600}.nav #open-list .ic-t{display:inline}.nav #open-list .badge{position:static}
-  .nav{left:10px;translate:none;width:calc(100vw - 30px - var(--lw,102px));justify-content:space-between}.nav .logo{margin-right:auto}.lang{right:10px}
+  .nav{left:10px;translate:none;width:calc(100vw - 30px - var(--lw,124px));justify-content:space-between}.nav .logo{margin-right:auto}.lang{right:10px}
   .st{grid-template-columns:1fr;padding:26px;min-height:0;gap:22px}.st figure{min-height:180px;max-height:220px}
   .two,.vs{grid-template-columns:1fr}
   .fg{grid-template-columns:1fr 1fr}
@@ -730,7 +730,7 @@ form.card .fld textarea{flex:1}
   <a data-ed="menu.t10" class="btn b-lime" href="#/contacto">Pedir presupuesto</a>
   <button class="ic burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
 </nav>
-<div class="lang" id="lang" role="group" aria-label="Cambiar idioma"><a data-ed-no="menu.t7" data-l="es" hreflang="es" lang="es" href="/">ES</a><a data-ed-no="menu.t8" data-l="en" hreflang="en" lang="en" href="/en/">EN</a></div>
+<div class="lang" id="lang" role="group" aria-label="Cambiar idioma"><a data-ed-no="menu.t7" data-l="es" hreflang="es" lang="es" href="/">ES</a><a data-ed-no="menu.t8" data-l="en" hreflang="en" lang="en" href="/en/">EN</a><a data-l="pt" hreflang="pt-BR" lang="pt-BR" href="/pt/">PT</a></div>
 <div class="menu" id="menu">
   <a data-ed="menu.t11" href="#/">Inicio</a><a data-ed="menu.t12" href="#/catalogo">Catálogo</a><a data-ed="menu.t13" href="#/ejemplares">Ejemplares</a><a data-ed="menu.t14" href="#/clientes">Clientes</a><a data-ed="menu.t15" href="#/empresa">Empresa</a><a data-ed="menu.t16" href="#/blog">Blog</a><a data-ed="menu.t17" href="#/contacto">Contacto</a>
   <small data-ed-no="menu.t18"><span data-dato="hor1">Lun a Vie 9 a 17</span> · <span data-dato="hor2">Sábados 9 a 13</span><br><span data-dato="dir">Ruta 205 y Turdó</span>, <span data-dato="loc">Lobos, Bs. As.</span></small>
@@ -1136,6 +1136,8 @@ form.card .fld textarea{flex:1}
 <script src="fotos.js"></script>
 <script src="idioma.js"></script>
 <script src="fichas-en.js"></script>
+<script src="idioma-pt.js"></script>
+<script src="fichas-pt.js"></script>
 <script src="blog.js"></script><script>/* vista previa del panel en internet: el contenido y las notas los pasa el panel; las fotos que todavía no están publicadas las trae él */
 try{var P=parent!==window&&parent.PANEL_VISTA;if(P){window.POSTS=JSON.parse(P.posts);window.CONTENIDO=JSON.parse(P.cont)}}catch(e){}
 window.CONTENIDO=window.CONTENIDO||{textos:{},fotos:{}};
@@ -1168,107 +1170,109 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 /* ficha escrita a mano + datos de referencia (Vannucci): mandan porte, crecimiento e íconos de la referencia */
 const mergeF=(m,a)=>!a?m:!m?a:Object.assign({},a,m,{h:a.h||m.h,cp:a.cp||m.cp,cr:a.cr||m.cr,ic:a.ic,src:a.src});
 const SP=(window.SPECIES||[]).map(([n,c,cm,g,tz,sv],i)=>{const sci=sv||n,com=cm||'',k=norm(n+' '+(sv||'')+' '+com);return{i,n,sci,com,c,g:!!g,gm:g||0,tz:tz||0,k,sl:norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),f:mergeF((window.FICHAS||{})[n.replace(/ árbol$/,'')],(window.FICHAS_AUTO||{})[n]),p:(window.FOTOS||{})[n]}});
-let lang=window.VDL_PUB&&/^\/en(\/|$)/.test(location.pathname)?'en':'es';const L=(es,en)=>lang==='en'?en:es;
+let lang=window.VDL_PUB&&(location.pathname.match(/^\/(en|pt)(\/|$)/)||[])[1]||'es';
+/* portugués: la página se arma en español y el diccionario de idioma-pt.js la traduce (TP); LX = 0 es · 1 en · 2 pt */
+const LX=(l=lang)=>({en:1,pt:2}[l]||0),TP=s=>{const v=window.TRP&&window.TRP(s);return v==null?s:v},L=(es,en,pt)=>lang==='en'?en:lang==='pt'?(pt!==undefined?pt:TP(es)):es;
 
 /* ---- direcciones: en el prototipo la ruta va en el hash (#/catalogo). En el sitio publicado (armar-sitio.py define window.VDL_PUB)
    cada página tiene su dirección real (/catalogo/, /arboles/, /especie/acer-palmatum/) y su versión en inglés bajo /en/.
    Por dentro todo sigue hablando en formato hash; toPath y fromPath convierten en los bordes. ---- */
 const PUB=window.VDL_PUB||null,LIM=PUB||window.VDL_VOLCADO?1e9:48,BR=' | Vivero de Lobos';
-const CSL=[['arboles','trees'],['coniferas','conifers'],['arbustos','shrubs'],['frutales','fruit-trees'],['herbaceas','perennials'],['palmeras','palms'],['trepadoras','climbers'],['bambues','bamboos']];
-const GSL={min:['clientes-minoristas','retail'],pro:['proyectos-y-desarrollos','projects'],ofi:['organismos-oficiales','public-sector'],exp:['comex','export']};
-const PSL={catalogo:['catalogo','catalogue'],ejemplares:['ejemplares','specimen-trees'],empresa:['empresa','about'],contacto:['contacto','contact'],blog:['blog','blog'],especie:['especie','species'],clientes:['clientes','clients'],privacidad:['politicas-de-privacidad','privacy-policy'],terminos:['terminos-y-condiciones','terms-and-conditions'],comprar:['como-comprar','how-to-buy']};
+const CSL=[['arboles','trees','arvores'],['coniferas','conifers','coniferas'],['arbustos','shrubs','arbustos'],['frutales','fruit-trees','frutiferas'],['herbaceas','perennials','herbaceas'],['palmeras','palms','palmeiras'],['trepadoras','climbers','trepadeiras'],['bambues','bamboos','bambus']];
+const GSL={min:['clientes-minoristas','retail','clientes-particulares'],pro:['proyectos-y-desarrollos','projects','projetos-e-empreendimentos'],ofi:['organismos-oficiales','public-sector','orgaos-publicos'],exp:['comex','export','exportacao']};
+const PSL={catalogo:['catalogo','catalogue','catalogo'],ejemplares:['ejemplares','specimen-trees','exemplares'],empresa:['empresa','about','empresa'],contacto:['contacto','contact','contato'],blog:['blog','blog','blog'],especie:['especie','species','especie'],clientes:['clientes','clients','clientes'],privacidad:['politicas-de-privacidad','privacy-policy','politica-de-privacidade'],terminos:['terminos-y-condiciones','terms-and-conditions','termos-e-condicoes'],comprar:['como-comprar','how-to-buy','como-comprar']};
 /* guías de especies (#/guia/clave): cada una es una página propia con las especies del catálogo que cumplen una condición de su ficha.
    ok = condición · gr = grupo en el que va (índice; sin grn, el grupo es la categoría) · t, p = título y bajada · seo = [título, descripción] ({n} = cantidad) */
 const GUI={
- nat:{sl:['plantas-nativas','native-plants'],ok:s=>/\bna\b/.test(s.f.rf||''),gr:s=>s.c,
+ nat:{sl:['plantas-nativas','native-plants','plantas-nativas'],ok:s=>/\bna\b/.test(s.f.rf||''),gr:s=>s.c,
   t:['<span class="it">Plantas</span> nativas','Native <span class="it">plants</span>'],
   p:['Árboles, arbustos, trepadoras y herbáceas originarios de la Argentina. Están adaptados al clima de la región y dan alimento y refugio a la fauna local.','Trees, shrubs, climbers and perennials native to Argentina. They are adapted to the local climate and provide food and shelter for wildlife.'],
   seo:[['Plantas y árboles nativos de Argentina | Vivero de Lobos','{n} especies nativas de la Argentina en un vivero productor: tala, ceibo, jacarandá, lapacho, palo borracho y más, cada una con su ficha técnica.'],['Native Argentine trees and plants | Vivero de Lobos','{n} species native to Argentina from a grower nursery: tala, ceibo, jacaranda, lapacho, silk floss tree and more, each with its plant profile.']]},
- ver:{sl:['arboles-para-vereda','street-trees'],ok:s=>/^Apto/.test(s.f.ve||''),gr:s=>/angost/.test(s.f.ve)?0:/anch/.test(s.f.ve)?1:2,
+ ver:{sl:['arboles-para-vereda','street-trees','arvores-para-calcadas'],ok:s=>/^Apto/.test(s.f.ve||''),gr:s=>/angost/.test(s.f.ve)?0:/anch/.test(s.f.ve)?1:2,
   grn:[['También para calles angostas','Also for narrow streets'],['Para avenidas y calles anchas','For avenues and wide streets'],['Otras aptas para vereda','Other street trees']],
   t:['<span class="it">Árboles</span> <span class="nb">para vereda</span>','Street <span class="it">trees</span>'],
   p:['Especies de raíz poco agresiva y porte adecuado para plantar en la vereda, ordenadas según el ancho de la calle.','Species with non-invasive roots and a suitable size for sidewalks, grouped by street width.'],
   nota:['Antes de plantar, consultá la ordenanza de arbolado de tu municipio: muchas indican qué especies se permiten en la vereda.','Before planting, check your local street-tree regulations: many list which species are allowed on sidewalks.'],
   seo:[['Árboles para vereda: cuáles plantar | Vivero de Lobos','{n} especies aptas para vereda, ordenadas según el ancho de la calle: fresnos, robles, crespones, lapachos y más, cada una con su ficha técnica.'],['Street trees: which species to plant | Vivero de Lobos','{n} species suitable for sidewalks, grouped by street width: ash, oak, crape myrtle, lapacho and more, each with its plant profile.']]},
- rap:{sl:['arboles-de-crecimiento-rapido','fast-growing-trees'],ok:s=>s.c<2&&/ápido/.test(s.f.cr||''),gr:s=>s.f.fo==='Perenne'?0:s.f.fo==='Caducifolio'?1:2,
+ rap:{sl:['arboles-de-crecimiento-rapido','fast-growing-trees','arvores-de-crescimento-rapido'],ok:s=>s.c<2&&/ápido/.test(s.f.cr||''),gr:s=>s.f.fo==='Perenne'?0:s.f.fo==='Caducifolio'?1:2,
   grn:[['De hoja perenne','Evergreen'],['De hoja caduca','Deciduous'],['Otros','Others']],
   t:['<span class="it">Árboles de</span> <span class="nb">crecimiento rápido</span>','Fast-growing <span class="it">trees</span>'],
   p:['Árboles y coníferas que en pocos años dan sombra, forman cortinas o cubren un espacio. Plantados como ejemplar envasado, el efecto es inmediato.','Trees and conifers that give shade, form windbreaks or fill a space within a few years. Planted as container-grown specimens, the effect is immediate.'],
   seo:[['Árboles de crecimiento rápido | Vivero de Lobos','{n} árboles y coníferas de crecimiento rápido, de hoja perenne y caduca, para sombra, cortinas y cercos. Cada uno con su ficha técnica.'],['Fast-growing trees | Vivero de Lobos','{n} fast-growing trees and conifers, evergreen and deciduous, for shade, windbreaks and screens. Each with its plant profile.']]},
  /* guías por zona o por condición (09/12/2026): salen de los datos de cada ficha; los grupos ordenan de lo más a lo menos tolerante */
- cos:{sl:['plantas-para-la-costa','coastal-plants'],ok:s=>/^(Alta|Media)$/.test(s.f.sa||''),gr:s=>s.f.sa==='Alta'?0:1,
+ cos:{sl:['plantas-para-la-costa','coastal-plants','plantas-para-o-litoral'],ok:s=>/^(Alta|Media)$/.test(s.f.sa||''),gr:s=>s.f.sa==='Alta'?0:1,
   grn:[['Toleran salinidad alta: primera línea frente al mar','High salt tolerance: front line by the sea'],['Toleran salinidad media: más atrás o al reparo','Medium salt tolerance: further back or sheltered']],
   t:['<span class="it">Plantas para</span> <span class="nb">la costa</span>','Plants for <span class="it">the coast</span>'],
   p:['Especies que toleran la salinidad del suelo y del aire de mar, para la Costa Atlántica y otras zonas de suelos salinos.','Species that tolerate salty soils and sea air, for the Atlantic coast and other areas with saline soils.'],
   nota:['Cerca del mar, el viento es tan exigente como la sal: conviene plantar primero una cortina rompeviento y proteger las plantas jóvenes.','Near the sea, wind is as demanding as salt: plant a windbreak first and protect young plants.'],
   seo:[['Plantas para la costa y suelos salinos | Vivero de Lobos','{n} árboles, arbustos y plantas que toleran la salinidad, para la Costa Atlántica y suelos salinos. Cada una con su ficha técnica.'],['Coastal and salt-tolerant plants | Vivero de Lobos','{n} salt-tolerant trees, shrubs and plants for the Atlantic coast and saline soils. Each with its plant profile.']]},
- inu:{sl:['plantas-para-suelos-inundables','plants-for-wet-soils'],ok:s=>/encharc|húmedo/i.test(s.f.hs||''),gr:s=>/encharc/i.test(s.f.hs)?0:1,
+ inu:{sl:['plantas-para-suelos-inundables','plants-for-wet-soils','plantas-para-solos-alagadicos'],ok:s=>/encharc|húmedo/i.test(s.f.hs||''),gr:s=>/encharc/i.test(s.f.hs)?0:1,
   grn:[['Toleran el encharcamiento','Tolerate waterlogging'],['Para suelos húmedos, sin agua estancada','For damp soils without standing water']],
   t:['<span class="it">Plantas para</span> <span class="nb">suelos inundables</span>','Plants for <span class="it">wet soils</span>'],
   p:['Especies para bajos, suelos que se encharcan después de las lluvias y bordes de lagunas y arroyos.','Species for low-lying ground, soils that waterlog after rain, and the edges of ponds and streams.'],
   seo:[['Árboles y plantas para suelos inundables | Vivero de Lobos','{n} especies para bajos y suelos que se encharcan: sauces, cipreses calvos, robles de los pantanos y más, cada una con su ficha técnica.'],['Trees and plants for wet soils | Vivero de Lobos','{n} species for low-lying, waterlogged soils: willows, bald cypress, pin oak and more, each with its plant profile.']]},
- fri:{sl:['plantas-para-zonas-frias','cold-hardy-plants'],ok:s=>s.f.he==='Alta'&&tmin(s)<=-15,gr:s=>tmin(s)<=-20?0:1,
+ fri:{sl:['plantas-para-zonas-frias','cold-hardy-plants','plantas-para-regioes-frias'],ok:s=>s.f.he==='Alta'&&tmin(s)<=-15,gr:s=>tmin(s)<=-20?0:1,
   grn:[['Soportan menos de −20 ºC','Withstand below −20 ºC'],['Soportan entre −15 y −20 ºC','Withstand −15 to −20 ºC']],
   t:['<span class="it">Plantas para</span> <span class="nb">zonas frías</span>','Plants for <span class="it">cold climates</span>'],
   p:['Especies de alta resistencia a las heladas, para la Patagonia, la cordillera, las sierras y otras zonas de inviernos duros.','Highly frost-hardy species for Patagonia, the Andes, the hills and other areas with harsh winters.'],
   nota:['Las temperaturas son las mínimas que soporta la planta adulta y bien enraizada; el primer invierno conviene proteger las recién plantadas.','Temperatures are the minimum a mature, well-rooted plant withstands; protect newly planted ones during their first winter.'],
   seo:[['Plantas resistentes a las heladas para zonas frías | Vivero de Lobos','{n} árboles, coníferas y arbustos que soportan heladas fuertes, para la Patagonia, la cordillera y las sierras. Cada uno con su ficha técnica.'],['Frost-hardy plants for cold climates | Vivero de Lobos','{n} trees, conifers and shrubs that withstand hard frosts, for Patagonia, the Andes and the hills. Each with its plant profile.']]},
- sec:{sl:['plantas-para-zonas-secas','drought-tolerant-plants'],ok:s=>s.f.ri==='Bajo'&&/^Seco/.test(s.f.hs||''),gr:s=>s.c,
+ sec:{sl:['plantas-para-zonas-secas','drought-tolerant-plants','plantas-para-regioes-secas'],ok:s=>s.f.ri==='Bajo'&&/^Seco/.test(s.f.hs||''),gr:s=>s.c,
   t:['<span class="it">Plantas para</span> <span class="nb">zonas secas</span>','Plants for <span class="it">dry climates</span>'],
   p:['Especies de riego bajo que toleran suelos secos: para Cuyo, el noroeste, el oeste pampeano y jardines de poco mantenimiento.','Low-water species that tolerate dry soils: for Cuyo, the northwest, the western pampas and low-maintenance gardens.'],
   nota:['Hasta que enraízan, todas necesitan riego regular; después se arreglan con poca agua.','Until they take root, all of them need regular watering; after that they get by with little water.'],
   seo:[['Plantas para zonas secas y poco riego | Vivero de Lobos','{n} árboles, arbustos y plantas de riego bajo que toleran suelos secos, para Cuyo, el noroeste y jardines de poco mantenimiento.'],['Drought-tolerant plants | Vivero de Lobos','{n} low-water trees, shrubs and plants that tolerate dry soils, for dry climates and low-maintenance gardens.']]},
- som:{sl:['arboles-de-sombra','shade-trees'],ok:s=>s.c===0&&!!s.f.cp&&s.f.cp[1]>=8&&!!s.f.h&&s.f.h[1]>=8,gr:s=>s.f.fo==='Caducifolio'?0:s.f.fo==='Perenne'?1:2,
+ som:{sl:['arboles-de-sombra','shade-trees','arvores-de-sombra'],ok:s=>s.c===0&&!!s.f.cp&&s.f.cp[1]>=8&&!!s.f.h&&s.f.h[1]>=8,gr:s=>s.f.fo==='Caducifolio'?0:s.f.fo==='Perenne'?1:2,
   grn:[['De hoja caduca: sombra en verano y sol en invierno','Deciduous: shade in summer, sun in winter'],['De hoja perenne: sombra todo el año','Evergreen: shade all year round'],['Semiperennes','Semi-evergreen']],
   t:['<span class="it">Árboles</span> <span class="nb">de sombra</span>','Shade <span class="it">trees</span>'],
   p:['Árboles de copa amplia, de 8 m o más de diámetro, para dar sombra en parques, jardines grandes y estacionamientos.','Trees with broad crowns, 8 m or more across, to give shade in parks, large gardens and car parks.'],
   seo:[['Árboles de sombra: cuáles plantar | Vivero de Lobos','{n} árboles de copa amplia para dar sombra, de hoja caduca y perenne: plátanos, tilos, fresnos y más, cada uno con su ficha técnica.'],['Shade trees: which to plant | Vivero de Lobos','{n} broad-crowned shade trees, deciduous and evergreen: plane trees, lindens, ash and more, each with its plant profile.']]},
- chi:{sl:['arboles-para-jardines-chicos','trees-for-small-gardens'],ok:s=>s.c===0&&!!s.f.h&&s.f.h[1]<=8,gr:s=>s.f.h[1]<=6?0:1,
+ chi:{sl:['arboles-para-jardines-chicos','trees-for-small-gardens','arvores-para-jardins-pequenos'],ok:s=>s.c===0&&!!s.f.h&&s.f.h[1]<=8,gr:s=>s.f.h[1]<=6?0:1,
   grn:[['Hasta 6 m de altura','Up to 6 m tall'],['De 6 a 8 m de altura','6 to 8 m tall']],
   t:['<span class="it">Árboles para</span> <span class="nb">jardines chicos</span>','Trees for <span class="it">small gardens</span>'],
   p:['Árboles que de adultos no pasan los 8 m de altura: para patios, frentes, jardines chicos y lugares con cables cerca.','Trees that stay under 8 m when mature: for patios, front gardens, small gardens and spots with overhead cables.'],
   seo:[['Árboles para jardines chicos y patios | Vivero de Lobos','{n} árboles que no pasan los 8 m de altura, para patios, frentes y jardines chicos. Cada uno con su ficha técnica.'],['Trees for small gardens and patios | Vivero de Lobos','{n} trees that stay under 8 m, for patios, front gardens and small gardens. Each with its plant profile.']]},
- cer:{sl:['plantas-para-cercos','hedge-plants'],ok:s=>(s.f.us||[]).some(u=>u==='Seto / cerco'||u==='Cortina rompeviento'),gr:s=>(s.f.us||[]).includes('Seto / cerco')?0:1,
+ cer:{sl:['plantas-para-cercos','hedge-plants','plantas-para-cercas-vivas'],ok:s=>(s.f.us||[]).some(u=>u==='Seto / cerco'||u==='Cortina rompeviento'),gr:s=>(s.f.us||[]).includes('Seto / cerco')?0:1,
   grn:[['Para cercos','For hedges'],['Para cortinas rompeviento','For windbreaks']],
   t:['<span class="it">Plantas para</span> <span class="nb">cercos y cortinas</span>','Plants for <span class="it">hedges and windbreaks</span>'],
   p:['Arbustos, coníferas y árboles para cerrar un límite, ganar privacidad o frenar el viento.','Shrubs, conifers and trees to close off a boundary, gain privacy or block the wind.'],
   seo:[['Plantas para cercos y cortinas rompeviento | Vivero de Lobos','{n} especies para cercos vivos y cortinas rompeviento: fotinias, ligustrinas, cipreses, casuarinas y más, cada una con su ficha técnica.'],['Hedge and windbreak plants | Vivero de Lobos','{n} species for hedges and windbreaks: photinia, privet, cypress, casuarina and more, each with its plant profile.']]},
  /* comparaciones (cmp = nombres de data.js): las pidieron los clientes por WhatsApp; la tabla y las diferencias salen de las fichas */
- fre:{sl:['fresnos-cual-elegir','ash-trees-compared'],cmp:['Fraxinus americano','Fraxinus angustifolia raywood','Fraxinus aurea','Fraxinus excelsior','Fraxinus uhdei majestic beauty'],
+ fre:{sl:['fresnos-cual-elegir','ash-trees-compared','freixos-qual-escolher'],cmp:['Fraxinus americano','Fraxinus angustifolia raywood','Fraxinus aurea','Fraxinus excelsior','Fraxinus uhdei majestic beauty'],
   t:['Fresnos: <span class="it">cuál elegir</span>','Ash trees: <span class="it">which one to choose</span>'],
   p:['Americano, rojo, dorado, europeo y Majestic Beauty, comparados dato por dato.','American, Raywood, golden, European and Majestic Beauty ash, compared point by point.'],
   seo:[['Fresnos: diferencias y cuál elegir | Vivero de Lobos','Fresno americano, rojo, dorado, europeo y Majestic Beauty comparados: tamaño, crecimiento, color de otoño, raíces y vereda.'],['Ash trees compared: which one to choose | Vivero de Lobos','American, Raywood, golden, European and Majestic Beauty ash compared: size, growth, autumn colour, roots and street use.']]},
- pla:{sl:['platano-tilo-o-fresno','plane-linden-or-ash'],cmp:['Platanus acerifolia','Tilia moltkei','Fraxinus americano'],
+ pla:{sl:['platano-tilo-o-fresno','plane-linden-or-ash','platano-tilia-ou-freixo'],cmp:['Platanus acerifolia','Tilia moltkei','Fraxinus americano'],
   t:['Plátano, tilo <span class="it">o fresno</span>','Plane, linden <span class="it">or ash</span>'],
   p:['Tres árboles grandes de sombra, comparados dato por dato.','Three large shade trees, compared point by point.'],
   seo:[['Plátano, tilo o fresno: cuál da mejor sombra | Vivero de Lobos','Plátano de sombra, tilo y fresno americano comparados: tamaño de copa, crecimiento, raíces, vereda y heladas.'],['Plane, linden or ash: which shade tree | Vivero de Lobos','London plane, linden and American ash compared: crown size, growth, roots, street use and frost.']]},
- liq:{sl:['liquidambar-o-roble','sweetgum-or-oak'],cmp:['Liquidambar styraciflua','Quercus palustris','Quercus borealis'],
+ liq:{sl:['liquidambar-o-roble','sweetgum-or-oak','liquidambar-ou-carvalho'],cmp:['Liquidambar styraciflua','Quercus palustris','Quercus borealis'],
   t:['Liquidámbar <span class="it">o roble</span>','Sweetgum <span class="it">or oak</span>'],
   p:['Los árboles de mejor color de otoño, comparados dato por dato.','The trees with the best autumn colour, compared point by point.'],
   seo:[['Liquidámbar o roble: diferencias | Vivero de Lobos','Liquidámbar, roble de los pantanos y roble americano comparados: color de otoño, tamaño, crecimiento, suelo y vereda.'],['Sweetgum or oak: differences | Vivero de Lobos','Sweetgum, pin oak and red oak compared: autumn colour, size, growth, soil and street use.']]},
- arc:{sl:['arces-cual-elegir','maples-compared'],cmp:['Acer palmatum','Acer freemanii','Acer buergerianum','Acer saccharinum'],
+ arc:{sl:['arces-cual-elegir','maples-compared','bordos-qual-escolher'],cmp:['Acer palmatum','Acer freemanii','Acer buergerianum','Acer saccharinum'],
   t:['Arces: <span class="it">cuál elegir</span>','Maples: <span class="it">which one to choose</span>'],
   p:['Arce japonés, Freeman, tridente y plateado, comparados dato por dato.','Japanese, Freeman, trident and silver maple, compared point by point.'],
   seo:[['Arces: diferencias y cuál elegir | Vivero de Lobos','Arce japonés, arce Freeman, arce tridente y arce plateado comparados: tamaño, color de otoño, sol o sombra y vereda.'],['Maples compared: which one to choose | Vivero de Lobos','Japanese, Freeman, trident and silver maple compared: size, autumn colour, sun or shade and street use.']]},
- jac:{sl:['jacaranda-o-lapacho','jacaranda-or-lapacho'],cmp:['Jacaranda mimosifolia','Tabebuia avellanedae','Tabebuia alba'],
+ jac:{sl:['jacaranda-o-lapacho','jacaranda-or-lapacho','jacaranda-ou-ipe'],cmp:['Jacaranda mimosifolia','Tabebuia avellanedae','Tabebuia alba'],
   t:['Jacarandá <span class="it">o lapacho</span>','Jacaranda <span class="it">or lapacho</span>'],
   p:['Los grandes árboles de flor del país, comparados dato por dato.','The great flowering trees of the region, compared point by point.'],
   seo:[['Jacarandá o lapacho: diferencias | Vivero de Lobos','Jacarandá, lapacho rosado y lapacho amarillo comparados: floración, tamaño, heladas, raíces y vereda.'],['Jacaranda or lapacho: differences | Vivero de Lobos','Jacaranda, pink and yellow lapacho compared: flowering, size, frost, roots and street use.']]},
- cre:{sl:['crespon-o-cerezo-de-flor','crape-myrtle-or-flowering-cherry'],cmp:['Lagerstroemia indica','Cerezo de flor'],
+ cre:{sl:['crespon-o-cerezo-de-flor','crape-myrtle-or-flowering-cherry','reseda-ou-cerejeira-ornamental'],cmp:['Lagerstroemia indica','Cerezo de flor'],
   t:['Crespón <span class="it">o cerezo de flor</span>','Crape myrtle <span class="it">or flowering cherry</span>'],
   p:['Dos árboles de flor de tamaño chico, muy pedidos para vereda y frente, comparados dato por dato.','Two small flowering trees, popular for sidewalks and front gardens, compared point by point.'],
   seo:[['Crespón o cerezo de flor: cuál plantar | Vivero de Lobos','Crespón y cerezo de flor comparados: floración, tamaño, vereda, heladas y raíces.'],['Crape myrtle or flowering cherry | Vivero de Lobos','Crape myrtle and flowering cherry compared: flowering, size, street use, frost and roots.']]},
- mag:{sl:['magnolias-cual-elegir','magnolias-compared'],cmp:['Magnolia grandiflora','Magnolia liliflora'],
+ mag:{sl:['magnolias-cual-elegir','magnolias-compared','magnolias-qual-escolher'],cmp:['Magnolia grandiflora','Magnolia liliflora'],
   t:['Magnolias: <span class="it">cuál elegir</span>','Magnolias: <span class="it">which one to choose</span>'],
   p:['La magnolia de hoja perenne y la de flor lila en primavera, comparadas dato por dato.','The evergreen magnolia and the lilac spring-flowering one, compared point by point.'],
   seo:[['Magnolias: diferencias y cuál elegir | Vivero de Lobos','Magnolia grandiflora y Magnolia liliflora comparadas: follaje, floración, tamaño y heladas.'],['Magnolias compared: which one to choose | Vivero de Lobos','Southern magnolia and lily magnolia compared: foliage, flowering, size and frost.']]}};
-function toPath(h,l=lang){const [path,qs]=h.replace(/^#\/?/,'').split('?'),[pg,slug]=path.split('/'),p=new URLSearchParams(qs||''),e=l==='en'?1:0;let u=e?'/en/':'/';
+function toPath(h,l=lang){const [path,qs]=h.replace(/^#\/?/,'').split('?'),[pg,slug]=path.split('/'),p=new URLSearchParams(qs||''),e=LX(l);let u=['/','/en/','/pt/'][e];
   if(pg==='catalogo'&&CSL[p.get('c')]){u+=CSL[p.get('c')][e]+'/';p.delete('c')}
   else if(pg==='guia'&&GUI[slug])u+=GUI[slug].sl[e]+'/';
   else if(pg==='clientes'){u+=(GSL[p.get('s')]||PSL.clientes)[e]+'/';p.delete('s')}
   else if(PSL[pg])u+=PSL[pg][e]+'/'+(slug?slug+'/':'');
   const q=p.toString();return u+(q?'?'+q:'')}
-function fromPath(){const s=location.pathname.split('/').filter(Boolean),e=s[0]==='en'?1:0;if(e)s.shift();const a=s[0],p=new URLSearchParams(location.search);let h='inicio';
+function fromPath(){const s=location.pathname.split('/').filter(Boolean),e=LX(s[0]);if(e)s.shift();const a=s[0],p=new URLSearchParams(location.search);let h='inicio';
   if(a){const i=CSL.findIndex(x=>x[e]===a),g=Object.keys(GSL).find(k=>GSL[k][e]===a),gu=Object.keys(GUI).find(k=>GUI[k].sl[e]===a),pg=Object.keys(PSL).find(k=>PSL[k][e]===a);
     if(i>=0){h='catalogo';p.set('c',i)}else if(g){h='clientes';p.set('s',g)}else if(gu)h='guia/'+gu;else if(pg)h=pg+(s[1]?'/'+s[1]:'')}
   const q=p.toString();return h+(q?'?'+q:'')}
@@ -1305,11 +1309,15 @@ function fichaEn(s){const o=(CT.especies||{})[s.n]||{},e=Object.assign({},(windo
   for(const k in o.en||{}){if(o.en[k])e[k]=o.en[k];else delete e[k]}
   for(const k in o.f||{})if(o.f[k]===''&&!(o.en&&o.en[k]))delete e[k];
   return Object.keys(e).length?e:null}
+/* lo mismo en portugués (fichas-pt.js); lo cambiado desde el panel en español que no tiene traducción se muestra en español */
+function fichaPt(s){const o=(CT.especies||{})[s.n]||{},e=Object.assign({},(window.FICHAS_PT||{})[s.n]);
+  for(const k in o.f||{})if(o.f[k]===''||o.f[k]!=null)delete e[k];
+  return Object.keys(e).length?e:null}
 
 /* ---- SEO: título y descripción de cada página. En el sitio publicado van además escritos en el HTML de cada dirección. ---- */
 const MD=$('meta[name="description"]');
 const canon=l=>{const [path,qs]=here().split('?'),p=new URLSearchParams(qs||''),k=new URLSearchParams();if(path==='catalogo'&&CSL[p.get('c')])k.set('c',p.get('c'));if(path==='clientes'&&GSL[p.get('s')])k.set('s',p.get('s'));const q=k.toString();return toPath('#/'+path+(q?'?'+q:''),l)};
-function seo(t,d){if(t.length>65)t=t.replace(/ \| Vivero de Lobos$/,'');document.title=t;MD.content=d;if(PUB)$$('#lang a').forEach(a=>a.setAttribute('href',canon(a.dataset.l)));if(PUB)[['link[rel=canonical]',lang],['link[hreflang=es]','es'],['link[hreflang=en]','en'],['link[hreflang=x-default]','es']].forEach(([q,l])=>{const e=$(q);if(e)e.href=PUB.origen+canon(l)})}
+function seo(t,d){if(lang==='pt'){t=TP(t);d=TP(d)}if(t.length>65)t=t.replace(/ \| Vivero de Lobos$/,'');document.title=t;MD.content=d;if(PUB)$$('#lang a').forEach(a=>a.setAttribute('href',canon(a.dataset.l)));if(PUB)[['link[rel=canonical]',lang],['link[hreflang=es]','es'],['link[hreflang=en]','en'],['link[hreflang=pt-BR]','pt'],['link[hreflang=x-default]','es']].forEach(([q,l])=>{const e=$(q);if(e)e.href=PUB.origen+canon(l)})}
 const SEOT={
  inicio:[['Vivero de Lobos | Árboles y ejemplares envasados desde 1947','Vivero productor en Lobos, Buenos Aires, desde 1947. Árboles, palmeras, coníferas y arbustos de producción propia y ejemplares envasados listos para plantar.'],
          ['Vivero de Lobos | Tree nursery in Argentina since 1947','Grower nursery in Lobos, Buenos Aires, since 1947. Trees, palms, conifers and shrubs grown on site, container-grown specimen trees and export since 1992.']],
@@ -1350,6 +1358,16 @@ function drawEquipo(){const q=CT.equipo;if(!q||PUB)return;$('.eq').hidden=!q.len
   $('.eq ul').innerHTML=q.map(p=>`<li><img loading="lazy" width="600" height="600" src="${esc(p.f)}" alt="${esc(p.n+', '+lc(p.c)+' de Vivero de Lobos')}"><b>${esc(p.n)}</b><span>${esc(lang==='en'&&p.c_en?p.c_en:p.c)}</span></li>`).join('')}
 aplicarDatos(lang);drawEquipo();
 /* categorías del catálogo: complemento del título y texto de presentación (español, inglés); {n} es la cantidad de especies */
+/* catálogo en portugués: [nombre de la categoría, lo que sigue en el título, descripción] */
+const CATXPT=[
+ ['Árvores','para parques e jardins','{n} espécies de árvores de sombra, floríferas e de arborização urbana, de produção própria: bordos, freixos, carvalhos, salgueiros, álamos e acácias, entre outras. Cada espécie tem sua ficha técnica com altura adulta, folhagem, resistência a geadas e usos.'],
+ ['Coníferas','para cercas vivas e parques','{n} coníferas de produção própria: ciprestes, juníperos, pinheiros, tuias, cedros e araucárias, para cercas vivas, quebra-ventos e exemplares isolados. Cada uma com sua ficha técnica.'],
+ ['Arbustos','para cercas vivas e canteiros','{n} arbustos de produção própria para cercas vivas, bordaduras e canteiros: sálvias, viburnos, abélias, buxinhos, cotoneaster, espirradeiras e mais. Cada um com sua ficha técnica.'],
+ ['Frutíferas','para o jardim e o pomar','{n} frutíferas de produção própria: cítricos, oliveiras, nogueiras, abacateiros, figueiras, ameixeiras, pessegueiros e mais. Cada uma com sua ficha técnica.'],
+ ['Herbáceas','e gramíneas ornamentais','{n} herbáceas, gramíneas e samambaias: fórmios, penissetos, agapantos, carex, miscanthus, hemerocales e mais, para canteiros e bordaduras. Cada uma com sua ficha técnica.'],
+ ['Palmeiras','de exterior','{n} palmeiras e plantas de porte palmiforme de produção própria: butiá, fênix, washingtonia, palmito e jerivá, entre outras. Cada uma com sua ficha técnica.'],
+ ['Trepadeiras','e lianas','{n} trepadeiras de produção própria: bignônias, jasmins, primaveras, heras, roseiras trepadeiras e madressilvas, para pérgolas, muros e cercas. Cada uma com sua ficha técnica.'],
+ ['Bambus','e canas','{n} espécies de bambu de produção própria, para cercas vivas e barreiras verdes. Cada uma com sua ficha técnica.']];
 const CATX=[
  ['para parques y jardines','for parks and gardens','{n} especies de árboles de sombra, de flor y de alineación, de producción propia: arces, fresnos, robles, sauces, álamos y acacias, entre otros. Cada especie tiene su ficha técnica con altura adulta, follaje, resistencia a heladas y usos.','{n} species of shade, flowering and street trees grown in our nursery, including maples, ashes, oaks, willows, poplars and acacias. Each species has a technical sheet with mature height, foliage, frost hardiness and uses.'],
  ['para cercos y parques','for hedges and parks','{n} coníferas de producción propia: cipreses, juníperos, pinos, tuyas, cedros y araucarias, para cercos, cortinas rompeviento y ejemplares aislados. Cada una con su ficha técnica.','{n} conifers grown in our nursery: cypresses, junipers, pines, thujas, cedars and araucarias, for hedges, windbreaks and specimen planting. Each with its technical sheet.'],
@@ -1426,8 +1444,8 @@ const LV={ri:{'Bajo':1,'Medio':2,'Medio-alto':3,'Alto':4},he:{'Baja':1,'Media':2
 const meter=(v,k,max)=>{const n=LV[k][v]||0;return n?'<span class="mt" aria-hidden="true">'+'<i class="on"></i>'.repeat(n)+'<i></i>'.repeat(max-n)+'</span>':''};
 const row=(k,v,m='')=>v?`<div><span>${k}</span><b>${m}${esc(v)}</b></div>`:'';
 /* tamaños que se venden (de la lista de precios, armar-catalogo.py): [litros mín, litros máx, 1 si también va en terrón] */
-const tamTxt=(s,prosa)=>{const z=s.tz;if(!z)return'';const n=x=>String(x).replace('.',lang==='en'?'.':','),e=z[1]?(z[0]===z[1]?L(`En envase de ${n(z[0])} L`,`In ${n(z[0])} L containers`):L(`En envases de ${n(z[0])} a ${n(z[1])} L`,`In containers from ${n(z[0])} to ${n(z[1])} L`)):'';
-  return z[2]?(e?e+(prosa?L(', y también en terrón',', and also root-balled'):L(' · también en terrón',' · also root-balled')):L('En terrón','Root-balled')):e};
+const tamTxt=(s,prosa)=>{const z=s.tz;if(!z)return'';const n=x=>String(x).replace('.',lang==='en'?'.':','),e=z[1]?(z[0]===z[1]?L(`En envase de ${n(z[0])} L`,`In ${n(z[0])} L containers`,`Em vaso de ${n(z[0])} L`):L(`En envases de ${n(z[0])} a ${n(z[1])} L`,`In containers from ${n(z[0])} to ${n(z[1])} L`,`Em vasos de ${n(z[0])} a ${n(z[1])} L`)):'';
+  return z[2]?(e?e+(prosa?L(', y también en terrón',', and also root-balled',', e também em torrão'):L(' · también en terrón',' · also root-balled',' · também em torrão')):L('En terrón','Root-balled','Em torrão')):e};
 const mt=v=>v>=1?String(v).replace('.',','):Math.round(v*100);
 const rng=a=>!a?'':a[1]<1?(a[0]===a[1]?mt(a[0]):mt(a[0])+'–'+mt(a[1]))+' cm':a[0]<1?mt(a[0])+' cm–'+mt(a[1])+' m':(a[0]===a[1]?mt(a[0]):mt(a[0])+'–'+mt(a[1]))+' m';
 const REFS={
@@ -1489,63 +1507,83 @@ const esArbol=f=>!f.src||/Árbol|Conífera|Frutal|Palmera/.test(f.fm||'');
    El orden y las preguntas nuevas (distancia, sombra, suelos que se encharcan o salinos, usos, época de plantación) salen de lo que más preguntan los clientes por WhatsApp (chats de 2026).
    Distancias = regla orientativa a partir del ancho de copa: falta que la valide el equipo técnico */
 const USO_ES={'Parque':'parques','Jardín pequeño':'jardines chicos','Maceta / contenedor':'macetas','Seto / cerco':'cercos','Cortina rompeviento':'cortinas rompeviento','Alineación':'alineaciones en calles','Borduras':'borduras','Taludes':'taludes','Cubresuelo':'cubrir el suelo','Jardín rocoso':'jardines de rocas','Vereda':'veredas','Plaza / espacio público':'plazas','Borde de agua':'bordes de agua','Punto focal de otoño':'dar color en otoño'},
- USO_EN={'Parque':'parks','Jardín pequeño':'small gardens','Maceta / contenedor':'pots','Seto / cerco':'hedges','Cortina rompeviento':'windbreaks','Alineación':'avenue planting','Borduras':'borders','Taludes':'slopes','Cubresuelo':'ground cover','Jardín rocoso':'rock gardens','Vereda':'pavements','Plaza / espacio público':'squares','Borde de agua':'water edges','Punto focal de otoño':'autumn colour'};
-function faqHTML(f,s,t){const e=lang==='en',V=x=>e?TR(x):x,R=a=>V(rng(a)),A=esArbol(f),q=[],nm=x=>String(x).replace('.',e?'.':','),
-  yy=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+(e?' and ':' y ')+a[a.length-1],
-  ag=!!f.ra&&/agresiva|invasora/.test(norm(f.ra0||f.ra))&&!/no agresiva/.test(norm(f.ra0||f.ra)),cpM=f.cp&&f.cp[1],us=f.us||[];
-  if(f.h)q.push(e?['How big does it get?',`It reaches ${R(f.h)} in height${f.cp?` and ${R(f.cp)} in ${A?'crown spread':'width'}`:''} when mature.`]:['¿Qué tamaño alcanza de adulto?',`Alcanza ${R(f.h)} de altura${f.cp?` y ${R(f.cp)} de ${A?'diámetro de copa':'ancho'}`:''} en su tamaño adulto.`]);
-  if(f.cr)q.push(e?['How fast does it grow?',`Growth rate: ${lc(V(f.cr))}.`]:['¿Qué tan rápido crece?',`Crecimiento ${lc(f.cr)}.`]);
-  if(f.ra)q.push(e?['What are its roots like?',`Root system: ${lc(f.ra)}.${ag?' Plant it away from pipes, paving and buildings.':''}`]:['¿Cómo son sus raíces?',`Sistema radicular: ${lc(f.ra)}.${ag?' Conviene plantarlo lejos de cañerías, veredas y construcciones.':''}`]);
-  if(f.ve)q.push(e?['Is it suitable as a street tree?',`${f.ve}.`]:['¿Se puede plantar en la vereda?',`${f.ve}.`]);
+ USO_PT={'Parque':'parques','Jardín pequeño':'jardins pequenos','Maceta / contenedor':'vasos','Seto / cerco':'cercas vivas','Cortina rompeviento':'quebra-ventos','Alineación':'alinhamentos em ruas','Borduras':'bordaduras','Taludes':'taludes','Cubresuelo':'forração','Jardín rocoso':'jardins de pedras','Vereda':'calçadas','Plaza / espacio público':'praças','Borde de agua':'margens de água','Punto focal de otoño':'dar cor no outono'},
+USO_EN={'Parque':'parks','Jardín pequeño':'small gardens','Maceta / contenedor':'pots','Seto / cerco':'hedges','Cortina rompeviento':'windbreaks','Alineación':'avenue planting','Borduras':'borders','Taludes':'slopes','Cubresuelo':'ground cover','Jardín rocoso':'rock gardens','Vereda':'pavements','Plaza / espacio público':'squares','Borde de agua':'water edges','Punto focal de otoño':'autumn colour'};
+function faqHTML(f,s,t){const e=lang==='en',P=lang==='pt',K=(es,en,pt)=>P?pt:e?en:es,V=x=>e?TR(x):P?TP(x):x,R=a=>V(rng(a)),A=esArbol(f),q=[],nm=x=>String(x).replace('.',e?'.':','),
+  yy=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+K(' y ',' and ',' e ')+a[a.length-1],
+  ag=!!f.ra&&/agresiva|invasora/.test(norm(f.ra0||f.ra))&&!/no agresiva/.test(norm(f.ra0||f.ra)),cpM=f.cp&&f.cp[1],us=f.us||[],fo0=f.fo;
+  if(f.h)q.push(K(['¿Qué tamaño alcanza de adulto?',`Alcanza ${R(f.h)} de altura${f.cp?` y ${R(f.cp)} de ${A?'diámetro de copa':'ancho'}`:''} en su tamaño adulto.`],['How big does it get?',`It reaches ${R(f.h)} in height${f.cp?` and ${R(f.cp)} in ${A?'crown spread':'width'}`:''} when mature.`],
+    ['Que tamanho atinge quando adulta?',`Atinge ${R(f.h)} de altura${f.cp?` e ${R(f.cp)} de ${A?'diâmetro de copa':'largura'}`:''} quando adulta.`]));
+  if(f.cr)q.push(K(['¿Qué tan rápido crece?',`Crecimiento ${lc(f.cr)}.`],['How fast does it grow?',`Growth rate: ${lc(V(f.cr))}.`],['Cresce rápido?',`Crescimento ${lc(V(f.cr))}.`]));
+  if(f.ra)q.push(K(['¿Cómo son sus raíces?',`Sistema radicular: ${lc(f.ra)}.${ag?' Conviene plantarlo lejos de cañerías, veredas y construcciones.':''}`],['What are its roots like?',`Root system: ${lc(f.ra)}.${ag?' Plant it away from pipes, paving and buildings.':''}`],
+    ['Como são suas raízes?',`Sistema radicular: ${lc(f.ra)}.${ag?' Convém plantá-la longe de encanamentos, calçadas e construções.':''}`]));
+  if(f.ve)q.push(K(['¿Se puede plantar en la vereda?',`${f.ve}.`],['Is it suitable as a street tree?',`${f.ve}.`],['Pode ser plantada na calçada?',`${f.ve}.`]));
   if(A&&cpM){const ent=Math.max(1,Math.round(cpM)),mit=Math.max(1,Math.round(cpM/2)),cas=Math.max(ag?5:3,Math.ceil(cpM/2));
-    q.push(e?['How far apart should it be planted?',`As a guide, leave about ${ent} m between trees (its mature crown width) so each one forms a full crown; for a screen or quicker shade they can go ${mit} m apart. Keep it at least ${cas} m from the house, the pool and pipes.`]:['¿A qué distancia se planta?',`Como referencia, entre árboles dejá unos ${ent} m (el ancho de su copa adulta) para que cada uno forme su copa completa; para una pantalla o una sombra más rápida se pueden plantar a ${mit} m. De la casa, la pileta y las cañerías, al menos ${cas} m.`])}
+    q.push(K(['¿A qué distancia se planta?',`Como referencia, entre árboles dejá unos ${ent} m (el ancho de su copa adulta) para que cada uno forme su copa completa; para una pantalla o una sombra más rápida se pueden plantar a ${mit} m. De la casa, la pileta y las cañerías, al menos ${cas} m.`],
+      ['How far apart should it be planted?',`As a guide, leave about ${ent} m between trees (its mature crown width) so each one forms a full crown; for a screen or quicker shade they can go ${mit} m apart. Keep it at least ${cas} m from the house, the pool and pipes.`],
+      ['A que distância se planta?',`Como referência, deixe cerca de ${ent} m entre as árvores (a largura da copa adulta) para que cada uma forme a copa completa; para uma barreira visual ou sombra mais rápida, podem ser plantadas a ${mit} m. Da casa, da piscina e dos encanamentos, pelo menos ${cas} m.`]))}
   else if(cpM&&us.includes('Seto / cerco')){const c=nm(Math.max(.5,Math.round(f.cp[0])/2));
-    q.push(e?['How far apart should it be planted?',`For a hedge, one plant every ${c} m. As a single plant, leave about ${nm(cpM)} m between plants.`]:['¿A qué distancia se planta?',`Para un cerco, una planta cada ${c} m. Como planta suelta, dejá unos ${nm(cpM)} m entre una y otra.`])}
-  if(A&&cpM>=6&&f.h&&f.h[1]>=6&&f.fo)q.push(e?['Does it give good shade?',`Yes: its crown reaches ${R(f.cp)} across. ${f.fo==='Caducifolio'?'As it loses its leaves in winter, it gives shade in summer and lets the sun through in winter.':f.fo==='Perenne'?'As it keeps its leaves, it gives shade all year round.':'It loses part of its leaves in winter, so it gives less shade then.'}`]:['¿Da buena sombra?',`Sí: su copa llega a ${R(f.cp)} de diámetro. ${f.fo==='Caducifolio'?'Como pierde la hoja en invierno, da sombra en verano y deja pasar el sol en invierno.':f.fo==='Perenne'?'Como no pierde la hoja, da sombra todo el año.':'En invierno pierde parte de la hoja, así que en esa época da menos sombra.'}`]);
-  if(f.fo)q.push(e?['Is it deciduous or evergreen?',`${V(f.fo)} foliage.${f.co?` Autumn colour: ${lc(V(f.co))}.`:''}`]:['¿Es de hoja caduca o perenne?',`Follaje ${lc(f.fo)}.${f.co?` Color en otoño: ${lc(f.co)}.`:''}`]);
-  if(f.he)q.push(e?['Is it frost hardy?',`Frost hardiness: ${lc(V(f.he))}${f.tm?`; it tolerates lows of about ${f.tm}`:''}${f.z?` (USDA zone ${f.z})`:''}.`]:['¿Resiste las heladas?',`Resistencia a heladas: ${lc(f.he)}${f.tm?`; soporta mínimas de alrededor de ${f.tm}`:''}${f.z?` (zona de rusticidad ${f.z} USDA)`:''}.`]);
-  if(f.ex||f.ri)q.push(e?['What sun, water and soil does it need?',[f.ex&&`Exposure: ${lc(V(f.ex))}.`,f.ri&&`Watering: ${lc(V(f.ri))}.`,f.su&&`Soil: ${lc(f.su)}.`,f.ph&&`Soil pH: ${lc(V(f.ph))}.`,f.ca&&f.ca!=='Tolera'&&'Sensitive to chalky soils.'].filter(Boolean).join(' ')]:['¿Qué sol, riego y suelo necesita?',[f.ex&&`Exposición: ${lc(f.ex)}.`,f.ri&&`Riego: ${lc(f.ri)}.`,f.su&&`Suelo: ${lc(f.su)}.`,f.ph&&`pH: ${lc(f.ph)}.`,f.ca&&f.ca!=='Tolera'&&'Sensible a los suelos calcáreos.'].filter(Boolean).join(' ')]);
-  if(f.hs||f.sa){const h=norm(f.hs||''),en=/encharc/.test(h),hu=!en&&/humedo/.test(h),sa={'Alta':['Tolera suelos salinos.','It tolerates saline soils.'],'Media':['Tolera una salinidad moderada.','It tolerates moderate salinity.'],'Baja':['Tolera poca salinidad.','It tolerates little salinity.'],'No tolera':['No tolera suelos salinos.','It does not tolerate saline soils.']}[f.sa];
-    q.push(e?['Does it tolerate waterlogged or saline soils?',[f.hs&&(en?'It tolerates waterlogging, so it suits low-lying ground that floods.':hu?'It accepts damp soils, but not standing water for long.':'It does not like standing water: it needs good drainage.'),sa&&sa[1]].filter(Boolean).join(' ')]:['¿Tolera suelos que se encharcan o salinos?',[f.hs&&(en?'Tolera el encharcamiento: sirve para bajos y suelos que se inundan.':hu?'Acepta suelos húmedos, pero no el agua estancada por mucho tiempo.':'No le gusta el agua estancada: necesita buen drenaje.'),sa&&sa[0]].filter(Boolean).join(' ')])}
-  const u=us.map(x=>(e?USO_EN:USO_ES)[x]).filter(Boolean);
-  if(u.length)q.push(e?['What is it used for?',`It works for ${yy(u)}.`]:['¿Para qué se usa?',`Sirve para ${yy(u)}.`]);
-  if(f.fe)q.push(e?['When does it flower?',`Flowering season: ${lc(V(f.fe))}.${f.fv?` Flowering: ${lc(V(f.fv))}.`:''}`]:['¿Cuándo florece?',`Época de floración: ${lc(f.fe)}.${f.fv?` Floración ${lc(f.fv)}.`:''}`]);
-  if(s.tz&&s.tz[0]>0)q.push(e?['When can it be planted?','All year round: as we grow it in a container, it is planted with its whole root ball, without cutting roots. In summer, water more during the first months. If you like, our team plants it, with an establishment guarantee.']:['¿Cuándo se puede plantar?','Todo el año: como la cultivamos en envase, se planta con el pan de raíces entero, sin cortar raíces. En verano hay que reforzar el riego los primeros meses. Si querés, la planta nuestro equipo, con garantía de prendimiento.']);
-  if(s.g)q.push(e?['Is it available as a large tree?',`Yes. We grow it in our nursery in Lobos as a container-grown semi-specimen and specimen tree, ready to plant.${s.tz&&s.tz[1]?` ${tamTxt(s,1)}.`:''}`]:['¿Se consigue en tamaño grande?',`Sí. La cultivamos en nuestro vivero de Lobos como semiejemplar y ejemplar envasado, lista para plantar.${s.tz&&s.tz[1]?` ${tamTxt(s,1)}.`:''}`]);
-  return q.length?`<section class="fx-card w6 fx-faq"><h2>${esc(t)}: ${e?'frequently asked questions':'preguntas frecuentes'}</h2>${q.map(x=>`<details><summary>${x[0]}</summary><p>${esc(x[1])}</p></details>`).join('')}</section>`:''}
+    q.push(K(['¿A qué distancia se planta?',`Para un cerco, una planta cada ${c} m. Como planta suelta, dejá unos ${nm(cpM)} m entre una y otra.`],['How far apart should it be planted?',`For a hedge, one plant every ${c} m. As a single plant, leave about ${nm(cpM)} m between plants.`],
+      ['A que distância se planta?',`Para uma cerca viva, uma planta a cada ${c} m. Como planta isolada, deixe cerca de ${nm(cpM)} m entre uma e outra.`]))}
+  if(A&&cpM>=6&&f.h&&f.h[1]>=6&&f.fo)q.push(K(['¿Da buena sombra?',`Sí: su copa llega a ${R(f.cp)} de diámetro. ${fo0==='Caducifolio'?'Como pierde la hoja en invierno, da sombra en verano y deja pasar el sol en invierno.':fo0==='Perenne'?'Como no pierde la hoja, da sombra todo el año.':'En invierno pierde parte de la hoja, así que en esa época da menos sombra.'}`],
+    ['Does it give good shade?',`Yes: its crown reaches ${R(f.cp)} across. ${fo0==='Caducifolio'?'As it loses its leaves in winter, it gives shade in summer and lets the sun through in winter.':fo0==='Perenne'?'As it keeps its leaves, it gives shade all year round.':'It loses part of its leaves in winter, so it gives less shade then.'}`],
+    ['Faz boa sombra?',`Sim: sua copa chega a ${R(f.cp)} de diâmetro. ${fo0==='Caducifolio'?'Como perde as folhas no inverno, faz sombra no verão e deixa passar o sol no inverno.':fo0==='Perenne'?'Como não perde as folhas, faz sombra o ano todo.':'No inverno perde parte das folhas, então nessa época faz menos sombra.'}`]));
+  if(f.fo)q.push(K(['¿Es de hoja caduca o perenne?',`Follaje ${lc(f.fo)}.${f.co?` Color en otoño: ${lc(f.co)}.`:''}`],['Is it deciduous or evergreen?',`${V(f.fo)} foliage.${f.co?` Autumn colour: ${lc(V(f.co))}.`:''}`],
+    ['Tem folhas caducas ou perenes?',`Folhagem ${lc(V(f.fo))}.${f.co?` Cor no outono: ${lc(V(f.co))}.`:''}`]));
+  if(f.he)q.push(K(['¿Resiste las heladas?',`Resistencia a heladas: ${lc(f.he)}${f.tm?`; soporta mínimas de alrededor de ${f.tm}`:''}${f.z?` (zona de rusticidad ${f.z} USDA)`:''}.`],['Is it frost hardy?',`Frost hardiness: ${lc(V(f.he))}${f.tm?`; it tolerates lows of about ${f.tm}`:''}${f.z?` (USDA zone ${f.z})`:''}.`],
+    ['Resiste a geadas?',`Resistência a geadas: ${lc(V(f.he))}${f.tm?`; suporta mínimas de cerca de ${f.tm}`:''}${f.z?` (zona de rusticidade ${f.z} USDA)`:''}.`]));
+  if(f.ex||f.ri)q.push(K(['¿Qué sol, riego y suelo necesita?',[f.ex&&`Exposición: ${lc(f.ex)}.`,f.ri&&`Riego: ${lc(f.ri)}.`,f.su&&`Suelo: ${lc(f.su)}.`,f.ph&&`pH: ${lc(f.ph)}.`,f.ca&&f.ca!=='Tolera'&&'Sensible a los suelos calcáreos.'].filter(Boolean).join(' ')],
+    ['What sun, water and soil does it need?',[f.ex&&`Exposure: ${lc(V(f.ex))}.`,f.ri&&`Watering: ${lc(V(f.ri))}.`,f.su&&`Soil: ${lc(f.su)}.`,f.ph&&`Soil pH: ${lc(V(f.ph))}.`,f.ca&&f.ca!=='Tolera'&&'Sensitive to chalky soils.'].filter(Boolean).join(' ')],
+    ['De quanto sol, rega e solo precisa?',[f.ex&&`Exposição: ${lc(V(f.ex))}.`,f.ri&&`Rega: ${lc(V(f.ri))}.`,f.su&&`Solo: ${lc(f.su)}.`,f.ph&&`pH: ${lc(V(f.ph))}.`,f.ca&&f.ca!=='Tolera'&&'Sensível a solos calcários.'].filter(Boolean).join(' ')]));
+  if(f.hs||f.sa){const h=norm(f.hs||''),en=/encharc/.test(h),hu=!en&&/humedo/.test(h),sa={'Alta':['Tolera suelos salinos.','It tolerates saline soils.','Tolera solos salinos.'],'Media':['Tolera una salinidad moderada.','It tolerates moderate salinity.','Tolera salinidade moderada.'],'Baja':['Tolera poca salinidad.','It tolerates little salinity.','Tolera pouca salinidade.'],'No tolera':['No tolera suelos salinos.','It does not tolerate saline soils.','Não tolera solos salinos.']}[f.sa],sx=sa&&sa[LX()];
+    q.push(K(['¿Tolera suelos que se encharcan o salinos?',[f.hs&&(en?'Tolera el encharcamiento: sirve para bajos y suelos que se inundan.':hu?'Acepta suelos húmedos, pero no el agua estancada por mucho tiempo.':'No le gusta el agua estancada: necesita buen drenaje.'),sx].filter(Boolean).join(' ')],
+      ['Does it tolerate waterlogged or saline soils?',[f.hs&&(en?'It tolerates waterlogging, so it suits low-lying ground that floods.':hu?'It accepts damp soils, but not standing water for long.':'It does not like standing water: it needs good drainage.'),sx].filter(Boolean).join(' ')],
+      ['Tolera solos encharcados ou salinos?',[f.hs&&(en?'Tolera encharcamento: serve para baixadas e solos que alagam.':hu?'Aceita solos úmidos, mas não água parada por muito tempo.':'Não gosta de água parada: precisa de boa drenagem.'),sx].filter(Boolean).join(' ')]))}
+  const u=us.map(x=>(P?USO_PT:e?USO_EN:USO_ES)[x]).filter(Boolean);
+  if(u.length)q.push(K(['¿Para qué se usa?',`Sirve para ${yy(u)}.`],['What is it used for?',`It works for ${yy(u)}.`],['Para que é usada?',`Serve para ${yy(u)}.`]));
+  if(f.fe)q.push(K(['¿Cuándo florece?',`Época de floración: ${lc(f.fe)}.${f.fv?` Floración ${lc(f.fv)}.`:''}`],['When does it flower?',`Flowering season: ${lc(V(f.fe))}.${f.fv?` Flowering: ${lc(V(f.fv))}.`:''}`],
+    ['Quando floresce?',`Época de floração: ${lc(V(f.fe))}.${f.fv?` Floração: ${lc(V(f.fv))}.`:''}`]));
+  if(s.tz&&s.tz[0]>0)q.push(K(['¿Cuándo se puede plantar?','Todo el año: como la cultivamos en envase, se planta con el pan de raíces entero, sin cortar raíces. En verano hay que reforzar el riego los primeros meses. Si querés, la planta nuestro equipo, con garantía de prendimiento.'],
+    ['When can it be planted?','All year round: as we grow it in a container, it is planted with its whole root ball, without cutting roots. In summer, water more during the first months. If you like, our team plants it, with an establishment guarantee.'],
+    ['Quando pode ser plantada?','O ano todo: como a cultivamos em vaso, ela é plantada com o torrão de raízes inteiro, sem cortar raízes. No verão é preciso reforçar a rega nos primeiros meses. Se quiser, nossa equipe faz o plantio, com garantia de pegamento.']));
+  if(s.g)q.push(K(['¿Se consigue en tamaño grande?',`Sí. La cultivamos en nuestro vivero de Lobos como semiejemplar y ejemplar envasado, lista para plantar.${s.tz&&s.tz[1]?` ${tamTxt(s,1)}.`:''}`],
+    ['Is it available as a large tree?',`Yes. We grow it in our nursery in Lobos as a container-grown semi-specimen and specimen tree, ready to plant.${s.tz&&s.tz[1]?` ${tamTxt(s,1)}.`:''}`],
+    ['Existe em tamanho grande?',`Sim. Nós a cultivamos em nosso viveiro de Lobos como semiexemplar e exemplar em vaso, pronta para plantar.${s.tz&&s.tz[1]?` ${tamTxt(s,1)}.`:''}`]));
+  return q.length?`<section class="fx-card w6 fx-faq"><h2>${esc(t)}: ${K('preguntas frecuentes','frequently asked questions','perguntas frequentes')}</h2>${q.map(x=>`<details><summary>${x[0]}</summary><p>${esc(x[1])}</p></details>`).join('')}</section>`:''}
 /* revisión del equipo técnico: la marca el panel (contenido.js, especies[n].rev = AAAA-MM-DD); sin marca no se muestra nada */
 function revHTML(s){const r=((CT.especies||{})[s.n]||{}).rev;if(!r)return'';const[y,m]=r.split('-'),e=lang==='en',
-  mes=(e?['January','February','March','April','May','June','July','August','September','October','November','December']:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'])[+m-1];
-  return`<p class="fx-rev"><span aria-hidden="true">✓</span>${e?`Profile reviewed by the Vivero de Lobos technical team · ${mes} ${y}`:`Ficha revisada por el equipo técnico de Vivero de Lobos · ${mes} de ${y}`}</p>`}
+  mes=(e?['January','February','March','April','May','June','July','August','September','October','November','December']:lang==='pt'?['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro']:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'])[+m-1];
+  return`<p class="fx-rev"><span aria-hidden="true">✓</span>${L(`Ficha revisada por el equipo técnico de Vivero de Lobos · ${mes} de ${y}`,`Profile reviewed by the Vivero de Lobos technical team · ${mes} ${y}`,`Ficha revisada pela equipe técnica do Vivero de Lobos · ${mes} de ${y}`)}</p>`}
 /* «Cómo lo producimos»: los tamaños en que cultivamos la especie (del maestro, sin precios) y cómo se cría en envase (lo mismo que dice la página de Ejemplares) */
-function prodHTML(s){const z=(window.TAMS||{})[s.n];if(!z||!z.length)return'';const e=lang==='en',nm=x=>String(x).replace('.',e?'.':','),m=x=>nm(Math.round(x/10)/10),
+function prodHTML(s){const z=(window.TAMS||{})[s.n];if(!z||!z.length)return'';const e=lang==='en',P=lang==='pt',K=(a,b,c)=>P?c:e?b:a,nm=x=>String(x).replace('.',e?'.':','),m=x=>nm(Math.round(x/10)/10),
   med=r=>{const[,,k,a,b]=r;if(!k||!a)return'';const ab=b&&b!==a;
-    return k==='c'?(e?`${a}${ab?'–'+b:''} cm girth`:`${a}${ab?'–'+b:''} cm de tronco`):k==='h'?(e?`${m(a)}${ab?'–'+m(b):''} m tall`:`${m(a)}${ab?'–'+m(b):''} m de altura`):(e?`${a<100?a+' cm':m(a)+' m'} clear trunk`:`${a<100?a+' cm':m(a)+' m'} de estípite`)},
-  NOM=e?['In containers','Standard','Semi-specimen','Specimen','Extra-large specimen']:['En envase','Estándar','Semiejemplar','Ejemplar','Súper ejemplar'],gr=[];
-  for(const r of z){const t=r[1]?NOM[r[0]]:(e?'Root-balled':'En terrón'),x=[r[1]?nm(r[1])+' L':'',med(r)].filter(Boolean).join(' · ');if(!x)continue;
+    const r2=ab?'–'+b:'',h2=ab?'–'+m(b):'',es=a<100?a+' cm':m(a)+' m';
+    return k==='c'?K(`${a}${r2} cm de tronco`,`${a}${r2} cm girth`,`${a}${r2} cm de circunferência do tronco`):k==='h'?K(`${m(a)}${h2} m de altura`,`${m(a)}${h2} m tall`,`${m(a)}${h2} m de altura`):K(`${es} de estípite`,`${es} clear trunk`,`${es} de estipe`)},
+  NOM=K(['En envase','Estándar','Semiejemplar','Ejemplar','Súper ejemplar'],['In containers','Standard','Semi-specimen','Specimen','Extra-large specimen'],['Em vaso','Padrão','Semiexemplar','Exemplar','Superexemplar']),gr=[];
+  for(const r of z){const t=r[1]?NOM[r[0]]:K('En terrón','Root-balled','Em torrão'),x=[r[1]?nm(r[1])+' L':'',med(r)].filter(Boolean).join(' · ');if(!x)continue;
     let g=gr.find(y=>y[0]===t);if(!g)gr.push(g=[t,[]]);g[1].includes(x)||g[1].push(x)}
   if(!gr.length)return'';const env=z.some(r=>r[1]);
-  return`<section class="fx-card w6 fx-prod"><h2>${e?'How we grow it':'Cómo lo producimos'}</h2><div class="fx-prod-in">${env?`<ol class="fx-pasos">
-   <li>${e?'Grown in a nursery container, with organic substrate and watering adjusted to each species.':'Se cría en maceta de cultivo, con sustrato orgánico y riego ajustado a cada especie.'}</li>
-   <li>${e?'Its whole root system forms inside the container: it travels and is planted with all its roots, at any time of year.':'Todo su sistema de raíces se forma adentro del envase: viaja y se planta con las raíces completas, en cualquier época del año.'}</li>
-   <li>${e?'With preventive treatments certified by SENASA.':'Con tratamientos preventivos certificados por SENASA.'}</li></ol>`:''}
-   <div class="fx-tams"><h3>${e?'Sizes we grow':'Tamaños que cultivamos'}</h3>${gr.map(([t,l])=>`<div class="fx-tam"><span>${t}</span><div>${l.map(x=>`<b>${x}</b>`).join('')}</div></div>`).join('')}
-   <small>${e?`Reference sizes${z.some(r=>r[2]==='c')?' (trunks are measured by girth)':''}. Availability of each size is confirmed in the quote.`:`Medidas de referencia${z.some(r=>r[2]==='c')?' (el tronco se mide por su circunferencia)':''}. La disponibilidad de cada tamaño se confirma en el presupuesto.`}${env?` <a href="#/ejemplares">${e?'How we grow our specimen trees':'Cómo producimos los ejemplares'} →</a>`:''}</small></div></div></section>`}
+  return`<section class="fx-card w6 fx-prod"><h2>${K('Cómo lo producimos','How we grow it','Como a produzimos')}</h2><div class="fx-prod-in">${env?`<ol class="fx-pasos">
+   <li>${K('Se cría en maceta de cultivo, con sustrato orgánico y riego ajustado a cada especie.','Grown in a nursery container, with organic substrate and watering adjusted to each species.','É criada em vaso de cultivo, com substrato orgânico e rega ajustada a cada espécie.')}</li>
+   <li>${K('Todo su sistema de raíces se forma adentro del envase: viaja y se planta con las raíces completas, en cualquier época del año.','Its whole root system forms inside the container: it travels and is planted with all its roots, at any time of year.','Todo o sistema de raízes se forma dentro do vaso: ela viaja e é plantada com as raízes completas, em qualquer época do ano.')}</li>
+   <li>${K('Con tratamientos preventivos certificados por SENASA.','With preventive treatments certified by SENASA.','Com tratamentos preventivos certificados pelo SENASA.')}</li></ol>`:''}
+   <div class="fx-tams"><h3>${K('Tamaños que cultivamos','Sizes we grow','Tamanhos que cultivamos')}</h3>${gr.map(([t,l])=>`<div class="fx-tam"><span>${t}</span><div>${l.map(x=>`<b>${x}</b>`).join('')}</div></div>`).join('')}
+   <small>${K(`Medidas de referencia${z.some(r=>r[2]==='c')?' (el tronco se mide por su circunferencia)':''}. La disponibilidad de cada tamaño se confirma en el presupuesto.`,`Reference sizes${z.some(r=>r[2]==='c')?' (trunks are measured by girth)':''}. Availability of each size is confirmed in the quote.`,`Medidas de referência${z.some(r=>r[2]==='c')?' (o tronco é medido pela circunferência)':''}. A disponibilidade de cada tamanho é confirmada no orçamento.`)}${env?` <a href="#/ejemplares">${K('Cómo producimos los ejemplares','How we grow our specimen trees','Como produzimos os exemplares')} →</a>`:''}</small></div></div></section>`}
 /* especies relacionadas: primero las del mismo género y después las de la misma categoría que sirven para lo mismo
    (usos en común, vereda, follaje y altura parecida); a igual parecido, las que tienen ficha y foto */
 function relHTML(s){const g=s.sci.split(' ')[0],r=SP.filter(x=>x!==s&&x.sci.split(' ')[0]===g).slice(0,4),a=s.f||{},hm=f=>f&&f.h?(f.h[0]+f.h[1])/2:null;
   const pts=x=>{const b=x.f||{},ua=a.us||[],ub=b.us||[],ha=hm(a),hb=hm(b);return ua.filter(u=>ub.includes(u)).length*2+(/^Apto/.test(a.ve||'')&&/^Apto/.test(b.ve||'')?2:0)+(a.fo&&a.fo===b.fo?1:0)
     +(ha!=null&&hb!=null?Math.max(0,2-Math.abs(ha-hb)/4):0)+(x.f?.5:0)+(x.p?.5:0)};
   SP.filter(x=>x!==s&&x.c===s.c&&!r.includes(x)&&x.sci.split(' ')[0]!==g).map(x=>[pts(x),Math.abs(x.i-s.i),x]).sort((p,q)=>q[0]-p[0]||p[1]-q[1]).slice(0,6-r.length).forEach(p=>r.push(p[2]));
-  return r.length?`<section class="fx-card w6 fx-relc"><h2>${lang==='en'?'Related species':'Especies relacionadas'}</h2><div class="fx-rel">${r.map(x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||CATS[x.c])}</span></a>`).join('')}</div></section>`:''}
+  return r.length?`<section class="fx-card w6 fx-relc"><h2>${L('Especies relacionadas','Related species','Espécies relacionadas')}</h2><div class="fx-rel">${r.map(x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||CATS[x.c])}</span></a>`).join('')}</div></section>`:''}
 /* herbáceas y gramíneas (categoría 4) no son de producción propia: en sus páginas no se afirma */
 const PROPIA=s=>s.c!==4,SINF=s=>(PROPIA(s)?'Producción propia en nuestro vivero de Lobos. ':'')+'Consultanos tamaños, envases y disponibilidad.';
-function seoFicha(s,f,t){const e=lang==='en',V=x=>e?TR(x):x,c=t.split(' · ')[0],nm=c===s.sci?s.sci:e?s.sci+' ('+c+')':c+' ('+s.sci+')',x1=e?': size, hardiness and care':': ficha técnica y cuidados',x2=e?': plant profile':': ficha técnica',
-    xg=e?': container-grown specimens':': ejemplares envasados';
+function seoFicha(s,f,t){const e=lang==='en',P=lang==='pt',K=(a,b,c)=>P?c:e?b:a,V=x=>e?TR(x):P?TP(x):x,c=t.split(' · ')[0],nm=c===s.sci||P&&SP.filter(x=>x.sci===s.sci).length<2?s.sci:e||P?s.sci+' ('+c+')':c+' ('+s.sci+')',x1=K(': ficha técnica y cuidados',': size, hardiness and care',': ficha técnica e cuidados'),x2=K(': ficha técnica',': plant profile',': ficha técnica'),
+    xg=K(': ejemplares envasados',': container-grown specimens',': exemplares em vaso');
   /* las especies que se venden como ejemplar llevan la intención de compra en el título */
   const ti=(s.g?[nm+xg+BR,nm+xg]:[]).concat([nm+x1+BR,nm+x1,nm+x2,nm]).find((x,i,a)=>x.length<=62||i===a.length-1);
-  let d=f?f.d:(e?(PROPIA(s)?'Grown in our own nursery in Lobos, Argentina. ':'')+'Ask us about sizes, containers and availability.':SINF(s));
-  if(f){let x='';[f.h&&(e?'mature height ':'altura adulta ')+V(rng(f.h)),f.fo&&(e?lc(V(f.fo))+' foliage':'follaje '+lc(f.fo)),f.ex&&lc(V(f.ex)),f.he&&(e?'frost hardiness '+lc(V(f.he)):'resistencia a heladas '+lc(f.he))].filter(Boolean).every(y=>{const n=x?x+', '+y:y;if((d+' '+n+'.').length>158)return false;x=n;return true});
+  let d=f?f.d:e||P?(PROPIA(s)?K('','Grown in our own nursery in Lobos, Argentina. ','Cultivada em nosso viveiro em Lobos, Argentina. '):'')+K('','Ask us about sizes, containers and availability.','Consulte-nos sobre tamanhos, vasos e disponibilidade.'):SINF(s);
+  if(f){let x='';[f.h&&K('altura adulta ','mature height ','altura adulta ')+V(rng(f.h)),f.fo&&(e?lc(V(f.fo))+' foliage':K('follaje ','','folhagem ')+lc(V(f.fo))),f.ex&&lc(V(f.ex)),f.he&&K('resistencia a heladas ','frost hardiness ','resistência a geadas ')+lc(V(f.he))].filter(Boolean).every(y=>{const n=x?x+', '+y:y;if((d+' '+n+'.').length>158)return false;x=n;return true});
     if(x)d+=' '+x.charAt(0).toUpperCase()+x.slice(1)+'.'}
   seo(ti,d)}
 function fichaHTML(f,s,t){const sil=f.h&&f.cp&&esArbol(f),ve=f.ve||'',us=f.us||[],v0=f.ve0||ve,vk=v0.startsWith('Apto')?'ok':v0.startsWith('No')?'no':'';
@@ -1558,7 +1596,7 @@ function fichaHTML(f,s,t){const sil=f.h&&f.cp&&esArbol(f),ve=f.ve||'',us=f.us||[
   ${ve||us.length?`<section class="fx-card"><h2>Aptitud urbana y usos</h2>${ve?`<div class="facts"><div><span>Vereda</span><b><span class="vb ${vk}">${esc(ve)}</span></b></div></div>`:''}<div class="fx-usos">${us.map(u=>'<span>'+esc(u)+'</span>').join('')}</div></section>`:''}
   <section class="fx-card fx-solo-print"><h2>Presentación comercial</h2><div class="facts">${row('Formato',f.fm)}${row('Clases de tamaño',f.cl||tamTxt(s))}${row('Disponibilidad','Consultá con tu asesor')}</div></section>
   ${f.dl?`<section class="fx-card w6"><h2>Descripción</h2><p>${esc(f.dl)}</p></section>`:''}
-  ${prodHTML(s)}${faqHTML(f,s,t)}${relHTML(s)}
+  ${prodHTML(s)}${faqHTML(f,s,lang==='pt'&&!(fichaPt(s)||{}).nc?s.sci:t)}${relHTML(s)}
   </div>${cmpLinks(s)}${revHTML(s)}<p class="fx-note">${f.src==='v'?'Porte, rusticidad y usos según bibliografía de referencia europea; pueden variar en la región pampeana.':'Valores orientativos para la región pampeana.'} El desarrollo de cada planta depende del suelo, el clima y el manejo; ante la duda, consultá a nuestro equipo técnico.</p>`}
 /* nombre común que comparten varias especies («Salvia», «Fresno dorado»…): suma lo que no comparten sus nombres científicos («Fresno dorado multitronco»), así cada ficha tiene su propio título */
 function conVar(s,t){const nom=x=>x.f?.nc||x.com||x.sci,l=SP.filter(x=>nom(x)===t);if(l.length<2||nom(s)!==t)return t;
@@ -1566,10 +1604,12 @@ function conVar(s,t){const nom=x=>x.f?.nc||x.com||x.sci,l=SP.filter(x=>nom(x)===
   const q=n?a.slice(n).join(' '):norm(s.sci)===norm(t)?'':'('+s.sci+')';
   if(n===1&&a.length===2&&w.some(p=>p.length===1))return t;   /* la otra entrada es solo el género (la misma planta repetida en la lista): no se suma el epíteto */
   return q&&!norm(t).includes(norm(q))?t+' '+q:t}
-function showFicha(sl){const s=SP.find(x=>x.sl===sl);if(!s)return false;cur=s;fq=inList(s.n)?.q||1;const en=lang==='en'&&fichaEn(s),f=s.f&&en?Object.assign({},s.f,en,{fc0:s.f.fc,ve0:s.f.ve,ra0:s.f.ra}):s.f,t=f?.nc||s.com||s.sci;
+function showFicha(sl){const s=SP.find(x=>x.sl===sl);if(!s)return false;cur=s;fq=inList(s.n)?.q||1;const en=lang==='en'?fichaEn(s):lang==='pt'&&fichaPt(s),f=s.f&&en?Object.assign({},s.f,en,{fc0:s.f.fc,ve0:s.f.ve,ra0:s.f.ra}):s.f,t=f?.nc||s.com||s.sci;
   /* título: en inglés el nombre científico (los nombres comunes no están traducidos); en español, si el nombre común se repite, suma la variedad */
-  const h1=lang==='en'&&!(en&&en.nc)?s.sci:conVar(s,t);
-  $('#f-com').textContent=h1;$('#f-sci').textContent=h1!==s.sci?s.sci:lang==='en'&&t!==s.sci?t:'';
+  const h1=lang!=='es'&&!(en&&en.nc)?s.sci:conVar(s,t);
+  /* en portugués los nombres comunes no están traducidos: preguntas y fotos con el científico */
+  const tp=lang==='pt'&&!(en&&en.nc)?s.sci:t;
+  $('#f-com').textContent=h1;$('#f-sci').textContent=h1!==s.sci?s.sci:lang!=='es'&&t!==s.sci?t:'';
   $('#f-lead').textContent=f?f.d:SINF(s);
   /* panel lateral: lo principal del árbol de un vistazo (el detalle completo va en las tarjetas de abajo); sin ficha, solo lo comercial */
   {const ve=f&&f.ve||'',v0=f&&f.ve0||ve,vk=v0.startsWith('Apto')?'ok':v0.startsWith('No')?'no':'';
@@ -1577,7 +1617,7 @@ function showFicha(sl){const s=SP.find(x=>x.sl===sl);if(!s)return false;cur=s;fq
    $('#f-key').innerHTML=(f?row('Formato',f.fm):'')+row('Tamaños',f&&f.cl||tamTxt(s)||'A confirmar según stock')+(PROPIA(s)?row('Producción','Propia, en Lobos'):'')+row('Disponibilidad','Consultá con tu asesor')
     +(s.g?`<a class="fx-ej" href="#/ejemplares">${L('Se consigue como ejemplar envasado','Available as a container-grown specimen')} <span class="ar"></span></a>`:'')}
   /* fotos: el árbol entero en vertical y, al lado, cuadrados con los detalles de flor, hoja o fruto y las demás fotos; cada una se abre entera */
-  {const p=s.p,nom=t===s.sci?t:t+' ('+s.sci+')',fs=p?[{u:p.g[0],alt:nom,o:p.o},...(p.d||[]).map(u=>({u,alt:L('Detalle de ','Detail of ')+nom})),...p.g.slice(1).map(u=>({u,alt:nom}))].slice(0,3):[];
+  {const p=s.p,nom=tp===s.sci?tp:tp+' ('+s.sci+')',fs=p?[{u:p.g[0],alt:nom,o:p.o},...(p.d||[]).map(u=>({u,alt:L('Detalle de ','Detail of ')+nom})),...p.g.slice(1).map(u=>({u,alt:nom}))].slice(0,3):[];
    $('#f-fotos').innerHTML=fs.map((x,i)=>`<button type="button" class="${i?'q':'v'}"><img ${i?'loading="lazy"':'fetchpriority="high"'} src="${x.u}" alt="${esc(x.alt)}"${x.o?` style="object-position:${x.o}"`:''}></button>`).join('');
    $$('#f-fotos button').forEach((b,i)=>b.onclick=()=>visor(fs.map(x=>({src:x.u,alt:x.alt,ar:'auto'})),i,b))}
   $('#f-stats').innerHTML=f?[['Altura adulta',rng(f.h)],[esArbol(f)?'Diámetro de copa':'Ancho adulto',rng(f.cp)],['Follaje',f.fo],f.es?['Esplendor',f.es]:['Crecimiento',f.cr]].filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join(''):'';
@@ -1622,9 +1662,10 @@ const ORD=[['rec','Recomendadas','Recommended',(a,b)=>!!b.p-!!a.p],['az','Nombre
 const filtrar=(c,q,fs)=>SP.filter(s=>(c==='all'||(c==='p'?s.p:s.c==c))&&s.k.includes(q)&&pasa(s,fs));
 const chipHTML=(on)=>['<a class="chip'+(on==='all'?' on':'')+'" href="#/catalogo">Todas</a>','<a class="chip'+(on==='p'?' on':'')+'" href="#/catalogo?c=p" rel="nofollow">Con foto</a>'].concat(CATS.map((c,i)=>i>5?'':`<a class="chip${on==i?' on':''}" href="#/catalogo?c=${i}">${c}</a>`)).join(''); /* sin Trepadoras ni Bambúes: siguen en «Todas» y en el buscador */
 /* encabezado del catálogo: general o el de la categoría elegida (cada categoría es una página propia en el sitio publicado) */
-function catHead(){const e=lang==='en'?1:0,x=CATX[st.c],k=st.c+lang;if(catHead.k===k)return;catHead.k=k;const n=SP.length;
-  if(!x){$('#c-h').innerHTML=e?'Species <span class="it">catalogue</span>':'<span class="it">Catálogo de</span> especies';$('#c-p').textContent='Buscá por nombre científico o común, sumá especies a tu lista y pedí el presupuesto en un solo mensaje.';
-    seo(...(e?['Plant catalogue: trees, shrubs and conifers | Vivero de Lobos',n+' species from a grower nursery: trees, conifers, shrubs, fruit trees, palms and climbers, each with its technical sheet. Ask for a quote.']:['Catálogo de árboles, arbustos y plantas | Vivero de Lobos',n+' especies de un vivero productor: árboles, coníferas, arbustos, frutales, palmeras y trepadoras, cada una con su ficha técnica. Pedí tu presupuesto.']));return}
+function catHead(){const e=lang==='en'?1:0,P=lang==='pt',x=CATX[st.c],k=st.c+lang;if(catHead.k===k)return;catHead.k=k;const n=SP.length;
+  if(!x){$('#c-h').innerHTML=e?'Species <span class="it">catalogue</span>':P?'<span class="it">Catálogo de</span> espécies':'<span class="it">Catálogo de</span> especies';$('#c-p').textContent='Buscá por nombre científico o común, sumá especies a tu lista y pedí el presupuesto en un solo mensaje.';
+    seo(...(P?['Catálogo de árvores, arbustos e plantas | Vivero de Lobos',n+' espécies de um viveiro produtor: árvores, coníferas, arbustos, frutíferas, palmeiras e trepadeiras, cada uma com sua ficha técnica. Peça seu orçamento.']:e?['Plant catalogue: trees, shrubs and conifers | Vivero de Lobos',n+' species from a grower nursery: trees, conifers, shrubs, fruit trees, palms and climbers, each with its technical sheet. Ask for a quote.']:['Catálogo de árboles, arbustos y plantas | Vivero de Lobos',n+' especies de un vivero productor: árboles, coníferas, arbustos, frutales, palmeras y trepadoras, cada una con su ficha técnica. Pedí tu presupuesto.']));return}
+  if(P){const y=CATXPT[st.c],q=y[2].replace('{n}',SP.filter(s=>s.c==st.c).length);$('#c-h').innerHTML=y[0]+' <span class="it">'+y[1]+'</span>';$('#c-p').textContent=q;seo(y[0]+' '+y[1]+BR,q.length>160?q.slice(0,q.lastIndexOf('.',q.length-2)+1):q);return}
   const c=e?CATEN[st.c]:CATS[st.c],p=x[2+e].replace('{n}',SP.filter(s=>s.c==st.c).length);$('#c-h').innerHTML=c+' <span class="it">'+x[e]+'</span>';$('#c-p').textContent=p;seo(c+' '+x[e]+BR,p.length>160?p.slice(0,p.lastIndexOf('.',p.length-2)+1):p)}
 function drawCat(){$('#cat-guias').innerHTML=guiasCat();const q=norm(st.q.trim()),fs=FILT.filter(x=>st.f.has(x[0]));const r=filtrar(st.c,q,fs).sort((ORD.find(o=>o[0]===st.o)||ORD[0])[3]);
   catHead();$('#cats').innerHTML=chipHTML(st.c);
@@ -1665,43 +1706,93 @@ $('#asis').onclick=e=>{const o=e.target.closest('[data-o]'),a=e.target.closest('
 $('#grid').onclick=e=>{const a=e.target.closest('.add');if(a)toggle(SP[a.dataset.i].n)};
 
 /* ---- inicio ---- */
+/* guías en portugués: título, bajada, nota, grupos y textos para Google ({n} = cantidad) */
+const GUIPT={
+ nat:{t:'<span class="it">Plantas</span> nativas',p:'Árvores, arbustos, trepadeiras e herbáceas nativas da Argentina. São adaptadas ao clima da região e oferecem alimento e abrigo à fauna local.',
+  seo:['Plantas e árvores nativas da Argentina | Vivero de Lobos','{n} espécies nativas da Argentina em um viveiro produtor: Celtis tala, corticeira, jacarandá, ipê, paineira e mais, cada uma com sua ficha técnica.']},
+ ver:{grn:['Também para ruas estreitas','Para avenidas e ruas largas','Outras aptas para calçada'],t:'<span class="it">Árvores</span> <span class="nb">para calçadas</span>',
+  p:'Espécies de raiz pouco agressiva e porte adequado para plantar na calçada, organizadas pela largura da rua.',
+  nota:'Antes de plantar, consulte as normas de arborização do seu município: muitas indicam quais espécies são permitidas na calçada.',
+  seo:['Árvores para calçadas: quais plantar | Vivero de Lobos','{n} espécies aptas para calçadas, organizadas pela largura da rua: freixos, carvalhos, extremosas, ipês e mais, cada uma com sua ficha técnica.']},
+ rap:{grn:['De folhas perenes','De folhas caducas','Outras'],t:'<span class="it">Árvores de</span> <span class="nb">crescimento rápido</span>',
+  p:'Árvores e coníferas que em poucos anos fazem sombra, formam quebra-ventos ou cobrem um espaço. Plantadas como exemplar em vaso, o efeito é imediato.',
+  seo:['Árvores de crescimento rápido | Vivero de Lobos','{n} árvores e coníferas de crescimento rápido, de folhas perenes e caducas, para sombra, quebra-ventos e cercas vivas. Cada uma com sua ficha técnica.']},
+ cos:{grn:['Toleram salinidade alta: primeira linha à beira-mar','Toleram salinidade média: mais atrás ou protegidas'],t:'<span class="it">Plantas para</span> <span class="nb">o litoral</span>',
+  p:'Espécies que toleram a salinidade do solo e a maresia, para o litoral e outras áreas de solos salinos.',
+  nota:'Perto do mar, o vento é tão exigente quanto o sal: convém plantar primeiro um quebra-vento e proteger as plantas jovens.',
+  seo:['Plantas para o litoral e solos salinos | Vivero de Lobos','{n} árvores, arbustos e plantas que toleram a salinidade, para o litoral e solos salinos. Cada uma com sua ficha técnica.']},
+ inu:{grn:['Toleram encharcamento','Para solos úmidos, sem água parada'],t:'<span class="it">Plantas para</span> <span class="nb">solos alagadiços</span>',
+  p:'Espécies para baixadas, solos que encharcam depois das chuvas e margens de lagoas e riachos.',
+  seo:['Árvores e plantas para solos alagadiços | Vivero de Lobos','{n} espécies para baixadas e solos que encharcam: salgueiros, cipreste-calvo, carvalho-dos-pântanos e mais, cada uma com sua ficha técnica.']},
+ fri:{grn:['Suportam menos de −20 ºC','Suportam entre −15 e −20 ºC'],t:'<span class="it">Plantas para</span> <span class="nb">regiões frias</span>',
+  p:'Espécies de alta resistência a geadas, para a Patagônia, a cordilheira, as serras e outras regiões de invernos rigorosos.',
+  nota:'As temperaturas são as mínimas que a planta adulta e bem enraizada suporta; no primeiro inverno convém proteger as recém-plantadas.',
+  seo:['Plantas resistentes a geadas para regiões frias | Vivero de Lobos','{n} árvores, coníferas e arbustos que suportam geadas fortes, para regiões de inverno rigoroso. Cada uma com sua ficha técnica.']},
+ sec:{t:'<span class="it">Plantas para</span> <span class="nb">regiões secas</span>',p:'Espécies de pouca rega que toleram solos secos: para regiões áridas e jardins de pouca manutenção.',
+  nota:'Até enraizarem, todas precisam de rega regular; depois se viram com pouca água.',
+  seo:['Plantas para regiões secas e pouca rega | Vivero de Lobos','{n} árvores, arbustos e plantas de pouca rega que toleram solos secos, para regiões áridas e jardins de pouca manutenção.']},
+ som:{grn:['De folhas caducas: sombra no verão e sol no inverno','De folhas perenes: sombra o ano todo','Semiperenes'],t:'<span class="it">Árvores</span> <span class="nb">de sombra</span>',
+  p:'Árvores de copa ampla, com 8 m ou mais de diâmetro, para fazer sombra em parques, jardins grandes e estacionamentos.',
+  seo:['Árvores de sombra: quais plantar | Vivero de Lobos','{n} árvores de copa ampla para fazer sombra, de folhas caducas e perenes: plátanos, tílias, freixos e mais, cada uma com sua ficha técnica.']},
+ chi:{grn:['Até 6 m de altura','De 6 a 8 m de altura'],t:'<span class="it">Árvores para</span> <span class="nb">jardins pequenos</span>',
+  p:'Árvores que, adultas, não passam de 8 m de altura: para pátios, frentes de casa, jardins pequenos e lugares com fiação por perto.',
+  seo:['Árvores para jardins pequenos e pátios | Vivero de Lobos','{n} árvores que não passam de 8 m de altura, para pátios, frentes de casa e jardins pequenos. Cada uma com sua ficha técnica.']},
+ cer:{grn:['Para cercas vivas','Para quebra-ventos'],t:'<span class="it">Plantas para</span> <span class="nb">cercas vivas e quebra-ventos</span>',
+  p:'Arbustos, coníferas e árvores para fechar um limite, ganhar privacidade ou barrar o vento.',
+  seo:['Plantas para cercas vivas e quebra-ventos | Vivero de Lobos','{n} espécies para cercas vivas e quebra-ventos: fotínias, alfeneiros, ciprestes, casuarinas e mais, cada uma com sua ficha técnica.']},
+ fre:{t:'Freixos: <span class="it">qual escolher</span>',p:'Americano, vermelho, dourado, europeu e Majestic Beauty, comparados dado a dado.',
+  seo:['Freixos: diferenças e qual escolher | Vivero de Lobos','Freixo-americano, vermelho, dourado, europeu e Majestic Beauty comparados: tamanho, crescimento, cor de outono, raízes e calçada.']},
+ pla:{t:'Plátano, tília <span class="it">ou freixo</span>',p:'Três árvores grandes de sombra, comparadas dado a dado.',
+  seo:['Plátano, tília ou freixo: qual faz melhor sombra | Vivero de Lobos','Plátano, tília e freixo-americano comparados: tamanho da copa, crescimento, raízes, calçada e geadas.']},
+ liq:{t:'Liquidâmbar <span class="it">ou carvalho</span>',p:'As árvores com a melhor cor de outono, comparadas dado a dado.',
+  seo:['Liquidâmbar ou carvalho: diferenças | Vivero de Lobos','Liquidâmbar, carvalho-dos-pântanos e carvalho-vermelho comparados: cor de outono, tamanho, crescimento, solo e calçada.']},
+ arc:{t:'Bordos: <span class="it">qual escolher</span>',p:'Bordo-japonês, Freeman, tridente e prateado, comparados dado a dado.',
+  seo:['Bordos: diferenças e qual escolher | Vivero de Lobos','Bordo-japonês, bordo Freeman, bordo-tridente e bordo-prateado comparados: tamanho, cor de outono, sol ou sombra e calçada.']},
+ jac:{t:'Jacarandá <span class="it">ou ipê</span>',p:'As grandes árvores floríferas da região, comparadas dado a dado.',
+  seo:['Jacarandá ou ipê: diferenças | Vivero de Lobos','Jacarandá, ipê-roxo e ipê-amarelo comparados: floração, tamanho, geadas, raízes e calçada.']},
+ cre:{t:'Resedá <span class="it">ou cerejeira-ornamental</span>',p:'Duas árvores floríferas de porte pequeno, muito procuradas para calçadas e frentes de casa, comparadas dado a dado.',
+  seo:['Resedá ou cerejeira-ornamental: qual plantar | Vivero de Lobos','Resedá (extremosa) e cerejeira-ornamental comparadas: floração, tamanho, calçada, geadas e raízes.']},
+ mag:{t:'Magnólias: <span class="it">qual escolher</span>',p:'A magnólia de folhas perenes e a de flor lilás na primavera, comparadas dado a dado.',
+  seo:['Magnólias: diferenças e qual escolher | Vivero de Lobos','Magnolia grandiflora e Magnolia liliflora comparadas: folhagem, floração, tamanho e geadas.']}};
+/* un dato de la guía en el idioma actual (gx) */
+const gx=(k,c,i)=>{const P=lang==='pt'&&GUIPT[k]&&GUIPT[k][c];if(P!=null&&P!==false)return i==null?P:P[i];const v=GUI[k][c];if(!v)return v;const x=v[lang==='en'?1:0];return i==null?x:x[i]};
 /* mínima que soporta (número de f.tm, «−34 ºC» → -34) */
 function tmin(s){const m=(s.f&&s.f.tm||'').replace('−','-').match(/-?\d+/);return m?+m[0]:99}
 /* comparación de especies (guías con cmp): tabla dato por dato + las diferencias que salen de los datos */
-function cmpHTML(g){let e=lang==='en',V=x=>e?TR(x):x,r=g.cmp.map(n=>SP.find(s=>s.n===n)).filter(s=>s&&s.f);if(r.length<2)return'';
+function cmpHTML(g){let e=lang==='en',P=lang==='pt',K=(a,b,c)=>P?c:e?b:a,V=x=>e?TR(x):P?TP(x):x,r=g.cmp.map(n=>SP.find(s=>s.n===n)).filter(s=>s&&s.f);if(r.length<2)return'';
   /* en inglés, los datos traducidos de la ficha (fichaEn); f0 guarda los originales para las reglas */
-  if(e)r=r.map(s=>{const t=fichaEn(s);return t?Object.assign({},s,{f:Object.assign({},s.f,t),f0:s.f}):s});const O=s=>s.f0||s.f;
-  const n0=s=>e?s.sci:s.f.nc||s.com||s.sci,nom=s=>r.filter(x=>n0(x)===n0(s)).length>1?s.sci:n0(s),F=k=>s=>s.f[k]?V(s.f[k]):'',
+  if(e||P)r=r.map(s=>{const t=e?fichaEn(s):fichaPt(s);return t?Object.assign({},s,{f:Object.assign({},s.f,t),f0:s.f}):s});const O=s=>s.f0||s.f;
+  const n0=s=>e||P?s.sci:s.f.nc||s.com||s.sci,nom=s=>r.filter(x=>n0(x)===n0(s)).length>1?s.sci:n0(s),F=k=>s=>s.f[k]?V(s.f[k]):'',
    filas=[[L('Altura adulta','Mature height'),s=>V(rng(s.f.h))],[L('Ancho adulto','Mature width'),s=>V(rng(s.f.cp))],[L('Crecimiento','Growth'),F('cr')],[L('Follaje','Foliage'),F('fo')],
     [L('Color en otoño','Autumn colour'),F('co')],[L('Floración','Flowering'),s=>[s.f.fe&&V(s.f.fe),s.f.fv&&V(s.f.fv)].filter(Boolean).join(' · ')],
     [L('Resistencia a heladas','Frost hardiness'),s=>[s.f.he&&V(s.f.he),s.f.tm].filter(Boolean).join(' · ')],[L('Exposición','Exposure'),F('ex')],[L('Riego','Watering'),F('ri')],
     [L('Sistema radicular','Root system'),F('ra')],[L('Vereda','Street use'),F('ve')],[L('Humedad del suelo','Soil moisture'),F('hs')],[L('Tolerancia a salinidad','Salt tolerance'),F('sa')],
     [L('Tamaños que cultivamos','Sizes we grow'),s=>tamTxt(s,1)]].filter(([,f])=>r.some(s=>f(s)));
-  const tabla=`<div class="cmp-t" tabindex="0" role="region" aria-label="${L('Comparación','Comparison')}"><table><thead><tr><th scope="col"></th>${r.map(s=>`<th scope="col"><a href="#/especie/${s.sl}">${esc(nom(s))}</a>${nom(s)!==s.sci?`<i>${esc(s.sci)}</i>`:''}</th>`).join('')}</tr></thead>
+  const tabla=`<div class="cmp-t" tabindex="0" role="region" aria-label="${L('Comparación','Comparison','Comparação')}"><table><thead><tr><th scope="col"></th>${r.map(s=>`<th scope="col"><a href="#/especie/${s.sl}">${esc(nom(s))}</a>${nom(s)!==s.sci?`<i>${esc(s.sci)}</i>`:''}</th>`).join('')}</tr></thead>
    <tbody>${filas.map(([k,f])=>`<tr><th scope="row">${k}</th>${r.map(s=>`<td>${esc(f(s)||'—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   /* diferencias: solo donde los datos realmente cambian entre las especies */
-  const d=[],yy=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+(e?' and ':' y ')+a[a.length-1],N=a=>yy(a.map(nom));
-  const hs=r.filter(s=>s.f.h);if(hs.length>1){const o=hs.slice().sort((a,b)=>b.f.h[1]-a.f.h[1]),A=o[0],B=o[o.length-1];if(A.f.h[1]!==B.f.h[1])d.push(e?`The largest is ${nom(A)} (up to ${V(rng([A.f.h[1],A.f.h[1]]))} tall); the smallest, ${nom(B)} (up to ${V(rng([B.f.h[1],B.f.h[1]]))}).`:`El más grande es ${nom(A)} (hasta ${rng([A.f.h[1],A.f.h[1]])} de altura); el más chico, ${nom(B)} (hasta ${rng([B.f.h[1],B.f.h[1]])}).`)}
-  const rap=r.filter(s=>/ápido/.test(O(s).cr||'')),len=r.filter(s=>/^lento/i.test(O(s).cr||''));if(rap.length&&rap.length<r.length)d.push(e?`Fastest growing: ${N(rap)}.`:`Crece${rap.length>1?'n':''} más rápido: ${N(rap)}.`);if(len.length&&len.length<r.length)d.push(e?`Slowest: ${N(len)}.`:`Más lento${len.length>1?'s':''}: ${N(len)}.`);
-  const cad=r.filter(s=>O(s).fo==='Caducifolio'),per=r.filter(s=>O(s).fo==='Perenne');if(cad.length&&per.length)d.push(e?`${N(per)} keep${per.length>1?'':'s'} its leaves all year; ${N(cad)} lose${cad.length>1?'':'s'} them in winter.`:`${N(per)} no pierde${per.length>1?'n':''} la hoja; ${N(cad)} la pierde${cad.length>1?'n':''} en invierno.`);
-  const oto=r.filter(s=>O(s).co&&!/poco/i.test(O(s).co));if(oto.length&&oto.length<r.length||oto.length>1)d.push(e?`Autumn colour: ${oto.map(s=>nom(s)+' ('+lc(V(s.f.co))+')').join('; ')}.`:`Color de otoño: ${oto.map(s=>nom(s)+' ('+lc(s.f.co)+')').join('; ')}.`);
-  const vok=r.filter(s=>/^Apto/.test(O(s).ve||'')),vno=r.filter(s=>O(s).ve&&!/^Apto/.test(O(s).ve));if(vok.length&&vno.length)d.push(e?`Suitable for sidewalks: ${N(vok)}. With reservations or not suitable: ${N(vno)}.`:`Apto${vok.length>1?'s':''} para vereda: ${N(vok)}. Con reparos o no recomendado${vno.length>1?'s':''}: ${N(vno)}.`);
-  const fr=r.filter(s=>s.f.tm).sort((a,b)=>tmin(a)-tmin(b));if(fr.length>1&&tmin(fr[0])!==tmin(fr[fr.length-1]))d.push(e?`Most frost-hardy: ${nom(fr[0])} (${fr[0].f.tm}); least: ${nom(fr[fr.length-1])} (${fr[fr.length-1].f.tm}).`:`Más resistente al frío: ${nom(fr[0])} (${fr[0].f.tm}); menos: ${nom(fr[fr.length-1])} (${fr[fr.length-1].f.tm}).`);
-  return(d.length?`<h2 class="ej-esp-h">${L('Diferencias principales','Main differences')}</h2><ul class="cmp-d">${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+`<h2 class="ej-esp-h">${L('Dato por dato','Point by point')}</h2>`+tabla}
+  const d=[],yy=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+K(' y ',' and ',' e ')+a[a.length-1],N=a=>yy(a.map(nom));
+  const hs=r.filter(s=>s.f.h);if(hs.length>1){const o=hs.slice().sort((a,b)=>b.f.h[1]-a.f.h[1]),A=o[0],B=o[o.length-1];if(A.f.h[1]!==B.f.h[1])d.push(K(`El más grande es ${nom(A)} (hasta ${rng([A.f.h[1],A.f.h[1]])} de altura); el más chico, ${nom(B)} (hasta ${rng([B.f.h[1],B.f.h[1]])}).`,`The largest is ${nom(A)} (up to ${V(rng([A.f.h[1],A.f.h[1]]))} tall); the smallest, ${nom(B)} (up to ${V(rng([B.f.h[1],B.f.h[1]]))}).`,`A maior é ${nom(A)} (até ${rng([A.f.h[1],A.f.h[1]])} de altura); a menor, ${nom(B)} (até ${rng([B.f.h[1],B.f.h[1]])}).`))}
+  const rap=r.filter(s=>/ápido/.test(O(s).cr||'')),len=r.filter(s=>/^lento/i.test(O(s).cr||''));if(rap.length&&rap.length<r.length)d.push(K(`Crece${rap.length>1?'n':''} más rápido: ${N(rap)}.`,`Fastest growing: ${N(rap)}.`,`Cresce${rap.length>1?'m':''} mais rápido: ${N(rap)}.`));if(len.length&&len.length<r.length)d.push(K(`Más lento${len.length>1?'s':''}: ${N(len)}.`,`Slowest: ${N(len)}.`,`Mais lenta${len.length>1?'s':''}: ${N(len)}.`));
+  const cad=r.filter(s=>O(s).fo==='Caducifolio'),per=r.filter(s=>O(s).fo==='Perenne');if(cad.length&&per.length)d.push(K(`${N(per)} no pierde${per.length>1?'n':''} la hoja; ${N(cad)} la pierde${cad.length>1?'n':''} en invierno.`,`${N(per)} keep${per.length>1?'':'s'} its leaves all year; ${N(cad)} lose${cad.length>1?'':'s'} them in winter.`,`${N(per)} não perde${per.length>1?'m':''} as folhas; ${N(cad)} perde${cad.length>1?'m':''} as folhas no inverno.`));
+  const oto=r.filter(s=>O(s).co&&!/poco/i.test(O(s).co));if(oto.length&&oto.length<r.length||oto.length>1)d.push(K(`Color de otoño: ${oto.map(s=>nom(s)+' ('+lc(s.f.co)+')').join('; ')}.`,`Autumn colour: ${oto.map(s=>nom(s)+' ('+lc(V(s.f.co))+')').join('; ')}.`,`Cor de outono: ${oto.map(s=>nom(s)+' ('+lc(V(s.f.co))+')').join('; ')}.`));
+  const vok=r.filter(s=>/^Apto/.test(O(s).ve||'')),vno=r.filter(s=>O(s).ve&&!/^Apto/.test(O(s).ve));if(vok.length&&vno.length)d.push(K(`Apto${vok.length>1?'s':''} para vereda: ${N(vok)}. Con reparos o no recomendado${vno.length>1?'s':''}: ${N(vno)}.`,`Suitable for sidewalks: ${N(vok)}. With reservations or not suitable: ${N(vno)}.`,`Apta${vok.length>1?'s':''} para calçada: ${N(vok)}. Com ressalvas ou não recomendada${vno.length>1?'s':''}: ${N(vno)}.`));
+  const fr=r.filter(s=>s.f.tm).sort((a,b)=>tmin(a)-tmin(b));if(fr.length>1&&tmin(fr[0])!==tmin(fr[fr.length-1]))d.push(K(`Más resistente al frío: ${nom(fr[0])} (${fr[0].f.tm}); menos: ${nom(fr[fr.length-1])} (${fr[fr.length-1].f.tm}).`,`Most frost-hardy: ${nom(fr[0])} (${fr[0].f.tm}); least: ${nom(fr[fr.length-1])} (${fr[fr.length-1].f.tm}).`,`Mais resistente ao frio: ${nom(fr[0])} (${fr[0].f.tm}); menos: ${nom(fr[fr.length-1])} (${fr[fr.length-1].f.tm}).`));
+  return(d.length?`<h2 class="ej-esp-h">${L('Diferencias principales','Main differences','Principais diferenças')}</h2><ul class="cmp-d">${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+`<h2 class="ej-esp-h">${L('Dato por dato','Point by point','Dado a dado')}</h2>`+tabla}
 /* en la ficha: a qué comparaciones entra la especie */
 function cmpLinks(s){const k=Object.keys(GUI).filter(x=>GUI[x].cmp&&GUI[x].cmp.includes(s.n)),e=lang==='en'?1:0;
-  return k.length?`<p class="fx-cmpl">${L('Comparar con otras especies','Compare with other species')}: ${k.map(x=>`<a href="#/guia/${x}">${GUI[x].t[e].replace(/<[^>]+>/g,'')}</a>`).join(' · ')}</p>`:''}
+  return k.length?`<p class="fx-cmpl">${L('Comparar con otras especies','Compare with other species','Comparar com outras espécies')}: ${k.map(x=>`<a href="#/guia/${x}">${gx(x,'t').replace(/<[^>]+>/g,'')}</a>`).join(' · ')}</p>`:''}
 /* renglón de guías del catálogo */
-function guiasCat(){const e=lang==='en'?1:0,a=f=>Object.keys(GUI).filter(f).map(x=>`<a href="#/guia/${x}">${GUI[x].t[e].replace(/<[^>]+>/g,'')}</a>`).join('');
-  return `<p class="cat-guias"><span>${L('Guías:','Guides:')}</span>${a(x=>!GUI[x].cmp)}<a href="#/comprar">${L('Cómo comprar','How to buy')}</a></p><p class="cat-guias"><span>${L('Comparaciones:','Comparisons:')}</span>${a(x=>GUI[x].cmp)}</p>`}
+function guiasCat(){const e=lang==='en'?1:0,a=f=>Object.keys(GUI).filter(f).map(x=>`<a href="#/guia/${x}">${gx(x,'t').replace(/<[^>]+>/g,'')}</a>`).join('');
+  return `<p class="cat-guias"><span>${L('Guías:','Guides:','Guias:')}</span>${a(x=>!GUI[x].cmp)}<a href="#/comprar">${L('Cómo comprar','How to buy')}</a></p><p class="cat-guias"><span>${L('Comparaciones:','Comparisons:','Comparações:')}</span>${a(x=>GUI[x].cmp)}</p>`}
 function drawGuia(k){const g=GUI[k],e=lang==='en'?1:0,r=g.cmp?g.cmp.map(n=>SP.find(s=>s.n===n)).filter(s=>s&&s.f):SP.filter(s=>s.f&&g.ok(s)),gs=[],a=x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||'')}</span></a>`;
   if(!g.cmp)r.forEach(s=>{const i=g.gr(s);(gs[i]=gs[i]||[]).push(s)});
-  $('#g-h').innerHTML=g.t[e];$('#g-p').textContent=g.p[e];
-  $('#g-n').textContent=r.length+' '+(g.cmp?L('especies comparadas con los datos de sus fichas. La disponibilidad y los tamaños se confirman en el presupuesto.','species compared using their plant profiles. Availability and sizes are confirmed in the quote.'):L('especies. Cada una lleva a su ficha; la disponibilidad y los tamaños se confirman en el presupuesto.','species. Each one links to its profile; availability and sizes are confirmed in the quote.'));
-  $('#g-list').innerHTML=g.cmp?cmpHTML(g):gs.map((l,i)=>l?`<h2 class="ej-esp-h">${g.grn?g.grn[i][e]:(e?CATEN:CATS)[i]}</h2><div class="fx-rel">${l.map(a).join('')}</div>`:'').join('');
-  $('#g-nota').hidden=!g.nota;$('#g-nota').textContent=g.nota?g.nota[e]:'';
-  $('#g-otras').innerHTML=Object.keys(GUI).filter(x=>x!==k).map(x=>`<a href="#/guia/${x}"><span class="g-o">${GUI[x].t[e].replace(/<[^>]+>/g,'')}</span></a>`).join('');
-  seo(g.seo[e][0],g.seo[e][1].replace('{n}',r.length))}
+  $('#g-h').innerHTML=gx(k,'t');$('#g-p').textContent=gx(k,'p');
+  $('#g-n').textContent=r.length+' '+(g.cmp?L('especies comparadas con los datos de sus fichas. La disponibilidad y los tamaños se confirman en el presupuesto.','species compared using their plant profiles. Availability and sizes are confirmed in the quote.','espécies comparadas com os dados de suas fichas. A disponibilidade e os tamanhos são confirmados no orçamento.'):L('especies. Cada una lleva a su ficha; la disponibilidad y los tamaños se confirman en el presupuesto.','species. Each one links to its profile; availability and sizes are confirmed in the quote.','espécies. Cada uma leva à sua ficha; a disponibilidade e os tamanhos são confirmados no orçamento.'));
+  $('#g-list').innerHTML=g.cmp?cmpHTML(g):gs.map((l,i)=>l?`<h2 class="ej-esp-h">${g.grn?gx(k,'grn',i):(e?CATEN:CATS)[i]}</h2><div class="fx-rel">${l.map(a).join('')}</div>`:'').join('');
+  $('#g-nota').hidden=!g.nota;$('#g-nota').textContent=g.nota?gx(k,'nota'):'';
+  $('#g-otras').innerHTML=Object.keys(GUI).filter(x=>x!==k).map(x=>`<a href="#/guia/${x}"><span class="g-o">${gx(x,'t').replace(/<[^>]+>/g,'')}</span></a>`).join('');
+  const so=gx(k,'seo');seo(so[0],so[1].replace('{n}',r.length))}
 function contarSP(){$('#n-sp').textContent=SP.length;$$('.tipos [data-n]').forEach(e=>e.textContent=SP.filter(s=>s.c==e.dataset.n).length);drawEjEsp()}
 function drawEjEsp(){$('#ej-esp').innerHTML=CATS.map((c,i)=>{const r=SP.filter(s=>s.g&&s.c===i);return r.length?`<h3 class="ej-esp-h">${c}</h3><div class="fx-rel">${r.map(x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||c)}</span></a>`).join('')}</div>`:''}).join('')}
 contarSP();
@@ -1830,14 +1921,14 @@ $$('.rv').forEach(e=>io.observe(e));
 /* ---- blog: dibuja el listado y cada nota a partir de blog.js. Si las notas se cambiaron desde el panel, la lista entera viene en
    CONTENIDO.blog y reemplaza a la de blog.js (en el sitio publicado, armar-sitio.py ya la deja escrita en blog.js). Los borradores no se publican. ---- */
 const verNota=p=>p.es&&!((PUB||window.VDL_VOLCADO)&&p.borrador);
-const ntx=p=>lang==='en'&&p.en&&p.en.t&&p.en.b?p.en:p.es;   /* sin título o sin texto en inglés, la nota se lee en español */
+const ntx=p=>lang==='en'&&p.en&&p.en.t&&p.en.b?p.en:lang==='pt'&&p.pt&&p.pt.t&&p.pt.b?p.pt:p.es;   /* sin título o sin texto en inglés, la nota se lee en español */
 const POSTS=(CT.blog||window.POSTS||[]).filter(verNota),BCAT={noticias:'Noticia',guias:'Guía',tutoriales:'Tutorial'},bl={c:'all',slug:null},
  MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],MESEN=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const bdate=f=>{if(!f)return'';const [y,m]=f.split('-'),n=MES[m-1];return L(n[0].toUpperCase()+n.slice(1),MESEN[m-1])+' '+y};
+const MESPT=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],bdate=f=>{if(!f)return'';const [y,m]=f.split('-'),n=MES[m-1];return L(n[0].toUpperCase()+n.slice(1),MESEN[m-1],MESPT[m-1])+' '+y};
 /* autor de las notas (confirmado por el vivero el 04/12/2026); una nota puede traer el suyo en p.autor / p.autor_en. Va solo en la nota, no en las tarjetas */
-const BAUTOR=p=>p.autor?L('Por ','By ')+L(p.autor,p.autor_en||p.autor):L('Por el equipo técnico de Vivero de Lobos','By the Vivero de Lobos technical team');
+const BAUTOR=p=>p.autor?L('Por ','By ','Por ')+L(p.autor,p.autor_en||p.autor,p.autor_pt||p.autor):L('Por el equipo técnico de Vivero de Lobos','By the Vivero de Lobos technical team','Pela equipe técnica do Vivero de Lobos');
 const bmeta=(p,k)=>`<div class="bl-meta">${k?`<span class="kicker">${BCAT[p.c]}</span>`:`<b>${BCAT[p.c]}</b>`}${p.f?`<span>${k?'':'· '}${bdate(p.f)}</span>`:''}${k?`<span>${p.f?'· ':''}${esc(BAUTOR(p))}</span>`:''}${p.borrador?'<em class="bl-draft">Borrador</em>':''}</div>`;
-const bcard=(p,big)=>{const t=ntx(p);return `<a class="bl-card c-${p.c}${big?' big':''}" href="#/blog/${p.sl}"><div class="bl-cv"${p.img?` style="background-image:url('${IMG(p.img)}')"`:''}>${p.img?'':esc(L(p.k,p.ke||p.k)||'')}</div>${bmeta(p)}<h2>${esc(t.t)}</h2><p>${esc(t.x)}</p><span class="bl-go">Leer nota →</span></a>`};
+const bcard=(p,big)=>{const t=ntx(p);return `<a class="bl-card c-${p.c}${big?' big':''}" href="#/blog/${p.sl}"><div class="bl-cv"${p.img?` style="background-image:url('${IMG(p.img)}')"`:''}>${p.img?'':esc(L(p.k,p.ke||p.k,p.kp||p.k)||'')}</div>${bmeta(p)}<h2>${esc(t.t)}</h2><p>${esc(t.x)}</p><span class="bl-go">Leer nota →</span></a>`};
 function drawBlog(slug){bl.slug=slug||null;const p=slug&&POSTS.find(x=>x.sl===slug);$('#bl-list').hidden=!!p;$('#bl-post').hidden=!p;
   if(!p){$('#bl-grid').innerHTML=POSTS.filter(x=>bl.c==='all'||x.c===bl.c).map((x,i)=>bcard(x,!i&&bl.c==='all')).join('');$$('#bl-cats .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===bl.c));return}
   const t=ntx(p);seo(t.t+BR,t.x);
@@ -2082,18 +2173,19 @@ $$('.yt').forEach(y=>{const a=$('.yt-play',y),c=navigator.connection||{},O='http
  addEventListener('vdl-ruta',tic);document.addEventListener('visibilitychange',tic);est()}}
 
 /* ---- idioma: traduce el texto ya dibujado usando idioma.js; lo que no está en el diccionario queda en español ---- */
-{const {D,RX}=window.I18N||{D:{},RX:[]},keep=new WeakMap(),ATTR=['placeholder','aria-label','alt','title'];
- const tr=t=>{const k=t.replace(/\s+/g,' ').trim();if(!k)return null;let v=D[k];if(v===undefined){const r=RX.find(x=>x[0].test(k));if(r)v=k.replace(r[0],r[1])}
+{const keep=new WeakMap(),ATTR=['placeholder','aria-label','alt','title'];
+ const mk=({D,RX})=>t=>{const k=t.replace(/\s+/g,' ').trim();if(!k)return null;let v=D[k];if(v===undefined){const r=RX.find(x=>x[0].test(k));if(r)v=k.replace(r[0],r[1])}
    return v===undefined?null:t.match(/^\s*/)[0]+v+t.match(/\s*$/)[0]};
+ const tr=mk(window.I18N||{D:{},RX:[]}),trp=mk(window.I18N_PT||{D:{},RX:[]});window.TRP=trp;
  TR=k=>{const v=tr(k);return v==null?k:v};
- const pick=(o,cur,set)=>{const want=lang==='en'&&o.en!=null?o.en:o.es;if(cur!==want)set(want)};
- const text=n=>{const cur=n.nodeValue;let o=keep.get(n);if(!o||(cur!==o.es&&cur!==o.en)){o={es:cur,en:tr(cur)};keep.set(n,o)}pick(o,cur,v=>n.nodeValue=v)};
- const attrs=e=>{let m=keep.get(e);ATTR.forEach(a=>{if(!e.hasAttribute(a))return;const cur=e.getAttribute(a);if(!m)keep.set(e,m={});let o=m[a];if(!o||(cur!==o.es&&cur!==o.en))o=m[a]={es:cur,en:tr(cur)};pick(o,cur,v=>e.setAttribute(a,v))})};
+ const pick=(o,cur,set)=>{const want=lang==='en'&&o.en!=null?o.en:lang==='pt'&&o.pt!=null?o.pt:o.es;if(cur!==want)set(want)};
+ const text=n=>{const cur=n.nodeValue;let o=keep.get(n);if(!o||(cur!==o.es&&cur!==o.en&&cur!==o.pt)){o={es:cur,en:tr(cur),pt:trp(cur)};keep.set(n,o)}pick(o,cur,v=>n.nodeValue=v)};
+ const attrs=e=>{let m=keep.get(e);ATTR.forEach(a=>{if(!e.hasAttribute(a))return;const cur=e.getAttribute(a);if(!m)keep.set(e,m={});let o=m[a];if(!o||(cur!==o.es&&cur!==o.en&&cur!==o.pt))o=m[a]={es:cur,en:tr(cur),pt:trp(cur)};pick(o,cur,v=>e.setAttribute(a,v))})};
  const walk=r=>{if(r.nodeType===3){text(r);return}if(r.nodeType!==1||/^(SCRIPT|STYLE)$/.test(r.tagName))return;attrs(r);const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>n.nodeType===1&&/^(SCRIPT|STYLE)$/.test(n.tagName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
    for(let n;n=w.nextNode();)n.nodeType===3?text(n):attrs(n)};
  new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')text(m.target);else attrs(m.target)}))
    .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});
- const setLang=l=>{lang=l==='en'?'en':'es';document.documentElement.lang=lang;store.set('vdl-lang',lang);$$('#lang a').forEach(b=>{b.classList.toggle('on',b.dataset.l===lang);b.toggleAttribute('aria-current',b.dataset.l===lang)});
+ const setLang=l=>{lang=l==='en'||l==='pt'?l:'es';document.documentElement.lang=lang==='pt'?'pt-BR':lang;store.set('vdl-lang',lang);$$('#lang a').forEach(b=>{b.classList.toggle('on',b.dataset.l===lang);b.toggleAttribute('aria-current',b.dataset.l===lang)});
    aplicarContenido(lang);aplicarDatos(lang);drawEquipo();walk(document.body);drawList();const h=here(),pg=h.split('?')[0].split('/')[0];if(cur){const q=fq;if(pg==='especie')showFicha(cur.sl);fq=q;drawFicha()}if(pg==='blog')drawBlog(bl.slug);if(pg==='clientes')setClient(new URLSearchParams(h.split('?')[1]||'').get('s'));if(pg==='catalogo')drawCat();if(pg==='guia')drawGuia(h.split('?')[0].split('/')[1]);if(SEOT[pg]&&!(pg==='blog'&&bl.slug))seo(...SEOT[pg][lang==='en'?1:0])};
  /* ES / EN son enlaces reales a la misma página en el otro idioma (el href lo pone seo() en cada página); en el prototipo cambian el idioma sin recargar */
  $('#lang').onclick=e=>{const a=e.target.closest('a');if(!a)return;if(!PUB){e.preventDefault();setLang(a.dataset.l)}else if(a.dataset.l===lang)e.preventDefault()};

@@ -61,6 +61,8 @@ aside .pie a{color:var(--crema)}
 .blq.on .blq-c{border-bottom:1px solid var(--line)}
 .campos{padding:12px 14px 6px}
 .cmp{margin-bottom:14px}
+.rev{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin:4px 0 18px;border:1px solid var(--line);border-radius:12px;cursor:pointer}.rev input{margin-top:3px;width:18px;height:18px;flex:none}.rev span{display:grid;gap:3px}.rev small{color:var(--muted);font-size:13px}
+.okrev{color:#3F7A55;font-weight:700}
 .cmp>header{display:flex;gap:10px;align-items:baseline;font-size:12px;color:var(--muted);margin-bottom:4px}
 .cmp>header span{margin-right:auto}
 .cmp.cambio>header span::after{content:" · cambiado";color:#A8642B}
@@ -376,7 +378,7 @@ const V={
  especies(){if(!sp())return leyendo;const s=espS();if(s)return editorEsp(s);
   return `<p class="sub">Elegí una especie para cambiar su nombre común, sus fotos o su ficha. Con la × deja de mostrarse en el sitio. Las nuevas se agregan con la lista de precios.</p>
    <div class="busca"><input id="esp-q" type="search" placeholder="Buscar por nombre científico o común" value="${esc(espQ)}" aria-label="Buscar especie">
-    <select id="esp-f" aria-label="Filtrar"><option value="">Todas</option><option value="c"${espF==='c'?' selected':''}>Con cambios</option><option value="f"${espF==='f'?' selected':''}>Sin foto</option>${CATN.map((n,i)=>`<option value="${i}"${espF===String(i)?' selected':''}>${n}</option>`).join('')}</select></div>
+    <select id="esp-f" aria-label="Filtrar"><option value="">Todas</option><option value="c"${espF==='c'?' selected':''}>Con cambios</option><option value="f"${espF==='f'?' selected':''}>Sin foto</option><option value="r"${espF==='r'?' selected':''}>Sin revisar</option><option value="rv"${espF==='rv'?' selected':''}>Revisadas</option>${CATN.map((n,i)=>`<option value="${i}"${espF===String(i)?' selected':''}>${n}</option>`).join('')}</select></div>
    <div id="esp-l">${listaEsp()}</div>`},
  categorias(){if(!FAB||!FAB.cats)return leyendo;
   return `<p class="sub">El encabezado de cada categoría del catálogo. Donde dice {n}, el sitio pone la cantidad de especies. La presentación es también la descripción que muestra Google.</p>`+CATN.map((n,i)=>{const [a,ae,t,te]=catV(i);
@@ -475,8 +477,8 @@ const fotosEsp=e=>{const o=cont.especies[e.n];return o&&o.p?o.p.g.slice():fotosF
 const valores=k=>[...new Set(sp().map(e=>e.f0&&e.f0[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
 function limpiarEsp(n){const o=cont.especies[n];if(!o)return;['f','en'].forEach(k=>{if(o[k]&&!Object.keys(o[k]).length)delete o[k]});if(!Object.keys(o).length)delete cont.especies[n]}
 function verEsp(n){const w=W();if(!w||!w.CONTENIDO||!w.redibujarEspecie)return;w.CONTENIDO.especies=cont.especies;w.redibujarEspecie(n)}
-function listaEsp(){const q=nrm(espQ.trim()),ch=cont.especies,r=sp().filter(e=>(!q||nrm(e.n+' '+e.com).includes(q))&&(espF===''||(espF==='c'?!!ch[e.n]:espF==='f'?!e.p:e.c==espF))).sort((a,b)=>!!ch[b.n]-!!ch[a.n]);
-  return `<p class="sub">${r.length} ${r.length===1?'especie':'especies'}</p>`+r.map(e=>{const q=quitada(e.n);return `<div class="esp${q?' q':''}"><button data-esp="${esc(e.n)}">${ch[e.n]?'<span class="pt" title="Con cambios"></span>':''}<b>${esc(e.sci)}</b><small>${q?'Quitada del sitio':esc(e.com||CATN[e.c])}</small></button>`+
+function listaEsp(){const q=nrm(espQ.trim()),ch=cont.especies,r=sp().filter(e=>(!q||nrm(e.n+' '+e.com).includes(q))&&(espF===''||(espF==='c'?!!ch[e.n]:espF==='f'?!e.p:espF==='r'?!(ch[e.n]&&ch[e.n].rev):espF==='rv'?!!(ch[e.n]&&ch[e.n].rev):e.c==espF))).sort((a,b)=>!!ch[b.n]-!!ch[a.n]),nrev=sp().filter(e=>ch[e.n]&&ch[e.n].rev).length;
+  return `<p class="sub">${r.length} ${r.length===1?'especie':'especies'} · revisadas por el equipo técnico: ${nrev} de ${sp().length}</p>`+r.map(e=>{const q=quitada(e.n);return `<div class="esp${q?' q':''}"><button data-esp="${esc(e.n)}">${ch[e.n]?'<span class="pt" title="Con cambios"></span>':''}<b>${esc(e.sci)}${ch[e.n]&&ch[e.n].rev?' <span class="okrev" title="Revisada por el equipo técnico">✓</span>':''}</b><small>${q?'Quitada del sitio':esc(e.com||CATN[e.c])}</small></button>`+
     (q?`<button class="mini" data-esp-q="${esc(e.n)}">Volver a poner</button>`:`<button class="xq" data-esp-q="${esc(e.n)}" data-si="1" title="Quitar del sitio" aria-label="Quitar ${esc(e.sci)} del sitio">×</button>`)+'</div>'}).join('')}
 const quitada=n=>!!(cont.especies[n]&&cont.especies[n].q);
 function ponerQuitada(n,si){const o=cont.especies[n]=cont.especies[n]||{};if(si)o.q=true;else delete o.q;limpiarEsp(n);verEsp(n);guardar();const l=$('#esp-l');if(l)l.innerHTML=listaEsp();else pintar()}
@@ -490,6 +492,7 @@ function editorEsp(e){const o=cont.especies[e.n]||{},l=fotosEsp(e),enF=enFab(e.n
     return `<div class="cmp${cam?' cambio':''}" data-e="${k}"><header><span>${n}</span>${en?'<button class="mini" data-ver-en>Inglés</button>':''}<button class="mini" data-rest-e>Volver al original</button></header>${ctl}
       ${en?`<div class="en"><span>En inglés</span>${t==='area'?`<textarea data-en-v rows="${k==='dl'?8:3}" aria-label="${esc(n)} en inglés">${esc(ev)}</textarea>`:`<input data-en-v value="${esc(ev)}" aria-label="${esc(n)} en inglés">`}</div>`:''}</div>`};
   return `<button class="mini" data-esp-volver>‹ Todas las especies</button><p class="nomesp">${esc(e.sci)}</p>${o.q?`<p class="sub">Esta especie está quitada: no se muestra en el sitio. <button class="mini" data-esp-q="${esc(e.n)}">Volver a poner</button></p>`:''}${e.f0?'':'<p class="sub">Esta especie todavía no tiene ficha. Con lo que cargues acá, el sitio la arma.</p>'}
+   <label class="rev"><input type="checkbox" data-rev${o.rev?' checked':''}><span><b>Revisada por el equipo técnico</b><small>${o.rev?'Revisada el '+o.rev.split('-').reverse().join('/')+'. La ficha del sitio lo muestra con la fecha.':'Marcala cuando el equipo técnico haya controlado todos los datos de esta ficha. El sitio va a mostrar «Ficha revisada por el equipo técnico» con la fecha.'}</small></span></label>
    <div class="cmp${'com' in o?' cambio':''}" data-ecom><header><span>Nombre común</span><button class="mini" data-rest-com>Volver al original</button></header><input data-ev value="${esc('com' in o?o.com:comFab(e))}" aria-label="Nombre común"></div>
    <div class="cmp${o.p?' cambio':''}" data-efotos><header><span>Fotos</span><button class="mini" data-rest-ef>Volver a las originales</button></header>
     <div class="gal ef">${l.map((u,i)=>`<button data-efi="${i}" title="${i?'':'Foto principal'}"><img loading="lazy" src="/${esc(u)}" alt=""></button>`).join('')}${l.length<3?'<button class="mas" data-efa>+ Agregar foto</button>':''}</div>
@@ -713,6 +716,7 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let b;
 document.addEventListener('mousedown',e=>{if(e.target.closest('[data-fina],[data-h]'))e.preventDefault()});
 document.addEventListener('input',e=>{const t=e.target;let c;
   if(t.id==='esp-q'||t.id==='esp-f'){if(t.id==='esp-q')espQ=t.value;else espF=t.value;return void($('#esp-l').innerHTML=listaEsp())}
+  if(t.matches('[data-rev]')){const e=espS();if(!e)return;const o=cont.especies[e.n]=cont.especies[e.n]||{};if(t.checked){const d=new Date();o.rev=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}else delete o.rev;limpiarEsp(e.n);verEsp(e.n);guardar();return pintar()}
   if(c=t.closest('.cmp[data-e]'))return cambioEsp(c);
   if(c=t.closest('.cmp[data-ecom]'))return cambioCom(c);
   if(c=t.closest('.cmp[data-c]'))return cambioCat(c);

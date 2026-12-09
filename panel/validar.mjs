@@ -25,6 +25,7 @@ function validarEspecie(n, v) {
   if (!v || typeof v !== 'object') mal();
   const o = {};
   if (v.q != null) { if (v.q !== true) mal(); o.q = true; }  // quitada del sitio
+  if (v.rev != null) { if (typeof v.rev !== 'string' || !/^20\d\d-[01]\d-[0-3]\d$/.test(v.rev)) mal(); o.rev = v.rev; }  // fecha en que la revisó el equipo técnico
   if (v.com != null) { if (!CORTO(v.com, 80)) mal(); o.com = v.com; }
   if (v.f != null) {
     const f = {};

@@ -305,6 +305,10 @@ function faqHTML(f,s,t){const e=lang==='en',V=x=>e?TR(x):x,R=a=>V(rng(a)),A=esAr
   if(s.tz&&s.tz[0]>0)q.push(e?['When can it be planted?','All year round: as we grow it in a container, it is planted with its whole root ball, without cutting roots. In summer, water more during the first months. If you like, our team plants it, with an establishment guarantee.']:['¿Cuándo se puede plantar?','Todo el año: como la cultivamos en envase, se planta con el pan de raíces entero, sin cortar raíces. En verano hay que reforzar el riego los primeros meses. Si querés, la planta nuestro equipo, con garantía de prendimiento.']);
   if(s.g)q.push(e?['Is it available as a large tree?',`Yes. We grow it in our nursery in Lobos as a container-grown semi-specimen and specimen tree, ready to plant.${s.tz&&s.tz[1]?` ${tamTxt(s,1)}.`:''}`]:['¿Se consigue en tamaño grande?',`Sí. La cultivamos en nuestro vivero de Lobos como semiejemplar y ejemplar envasado, lista para plantar.${s.tz&&s.tz[1]?` ${tamTxt(s,1)}.`:''}`]);
   return q.length?`<section class="fx-card w6 fx-faq"><h2>${esc(t)}: ${e?'frequently asked questions':'preguntas frecuentes'}</h2>${q.map(x=>`<details><summary>${x[0]}</summary><p>${esc(x[1])}</p></details>`).join('')}</section>`:''}
+/* revisión del equipo técnico: la marca el panel (contenido.js, especies[n].rev = AAAA-MM-DD); sin marca no se muestra nada */
+function revHTML(s){const r=((CT.especies||{})[s.n]||{}).rev;if(!r)return'';const[y,m]=r.split('-'),e=lang==='en',
+  mes=(e?['January','February','March','April','May','June','July','August','September','October','November','December']:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'])[+m-1];
+  return`<p class="fx-rev"><span aria-hidden="true">✓</span>${e?`Profile reviewed by the Vivero de Lobos technical team · ${mes} ${y}`:`Ficha revisada por el equipo técnico de Vivero de Lobos · ${mes} de ${y}`}</p>`}
 /* «Cómo lo producimos»: los tamaños en que cultivamos la especie (del maestro, sin precios) y cómo se cría en envase (lo mismo que dice la página de Ejemplares) */
 function prodHTML(s){const z=(window.TAMS||{})[s.n];if(!z||!z.length)return'';const e=lang==='en',nm=x=>String(x).replace('.',e?'.':','),m=x=>nm(Math.round(x/10)/10),
   med=r=>{const[,,k,a,b]=r;if(!k||!a)return'';const ab=b&&b!==a;
@@ -347,7 +351,7 @@ function fichaHTML(f,s,t){const sil=f.h&&f.cp&&esArbol(f),ve=f.ve||'',us=f.us||[
   <section class="fx-card fx-solo-print"><h2>Presentación comercial</h2><div class="facts">${row('Formato',f.fm)}${row('Clases de tamaño',f.cl||tamTxt(s))}${row('Disponibilidad','Consultá con tu asesor')}</div></section>
   ${f.dl?`<section class="fx-card w6"><h2>Descripción</h2><p>${esc(f.dl)}</p></section>`:''}
   ${prodHTML(s)}${faqHTML(f,s,t)}${relHTML(s)}
-  </div><p class="fx-note">${f.src==='v'?'Porte, rusticidad y usos según bibliografía de referencia europea; pueden variar en la región pampeana.':'Valores orientativos para la región pampeana.'} El desarrollo de cada planta depende del suelo, el clima y el manejo; ante la duda, consultá a nuestro equipo técnico.</p>`}
+  </div>${revHTML(s)}<p class="fx-note">${f.src==='v'?'Porte, rusticidad y usos según bibliografía de referencia europea; pueden variar en la región pampeana.':'Valores orientativos para la región pampeana.'} El desarrollo de cada planta depende del suelo, el clima y el manejo; ante la duda, consultá a nuestro equipo técnico.</p>`}
 /* nombre común que comparten varias especies («Salvia», «Fresno dorado»…): suma lo que no comparten sus nombres científicos («Fresno dorado multitronco»), así cada ficha tiene su propio título */
 function conVar(s,t){const nom=x=>x.f?.nc||x.com||x.sci,l=SP.filter(x=>nom(x)===t);if(l.length<2||nom(s)!==t)return t;
   const w=l.map(x=>x.sci.split(' ')),a=s.sci.split(' ');let n=0;while(w.every(p=>p.length>n&&norm(p[n])===norm(w[0][n])))n++;

@@ -26,7 +26,7 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* ficha escrita a mano + datos de referencia (Vannucci): mandan porte, crecimiento e íconos de la referencia */
 const mergeF=(m,a)=>!a?m:!m?a:Object.assign({},a,m,{h:a.h||m.h,cp:a.cp||m.cp,cr:a.cr||m.cr,ic:a.ic,src:a.src});
-const SP=(window.SPECIES||[]).map(([n,c,cm,g,tz,sv],i)=>{const sci=sv||n,com=cm||'',k=norm(n+' '+(sv||'')+' '+com);return{i,n,sci,com,c,g:!!g,tz:tz||0,k,sl:norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),f:mergeF((window.FICHAS||{})[n.replace(/ árbol$/,'')],(window.FICHAS_AUTO||{})[n]),p:(window.FOTOS||{})[n]}});
+const SP=(window.SPECIES||[]).map(([n,c,cm,g,tz,sv],i)=>{const sci=sv||n,com=cm||'',k=norm(n+' '+(sv||'')+' '+com);return{i,n,sci,com,c,g:!!g,gm:g||0,tz:tz||0,k,sl:norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),f:mergeF((window.FICHAS||{})[n.replace(/ árbol$/,'')],(window.FICHAS_AUTO||{})[n]),p:(window.FOTOS||{})[n]}});
 let lang=window.VDL_PUB&&/^\/en(\/|$)/.test(location.pathname)?'en':'es';const L=(es,en)=>lang==='en'?en:es;
 
 /* ---- direcciones: en el prototipo la ruta va en el hash (#/catalogo). En el sitio publicado (armar-sitio.py define window.VDL_PUB)
@@ -348,35 +348,78 @@ $('#f-add').onclick=()=>{toggle(cur.n,fq);drawFicha()};
 $$('dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()})});
 
 /* ---- catálogo ---- */
-const st={c:'all',q:'',vis:48,f:new Set()};
+const st={c:'all',q:'',vis:48,f:new Set(),o:'rec'};
 /* estaciones (hemisferio sur) y si la época de esplendor de una ficha («Primavera», «Verano a otoño», «Otoño e invierno»…) incluye la estación e */
 const EST=['primavera','verano','otoño','invierno'],estHoy=()=>[1,1,2,2,2,3,3,3,0,0,0,1][new Date().getMonth()];
 const enEst=(f,e)=>{const t=norm(f.es||''),ix=EST.map((x,i)=>[t.indexOf(norm(x)),i]).filter(a=>a[0]>=0).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
   if(ix.length===2&&/ a /.test(t)){for(let i=ix[0];;i=(i+1)%4){if(i===e)return true;if(i===ix[1])return false}}return ix.includes(e)};
-/* filtros por atributos de la ficha: clave, etiqueta (es, en) y condición sobre la ficha de la especie */
-const FILT=[['sol','Pleno sol','Full sun',f=>/^Sol pleno/.test(f.ex||'')],['som','Tolera sombra','Shade tolerant',f=>/sombra/i.test(f.ex||'')],
- ['hel','Resiste heladas','Frost hardy',f=>f.he==='Alta'],['ver','Apta para vereda','Street tree',f=>/^Apto/.test(f.ve||'')],
- ['per','Hoja perenne','Evergreen',f=>f.fo==='Perenne'],['cad','Hoja caduca','Deciduous',f=>f.fo==='Caducifolio'],
- ['esp','En esplendor ahora','At its best now',f=>enEst(f,estHoy())],['rap','Crecimiento rápido','Fast growing',f=>/ápido/.test(f.cr||'')],['chi','Hasta 6 m de alto','Up to 6 m tall',f=>!!f.h&&f.h[1]<=6]];
+/* filtros del catálogo: clave, etiqueta (es, en), condición (ficha, especie), grupo y color de la muestra.
+   Dentro de «Características» tienen que cumplirse todos; en los otros grupos alcanza con uno (ej.: flor blanca o rosada) */
+const GRP=[['tam','Tamaño','Size'],['uso','Uso','Use'],['amb','Características','Features'],['col','Color','Colour']];
+const usa=(f,...u)=>(f.us||[]).some(x=>u.includes(x)),flor=c=>f=>(f.cf||[]).includes(c),otono=re=>f=>!!f.co&&!/poco/i.test(f.co)&&re.test(f.co);
+const FILT=[['p15','Planta chica (hasta 15 L)','Small plant (up to 15 L)',(f,s)=>!!s.tz&&s.tz[0]>0&&s.tz[0]<=15,'tam'],
+ ['sej','Semiejemplar','Semi-specimen',(f,s)=>!!(s.gm&1),'tam'],['eje','Ejemplar','Specimen',(f,s)=>!!(s.gm&2),'tam'],['sup','Súper ejemplar','Extra-large specimen',(f,s)=>!!(s.gm&4),'tam'],
+ ['dsm','Da sombra','Gives shade',(f,s)=>s.c===0&&!!f.cp&&f.cp[1]>=6&&!!f.h&&f.h[1]>=6,'uso'],['u_al','Alineación en calles','Street lining',f=>usa(f,'Alineación','Vereda'),'uso'],
+ ['u_pq','Parque o plaza','Park or square',f=>usa(f,'Parque','Plaza / espacio público'),'uso'],['u_jp','Jardín chico','Small garden',f=>usa(f,'Jardín pequeño'),'uso'],
+ ['u_mc','Maceta','Pots',f=>usa(f,'Maceta / contenedor'),'uso'],['u_se','Cerco','Hedge',f=>usa(f,'Seto / cerco'),'uso'],['u_cv','Cortina rompeviento','Windbreak',f=>usa(f,'Cortina rompeviento'),'uso'],
+ ['u_bo','Borduras','Borders',f=>usa(f,'Borduras'),'uso'],['u_ta','Taludes','Slopes',f=>usa(f,'Taludes'),'uso'],['u_cu','Cubresuelo','Ground cover',f=>usa(f,'Cubresuelo'),'uso'],['u_ro','Jardín rocoso','Rock garden',f=>usa(f,'Jardín rocoso'),'uso'],
+ ['sol','Pleno sol','Full sun',f=>/^Sol pleno/.test(f.ex||''),'amb'],['som','Tolera sombra','Shade tolerant',f=>/sombra/i.test(f.ex||''),'amb'],
+ ['hel','Resiste heladas','Frost hardy',f=>f.he==='Alta','amb'],['ver','Apta para vereda','Street tree',f=>/^Apto/.test(f.ve||''),'amb'],
+ ['per','Hoja perenne','Evergreen',f=>f.fo==='Perenne','amb'],['cad','Hoja caduca','Deciduous',f=>f.fo==='Caducifolio','amb'],
+ ['esp','En esplendor ahora','At its best now',f=>enEst(f,estHoy()),'amb'],['rap','Crecimiento rápido','Fast growing',f=>/ápido/.test(f.cr||''),'amb'],['chi','Hasta 6 m de alto','Up to 6 m tall',f=>!!f.h&&f.h[1]<=6,'amb'],
+ ['flo','Flor vistosa','Showy flowers',f=>/vistosa/i.test(f.fv||'')&&!/^poco/i.test(f.fv),'amb'],
+ ['f_bla','Flor blanca','White flowers',flor('bla'),'col','#FFFFFF'],['f_ama','Flor amarilla','Yellow flowers',flor('ama'),'col','#E3B92F'],['f_nar','Flor naranja','Orange flowers',flor('nar'),'col','#E07B2E'],
+ ['f_roj','Flor roja','Red flowers',flor('roj'),'col','#B8332A'],['f_ros','Flor rosada','Pink flowers',flor('ros'),'col','#E487AE'],['f_lil','Flor lila o azul','Lilac or blue flowers',flor('lil'),'col','#8D7BC6'],
+ ['o_ama','Otoño amarillo','Yellow in autumn',otono(/amarill|dorad|ámbar/i),'col','#D49A1E'],['o_roj','Otoño rojo o naranja','Red or orange in autumn',otono(/roj|naranja|escarlat|púrpur|cobriz|bronce|multicolor/i),'col','#A8432A']];
+const pasa=(s,fs)=>GRP.every(([g])=>{const a=fs.filter(x=>x[4]===g);if(!a.length)return true;const t=x=>x[3](s.f||{},s);return g==='amb'?a.every(t):a.some(t)});
+/* orden del listado */
+const alto=s=>s.f&&s.f.h?s.f.h[1]:null,vel=s=>{const c=norm(s.f&&s.f.cr||'');return !c?9:/rapido/.test(c)?(/medio|lento/.test(c)?1:0):/medio/.test(c)?(/lento/.test(c)?3:2):/lento/.test(c)?4:9};
+const porAlto=d=>(a,b)=>{const x=alto(a),y=alto(b);return x==null?(y==null?0:1):y==null?-1:d*(x-y)};
+const ORD=[['rec','Recomendadas','Recommended',(a,b)=>!!b.p-!!a.p],['az','Nombre (A–Z)','Name (A–Z)',(a,b)=>a.sci.localeCompare(b.sci,'es')],
+ ['ba','Más bajas primero','Smallest first',porAlto(1)],['al','Más altas primero','Tallest first',porAlto(-1)],['ra','Crecimiento más rápido','Fastest growing',(a,b)=>vel(a)-vel(b)]];
+const filtrar=(c,q,fs)=>SP.filter(s=>(c==='all'||(c==='p'?s.p:s.c==c))&&s.k.includes(q)&&pasa(s,fs));
 const chipHTML=(on)=>['<a class="chip'+(on==='all'?' on':'')+'" href="#/catalogo">Todas</a>','<a class="chip'+(on==='p'?' on':'')+'" href="#/catalogo?c=p" rel="nofollow">Con foto</a>'].concat(CATS.map((c,i)=>i>5?'':`<a class="chip${on==i?' on':''}" href="#/catalogo?c=${i}">${c}</a>`)).join(''); /* sin Trepadoras ni Bambúes: siguen en «Todas» y en el buscador */
 /* encabezado del catálogo: general o el de la categoría elegida (cada categoría es una página propia en el sitio publicado) */
 function catHead(){const e=lang==='en'?1:0,x=CATX[st.c],k=st.c+lang;if(catHead.k===k)return;catHead.k=k;const n=SP.length;
   if(!x){$('#c-h').innerHTML=e?'Species <span class="it">catalogue</span>':'<span class="it">Catálogo de</span> especies';$('#c-p').textContent='Buscá por nombre científico o común, sumá especies a tu lista y pedí el presupuesto en un solo mensaje.';
     seo(...(e?['Plant catalogue: trees, shrubs and conifers | Vivero de Lobos',n+' species from a grower nursery: trees, conifers, shrubs, fruit trees, palms and climbers, each with its technical sheet. Ask for a quote.']:['Catálogo de árboles, arbustos y plantas | Vivero de Lobos',n+' especies de un vivero productor: árboles, coníferas, arbustos, frutales, palmeras y trepadoras, cada una con su ficha técnica. Pedí tu presupuesto.']));return}
   const c=e?CATEN[st.c]:CATS[st.c],p=x[2+e].replace('{n}',SP.filter(s=>s.c==st.c).length);$('#c-h').innerHTML=c+' <span class="it">'+x[e]+'</span>';$('#c-p').textContent=p;seo(c+' '+x[e]+BR,p.length>160?p.slice(0,p.lastIndexOf('.',p.length-2)+1):p)}
-function drawCat(){const q=norm(st.q.trim()),fs=FILT.filter(x=>st.f.has(x[0]));const r=SP.filter(s=>(st.c==='all'||(st.c==='p'?s.p:s.c==st.c))&&s.k.includes(q)&&fs.every(x=>s.f&&x[3](s.f))).sort((a,b)=>!!b.p-!!a.p);
+function drawCat(){const q=norm(st.q.trim()),fs=FILT.filter(x=>st.f.has(x[0]));const r=filtrar(st.c,q,fs).sort((ORD.find(o=>o[0]===st.o)||ORD[0])[3]);
   catHead();$('#cats').innerHTML=chipHTML(st.c);
-  $('#fils').innerHTML=FILT.map(x=>`<button type="button" class="chip${st.f.has(x[0])?' on':''}" data-f="${x[0]}" aria-pressed="${st.f.has(x[0])}">${L(x[1],x[2])}</button>`).join('');
+  $('#fils').innerHTML=GRP.map(([g,es,en])=>`<div class="fgr"><span class="fgl">${L(es,en)}</span><div class="quick">${FILT.filter(x=>x[4]===g).map(x=>`<button type="button" class="chip${st.f.has(x[0])?' on':''}" data-f="${x[0]}" aria-pressed="${st.f.has(x[0])}">${x[5]?`<i class="dot" style="background:${x[5]}"></i>`:''}${L(x[1],x[2])}</button>`).join('')}</div></div>`).join('');
   $('#ftog').textContent=L('Filtros','Filters')+(st.f.size?' · '+st.f.size:'');$('#ftog').classList.toggle('on',!!st.f.size);
   $('#res').innerHTML=r.length+' '+L(r.length===1?'especie':'especies','species')+(st.f.size||q?` <button type="button" id="clr">${L('Borrar filtros','Clear filters')}</button>`:'');
+  const o=$('#ord');if(o.dataset.l!==lang){o.innerHTML=ORD.map(x=>`<option value="${x[0]}">${L(x[1],x[2])}</option>`).join('');o.dataset.l=lang;$('#ord-l').textContent=L('Ordenar','Sort by')}o.value=st.o;
   /* en el sitio publicado se escriben todas las tarjetas (para que Google vea todos los enlaces) y las que pasan de la tanda quedan ocultas */
   $('#grid').innerHTML=r.slice(0,LIM>48?LIM:st.vis).map((s,i)=>`<article class="sp"${i>=st.vis?' hidden':''}>${s.p?`<img class="pic" loading="lazy" width="480" height="640" src="${s.p.t}" alt="${esc(s.com||(s.f&&s.f.nc)||s.sci)}">`:""}<span class="cat">${CATS[s.c]}</span><a class="sci" href="#/especie/${s.sl}">${esc(s.sci)}</a><span class="com">${esc(s.com||(s.f&&s.f.nc)||"")}</span><button class="add" data-i="${s.i}"></button></article>`).join('');
-  $$('#grid .add').forEach(mark);$('#count').textContent=r.length+' de '+SP.length;$('#empty').hidden=!!r.length;$('#more').parentElement.hidden=r.length<=st.vis}
+  $$('#grid .add').forEach(mark);$('#count').textContent=r.length+' de '+SP.length;$('#empty').hidden=!!r.length;$('#more').parentElement.hidden=r.length<=st.vis;dibAsis()}
 $('#q').oninput=e=>{st.q=e.target.value;st.vis=48;drawCat()};$('#q').form.onsubmit=e=>e.preventDefault();
 $('#more').onclick=()=>{st.vis+=48;drawCat()};
 $('#ftog').onclick=e=>{const o=$('#fils').hidden;$('#fils').hidden=!o;e.currentTarget.setAttribute('aria-expanded',o)};
-$('#fils').onclick=e=>{const b=e.target.closest('[data-f]');if(b){st.f.has(b.dataset.f)?st.f.delete(b.dataset.f):st.f.add(b.dataset.f);st.vis=48;drawCat()}};
-$('#res').onclick=e=>{if(e.target.id==='clr'){st.f.clear();st.q='';$('#q').value='';st.vis=48;drawCat()}};
+$('#fils').onclick=e=>{const b=e.target.closest('[data-f]');if(b){st.f.has(b.dataset.f)?st.f.delete(b.dataset.f):st.f.add(b.dataset.f);st.vis=48;asis.fin=null;drawCat()}};
+$('#res').onclick=e=>{if(e.target.id==='clr'){st.f.clear();st.q='';$('#q').value='';st.vis=48;asis.fin=null;drawCat()}};
+$('#ord').onchange=e=>{st.o=e.target.value;st.vis=48;drawCat()};
+/* asistente «¿Qué me conviene?»: cuatro preguntas que se traducen en categoría + filtros del catálogo */
+const ASIS=[[['¿Qué querés plantar?','What do you want to plant?'],[['Un árbol','A tree',{c:'0'}],['Una conífera','A conifer',{c:'1'}],['Un arbusto','A shrub',{c:'2'}],['Una palmera','A palm',{c:'5'}],['Todavía no sé','Not sure yet',{c:'all'}]]],
+ [['¿Dónde va a ir?','Where will it go?'],[['En la vereda','On the pavement',{f:['ver']}],['En un jardín chico','In a small garden',{f:['u_jp']}],['En un jardín grande o un parque','In a large garden or a park',{f:['u_pq']}],['En una maceta','In a pot',{f:['u_mc']}],['Como cerco o cortina','As a hedge or windbreak',{f:['u_se','u_cv']}]]],
+ [['¿Cuánto sol le da?','How much sun does it get?'],[['Sol todo el día','Sun all day',{f:['sol']}],['Sombra una parte del día','Shade for part of the day',{f:['som']}],['No sé','Not sure',{f:[]}]]],
+ [['¿Qué es lo que más te importa?','What matters most to you?'],[['Que dé sombra','Shade',{f:['dsm']}],['Que tenga flores','Flowers',{f:['flo']}],['Color en otoño','Autumn colour',{f:['o_ama','o_roj']}],['Que crezca rápido','Fast growth',{f:['rap']}],['Hoja todo el año','Leaves all year',{f:['per']}]]]];
+const asis={i:0,r:[],abierto:false,fin:null};
+function dibAsis(){const b=$('#asis');if(!b)return;b.hidden=!asis.abierto&&!asis.fin;if(b.hidden)return;
+  if(asis.abierto){const [pq,ops]=ASIS[asis.i];b.innerHTML=`<div class="asis-top"><span class="kicker">${L('Pregunta','Question')} ${asis.i+1} ${L('de','of')} ${ASIS.length}</span><button type="button" class="asis-x" data-a="x" aria-label="${L('Cerrar','Close')}">×</button></div>
+   <p class="asis-q">${L(...pq)}</p><div class="asis-o">${ops.map((o,j)=>`<button type="button" class="chip${asis.r[asis.i]===j?' on':''}" data-o="${j}">${L(o[0],o[1])}</button>`).join('')}</div>${asis.i?`<button type="button" class="asis-v" data-a="v">← ${L('Anterior','Back')}</button>`:''}`;return}
+  const f=asis.fin;b.innerHTML=`<div class="asis-top"><span class="kicker">${L('Según tus respuestas','Based on your answers')}</span><button type="button" class="asis-x" data-a="x" aria-label="${L('Cerrar','Close')}">×</button></div>
+   <p class="asis-r">${f.r.map((j,i)=>{const o=ASIS[i][1][j];return f.fuera.includes(i)?`<s>${L(o[0],o[1])}</s>`:L(o[0],o[1])}).join(' · ')}</p>${f.fuera.length?`<p class="asis-n">${L('No hay especies que cumplan todo, así que dejamos afuera lo tachado.','No species meet every answer, so we left out the crossed-out ones.')}</p>`:''}<button type="button" class="asis-v" data-a="o">${L('Cambiar respuestas','Change answers')}</button>`}
+function aplicarAsis(){const el=asis.r.map((j,i)=>ASIS[i][1][j][2]),fuera=[];let c,fs;
+  const armar=()=>{c=el[0].c;if(fuera.includes(0))c='all';fs=new Set(el.slice(1).flatMap((x,i)=>fuera.includes(i+1)?[]:x.f))};
+  armar();for(const i of [3,2,1,0]){if(filtrar(c,'',FILT.filter(x=>fs.has(x[0]))).length)break;fuera.push(i);armar()}
+  asis.abierto=false;asis.fin={r:asis.r.slice(),fuera};st.f=fs;st.q='';$('#q').value='';st.vis=48;st.o='rec';
+  medir('asistente_catalogo',{especies:filtrar(c,'',FILT.filter(x=>fs.has(x[0]))).length});
+  go(c==='all'?'#/catalogo':'#/catalogo?c='+c);setTimeout(()=>$('#asis').scrollIntoView({behavior:'smooth',block:'start'}),60)}
+$('#atog').onclick=()=>{asis.abierto=true;asis.i=0;asis.r=[];dibAsis();$('#asis').scrollIntoView({behavior:'smooth',block:'start'})};
+$('#asis').onclick=e=>{const o=e.target.closest('[data-o]'),a=e.target.closest('[data-a]');
+  if(o){asis.r[asis.i]=+o.dataset.o;if(++asis.i<ASIS.length)dibAsis();else aplicarAsis();return}
+  if(!a)return;const k=a.dataset.a;if(k==='x'){asis.abierto=false;asis.fin=null}else if(k==='v')asis.i--;else if(k==='o'){asis.abierto=true;asis.i=0}dibAsis()};
 $('#grid').onclick=e=>{const a=e.target.closest('.add');if(a)toggle(SP[a.dataset.i].n)};
 
 /* ---- inicio ---- */

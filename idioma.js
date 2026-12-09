@@ -198,6 +198,8 @@ D: {
 "Sí. La visita es libre y gratuita, sin turno, en el horario de atención. Escuelas, estudios y grupos, coordinen la visita antes con nosotros.": "Yes. Visits are free and need no appointment during opening hours. Schools, design studios and groups, please arrange your visit with us first.",
 "¿Y para proyectos, obra pública o exportación?": "What about projects, public works or export?",
 "Los atiende un asesor, desde la elección de especies hasta la entrega.": "An advisor handles them, from choosing the species to delivery.", "Ver cómo trabajamos con cada cliente": "See how we work with each type of client",
+// catálogo: asistente
+"¿No sabés qué elegir?": "Not sure what to choose?", "Te ayudamos con 4 preguntas": "Answer 4 quick questions", "Ordenar": "Sort by",
 // contacto: cómo llegar
 "llegar": "find us", "Entrada": "Entrance", "Estacionamiento": "Parking", "Al llegar": "When you arrive", "(km 97,5),": "(km 97.5),",
 "Sobre la mano derecha si venís desde Cañuelas, con un cartel que dice «Entrada».": "On the right-hand side if you are coming from Cañuelas, with a sign that reads «Entrada» (entrance).",

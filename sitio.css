@@ -53,6 +53,17 @@ h1,h2,h3,.cli-n,.menu a,.card .big,.year,.word,.info b{font-stretch:84%}
 .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:16px;transition:background .2s;position:relative}
 .ic:hover{background:rgba(255,255,255,.12)}
 .lang{--lh:42px;position:fixed;top:14px;right:14px;z-index:51;display:flex;gap:2px;padding:8px;border-radius:99px;background:color-mix(in srgb,#1F3F27 86%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);color:#F5EFE4;box-shadow:0 14px 40px -14px rgba(0,0,0,.55);font-size:12.5px;letter-spacing:.04em} /* fijo arriba a la derecha, aparte de la barra */
+/* cambio de idioma: el verde del botón cubre la pantalla con un saludo y en la página nueva vuelve a entrar en el botón */
+#lx,html.lx::after{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;color:#F5EFE4;background:radial-gradient(120% 90% at 50% 42%,#2B5034 0%,#1F3F27 52%,#16301D 100%)}
+html.lx::after{content:attr(data-lx);font:700 clamp(64px,12vw,168px)/1 Rawengulk,"Instrument Sans",sans-serif;letter-spacing:-.015em}
+#lx{pointer-events:none}
+#lx.solo svg,#lx.solo .lx-s{display:none} /* al llegar a la página nueva queda solo el saludo, igual que la capa de la cabecera */
+#lx .lx-c{position:relative;display:grid;place-items:center}
+#lx .lx-w::before{content:attr(data-t);display:block;font:700 clamp(64px,12vw,168px)/1 Rawengulk,"Instrument Sans",sans-serif;letter-spacing:-.015em}
+#lx .lx-s::before{content:attr(data-t)}
+#lx .lx-s{position:absolute;top:calc(100% + 18px);left:50%;translate:-50% 0;white-space:nowrap;font:300 clamp(13px,1.4vw,16px)/1 Rawengulk,"Instrument Sans",sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#C9D6B8}
+#lx svg{position:absolute;bottom:calc(100% + 14px);left:50%;translate:-50% 0;width:clamp(38px,4.2vw,54px);height:auto;overflow:visible}
+#lx svg path{fill:none;stroke:#C9D6B8;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .lang a{height:var(--lh);min-width:var(--lh);padding:0 10px;display:grid;place-items:center;border-radius:99px;font-weight:700;opacity:.65;transition:.2s}.lang a:hover{opacity:1}.lang a.on{background:#F5EFE4;color:#2B2118;opacity:1}
 .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .badge{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--lime);color:#2B2118;font-size:11px;font-weight:700;display:grid;place-items:center}

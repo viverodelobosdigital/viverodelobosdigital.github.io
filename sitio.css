@@ -184,7 +184,7 @@ section{padding:90px 0}
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
 .rail>*{scroll-snap-align:start}
 .step{border-radius:var(--r);background:var(--surface);padding:28px;min-height:250px;display:flex;flex-direction:column}
-.step b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:44px;color:var(--mint);line-height:1}
+.step b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:44px;color:#57866F;line-height:1}
 .step h3{font-size:24px;margin:auto 0 10px;padding-top:30px}
 .step p{color:var(--muted);font-size:14.5px}
 

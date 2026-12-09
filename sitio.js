@@ -101,7 +101,7 @@ function fichaEn(s){const o=(CT.especies||{})[s.n]||{},e=Object.assign({},(windo
 /* ---- SEO: título y descripción de cada página. En el sitio publicado van además escritos en el HTML de cada dirección. ---- */
 const MD=$('meta[name="description"]');
 const canon=l=>{const [path,qs]=here().split('?'),p=new URLSearchParams(qs||''),k=new URLSearchParams();if(path==='catalogo'&&CSL[p.get('c')])k.set('c',p.get('c'));if(path==='clientes'&&GSL[p.get('s')])k.set('s',p.get('s'));const q=k.toString();return toPath('#/'+path+(q?'?'+q:''),l)};
-function seo(t,d){document.title=t;MD.content=d;if(PUB)$$('#lang a').forEach(a=>a.setAttribute('href',canon(a.dataset.l)));if(PUB)[['link[rel=canonical]',lang],['link[hreflang=es]','es'],['link[hreflang=en]','en'],['link[hreflang=x-default]','es']].forEach(([q,l])=>{const e=$(q);if(e)e.href=PUB.origen+canon(l)})}
+function seo(t,d){if(t.length>65)t=t.replace(/ \| Vivero de Lobos$/,'');document.title=t;MD.content=d;if(PUB)$$('#lang a').forEach(a=>a.setAttribute('href',canon(a.dataset.l)));if(PUB)[['link[rel=canonical]',lang],['link[hreflang=es]','es'],['link[hreflang=en]','en'],['link[hreflang=x-default]','es']].forEach(([q,l])=>{const e=$(q);if(e)e.href=PUB.origen+canon(l)})}
 const SEOT={
  inicio:[['Vivero de Lobos | Árboles y ejemplares envasados desde 1947','Vivero productor en Lobos, Buenos Aires, desde 1947. Árboles, palmeras, coníferas y arbustos de producción propia y ejemplares envasados listos para plantar.'],
          ['Vivero de Lobos | Tree nursery in Argentina since 1947','Grower nursery in Lobos, Buenos Aires, since 1947. Trees, palms, conifers and shrubs grown on site, container-grown specimen trees and export since 1992.']],
@@ -120,10 +120,10 @@ const SEOT={
  comprar:[['Cómo comprar: pagos, envíos y plantación | Vivero de Lobos','Cómo pedir un presupuesto en Vivero de Lobos, formas de pago, envíos a todo el país, plantación con garantía de prendimiento y visitas al vivero.'],
          ['How to buy: payment, delivery and planting | Vivero de Lobos','How to ask Vivero de Lobos for a quote, payment methods, delivery across Argentina, planting with an establishment guarantee and nursery visits.']]
 };
-const SEOC=[['Clientes: jardines, proyectos y obra pública | Vivero de Lobos','Cuatro formas de trabajar con el vivero: clientes minoristas, proyectos y desarrollos, organismos oficiales y comercio exterior. Cada caso tiene su equipo y su forma de presupuestar.'],
+const SEOC=[['Clientes: jardines, proyectos y obra pública | Vivero de Lobos','Cuatro formas de trabajar con el vivero: minoristas, proyectos y desarrollos, organismos oficiales y comercio exterior, cada una con su forma de presupuestar.'],
   ['Who we work with: gardens, projects, export | Vivero de Lobos','Four ways to work with the nursery: retail clients, projects and developments, public bodies and export. Each case has its own team and its own way of quoting.']];
 const SEOG={
- min:[['Venta de árboles y plantas al público | Vivero de Lobos','Te esperamos en el vivero, en Lobos, para asesorarte y elegir árboles, palmeras, coníferas y arbustos según tu clima, suelo y presupuesto. Envíos a toda la Argentina.'],
+ min:[['Venta de árboles y plantas al público | Vivero de Lobos','Te esperamos en Lobos para asesorarte y elegir árboles, palmeras, coníferas y arbustos según tu clima, suelo y presupuesto. Envíos a toda la Argentina.'],
       ['Trees and plants for home gardens | Vivero de Lobos','Visit our nursery in Lobos, Buenos Aires, for direct advice on trees, palms, conifers and shrubs to suit your climate, soil and budget. Delivery across Argentina.']],
  pro:[['Árboles para proyectos, barrios y desarrollos | Vivero de Lobos','Vivero productor para desarrollos inmobiliarios, paisajistas, bodegas y estancias: diseño, provisión y plantación llave en mano en grandes superficies.'],
       ['Trees for developments and landscape projects | Vivero de Lobos','Grower nursery for property developments, landscape architects, wineries and estates: design, supply and turnkey planting on large sites.']],
@@ -210,7 +210,7 @@ function setSeg(k){seg=k;store.set('vdl-seg',k);[$('#l-tabs'),$('#form-tabs')].f
   const F={min:['Localidad','¿Qué especies o qué espacio tenés en mente?'],pro:['Tipo de proyecto y superficie','Contanos el proyecto: ubicación, plazos y especies'],ofi:['Organismo o repartición','Detalle del pliego o del requerimiento'],exp:['País de destino','Especies, cantidades y puerto de destino']}[k];
   $('#f-extra').textContent=F[0];$('#f-msg').textContent=F[1];drawList()}
 tabs($('#l-tabs'),setSeg);tabs($('#form-tabs'),setSeg);
-$('#form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);let t=L('Hola! Soy ','Hello! I am ')+f.get('nombre')+L('. Consulta para ','. Enquiry for ')+segN()+'.';if(f.get('extra'))t+='\n'+$('#f-extra').textContent+': '+f.get('extra');t+='\n'+f.get('msg');if(list.length)t+=L('\n\nMi lista:\n','\n\nMy list:\n')+list.map(x=>'• '+x.q+' × '+x.n).join('\n');medir('pedido_presupuesto',{medio:'formulario',segmento:seg,especies:list.length});open(wa(seg,t),'_blank','noopener')};
+$('#form').onsubmit=e=>{e.preventDefault();const fm=e.target,vac=[fm.nombre,fm.msg].find(x=>!x.value.trim());if(vac){vac.value='';vac.reportValidity();return}const f=new FormData(fm);for(const[k,x]of f)f.set(k,String(x).trim());let t=L('Hola! Soy ','Hello! I am ')+f.get('nombre')+L('. Consulta para ','. Enquiry for ')+segN()+'.';if(f.get('extra'))t+='\n'+$('#f-extra').textContent+': '+f.get('extra');t+='\n'+f.get('msg');if(list.length)t+=L('\n\nMi lista:\n','\n\nMy list:\n')+list.map(x=>'• '+x.q+' × '+x.n).join('\n');medir('pedido_presupuesto',{medio:'formulario',segmento:seg,especies:list.length});open(wa(seg,t),'_blank','noopener')};
 
 /* ---- ficha ---- */
 let cur=null,fq=1;
@@ -362,7 +362,7 @@ const chipHTML=(on)=>['<a class="chip'+(on==='all'?' on':'')+'" href="#/catalogo
 /* encabezado del catálogo: general o el de la categoría elegida (cada categoría es una página propia en el sitio publicado) */
 function catHead(){const e=lang==='en'?1:0,x=CATX[st.c],k=st.c+lang;if(catHead.k===k)return;catHead.k=k;const n=SP.length;
   if(!x){$('#c-h').innerHTML=e?'Species <span class="it">catalogue</span>':'<span class="it">Catálogo de</span> especies';$('#c-p').textContent='Buscá por nombre científico o común, sumá especies a tu lista y pedí el presupuesto en un solo mensaje.';
-    seo(...(e?['Plant catalogue: trees, shrubs and conifers | Vivero de Lobos',n+' species from a grower nursery: trees, conifers, shrubs, fruit trees, palms and climbers, each with its technical sheet. Ask for a quote.']:['Catálogo de árboles, arbustos y plantas | Vivero de Lobos',n+' especies en el catálogo de un vivero productor: árboles, coníferas, arbustos, frutales, palmeras y trepadoras, cada una con su ficha técnica. Pedí tu presupuesto.']));return}
+    seo(...(e?['Plant catalogue: trees, shrubs and conifers | Vivero de Lobos',n+' species from a grower nursery: trees, conifers, shrubs, fruit trees, palms and climbers, each with its technical sheet. Ask for a quote.']:['Catálogo de árboles, arbustos y plantas | Vivero de Lobos',n+' especies de un vivero productor: árboles, coníferas, arbustos, frutales, palmeras y trepadoras, cada una con su ficha técnica. Pedí tu presupuesto.']));return}
   const c=e?CATEN[st.c]:CATS[st.c],p=x[2+e].replace('{n}',SP.filter(s=>s.c==st.c).length);$('#c-h').innerHTML=c+' <span class="it">'+x[e]+'</span>';$('#c-p').textContent=p;seo(c+' '+x[e]+BR,p.length>160?p.slice(0,p.lastIndexOf('.',p.length-2)+1):p)}
 function drawCat(){const q=norm(st.q.trim()),fs=FILT.filter(x=>st.f.has(x[0]));const r=SP.filter(s=>(st.c==='all'||(st.c==='p'?s.p:s.c==st.c))&&s.k.includes(q)&&fs.every(x=>s.f&&x[3](s.f))).sort((a,b)=>!!b.p-!!a.p);
   catHead();$('#cats').innerHTML=chipHTML(st.c);

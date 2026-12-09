@@ -1,7 +1,7 @@
 // Reglas de lo que el sitio acepta en contenido.js. Las usan el panel en esta PC (servidor.mjs), el panel en internet
 // (index.html, en el navegador) y GitHub antes de armar el sitio (validar-contenido.mjs).
 //   existe('img/…'): si esa foto está en el sitio · especies(): Set con los nombres científicos de data.js
-export const especiesDe = t => new Set(JSON.parse(t.slice(t.indexOf('window.SPECIES=') + 15).trim().replace(/;$/, '')).map(e => e[0]));
+export const especiesDe = t => new Set(JSON.parse(t.slice(t.indexOf('window.SPECIES=') + 15).split('window.TAMS=')[0].trim().replace(/;$/, '')).map(e => e[0]));
 export const contenidoDe = t => JSON.parse(t.slice(t.lastIndexOf('window.CONTENIDO=') + 17).trim().replace(/;$/, '')); // el último: el comentario de arriba también lo nombra
 export function crearValidador({ existe, especies }) {
 // Solo se acepta lo que el sitio sabe leer: claves con forma de data-ed, textos sin código y fotos de img/.

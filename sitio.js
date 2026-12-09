@@ -305,6 +305,20 @@ function faqHTML(f,s,t){const e=lang==='en',V=x=>e?TR(x):x,R=a=>V(rng(a)),A=esAr
   if(s.tz&&s.tz[0]>0)q.push(e?['When can it be planted?','All year round: as we grow it in a container, it is planted with its whole root ball, without cutting roots. In summer, water more during the first months. If you like, our team plants it, with an establishment guarantee.']:['¿Cuándo se puede plantar?','Todo el año: como la cultivamos en envase, se planta con el pan de raíces entero, sin cortar raíces. En verano hay que reforzar el riego los primeros meses. Si querés, la planta nuestro equipo, con garantía de prendimiento.']);
   if(s.g)q.push(e?['Is it available as a large tree?',`Yes. We grow it in our nursery in Lobos as a container-grown semi-specimen and specimen tree, ready to plant.${s.tz&&s.tz[1]?` ${tamTxt(s,1)}.`:''}`]:['¿Se consigue en tamaño grande?',`Sí. La cultivamos en nuestro vivero de Lobos como semiejemplar y ejemplar envasado, lista para plantar.${s.tz&&s.tz[1]?` ${tamTxt(s,1)}.`:''}`]);
   return q.length?`<section class="fx-card w6 fx-faq"><h2>${esc(t)}: ${e?'frequently asked questions':'preguntas frecuentes'}</h2>${q.map(x=>`<details><summary>${x[0]}</summary><p>${esc(x[1])}</p></details>`).join('')}</section>`:''}
+/* «Cómo lo producimos»: los tamaños en que cultivamos la especie (del maestro, sin precios) y cómo se cría en envase (lo mismo que dice la página de Ejemplares) */
+function prodHTML(s){const z=(window.TAMS||{})[s.n];if(!z||!z.length)return'';const e=lang==='en',nm=x=>String(x).replace('.',e?'.':','),m=x=>nm(Math.round(x/10)/10),
+  med=r=>{const[,,k,a,b]=r;if(!k||!a)return'';const ab=b&&b!==a;
+    return k==='c'?(e?`${a}${ab?'–'+b:''} cm girth`:`${a}${ab?'–'+b:''} cm de tronco`):k==='h'?(e?`${m(a)}${ab?'–'+m(b):''} m tall`:`${m(a)}${ab?'–'+m(b):''} m de altura`):(e?`${a<100?a+' cm':m(a)+' m'} clear trunk`:`${a<100?a+' cm':m(a)+' m'} de estípite`)},
+  NOM=e?['In containers','Standard','Semi-specimen','Specimen','Extra-large specimen']:['En envase','Estándar','Semiejemplar','Ejemplar','Súper ejemplar'],gr=[];
+  for(const r of z){const t=r[1]?NOM[r[0]]:(e?'Root-balled':'En terrón'),x=[r[1]?nm(r[1])+' L':'',med(r)].filter(Boolean).join(' · ');if(!x)continue;
+    let g=gr.find(y=>y[0]===t);if(!g)gr.push(g=[t,[]]);g[1].includes(x)||g[1].push(x)}
+  if(!gr.length)return'';const env=z.some(r=>r[1]);
+  return`<section class="fx-card w6 fx-prod"><h2>${e?'How we grow it':'Cómo lo producimos'}</h2><div class="fx-prod-in">${env?`<ol class="fx-pasos">
+   <li>${e?'Grown in a nursery container, with organic substrate and watering adjusted to each species.':'Se cría en maceta de cultivo, con sustrato orgánico y riego ajustado a cada especie.'}</li>
+   <li>${e?'Its whole root system forms inside the container: it travels and is planted with all its roots, at any time of year.':'Todo su sistema de raíces se forma adentro del envase: viaja y se planta con las raíces completas, en cualquier época del año.'}</li>
+   <li>${e?'With preventive treatments certified by SENASA.':'Con tratamientos preventivos certificados por SENASA.'}</li></ol>`:''}
+   <div class="fx-tams"><h3>${e?'Sizes we grow':'Tamaños que cultivamos'}</h3>${gr.map(([t,l])=>`<div class="fx-tam"><span>${t}</span><div>${l.map(x=>`<b>${x}</b>`).join('')}</div></div>`).join('')}
+   <small>${e?`Reference sizes${z.some(r=>r[2]==='c')?' (trunks are measured by girth)':''}. Availability of each size is confirmed in the quote.`:`Medidas de referencia${z.some(r=>r[2]==='c')?' (el tronco se mide por su circunferencia)':''}. La disponibilidad de cada tamaño se confirma en el presupuesto.`}${env?` <a href="#/ejemplares">${e?'How we grow our specimen trees':'Cómo producimos los ejemplares'} →</a>`:''}</small></div></div></section>`}
 /* especies relacionadas: primero las del mismo género y después las de la misma categoría que sirven para lo mismo
    (usos en común, vereda, follaje y altura parecida); a igual parecido, las que tienen ficha y foto */
 function relHTML(s){const g=s.sci.split(' ')[0],r=SP.filter(x=>x!==s&&x.sci.split(' ')[0]===g).slice(0,4),a=s.f||{},hm=f=>f&&f.h?(f.h[0]+f.h[1])/2:null;
@@ -332,7 +346,7 @@ function fichaHTML(f,s,t){const sil=f.h&&f.cp&&esArbol(f),ve=f.ve||'',us=f.us||[
   ${ve||us.length?`<section class="fx-card"><h2>Aptitud urbana y usos</h2>${ve?`<div class="facts"><div><span>Vereda</span><b><span class="vb ${vk}">${esc(ve)}</span></b></div></div>`:''}<div class="fx-usos">${us.map(u=>'<span>'+esc(u)+'</span>').join('')}</div></section>`:''}
   <section class="fx-card fx-solo-print"><h2>Presentación comercial</h2><div class="facts">${row('Formato',f.fm)}${row('Clases de tamaño',f.cl||tamTxt(s))}${row('Disponibilidad','Consultá con tu asesor')}</div></section>
   ${f.dl?`<section class="fx-card w6"><h2>Descripción</h2><p>${esc(f.dl)}</p></section>`:''}
-  ${faqHTML(f,s,t)}${relHTML(s)}
+  ${prodHTML(s)}${faqHTML(f,s,t)}${relHTML(s)}
   </div><p class="fx-note">${f.src==='v'?'Porte, rusticidad y usos según bibliografía de referencia europea; pueden variar en la región pampeana.':'Valores orientativos para la región pampeana.'} El desarrollo de cada planta depende del suelo, el clima y el manejo; ante la duda, consultá a nuestro equipo técnico.</p>`}
 /* nombre común que comparten varias especies («Salvia», «Fresno dorado»…): suma lo que no comparten sus nombres científicos («Fresno dorado multitronco»), así cada ficha tiene su propio título */
 function conVar(s,t){const nom=x=>x.f?.nc||x.com||x.sci,l=SP.filter(x=>nom(x)===t);if(l.length<2||nom(s)!==t)return t;

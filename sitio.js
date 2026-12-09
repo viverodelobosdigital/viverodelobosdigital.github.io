@@ -784,16 +784,28 @@ const POSTS=(CT.blog||window.POSTS||[]).filter(verNota),BCAT={noticias:'Noticia'
 const MESPT=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],bdate=f=>{if(!f)return'';const [y,m]=f.split('-'),n=MES[m-1];return L(n[0].toUpperCase()+n.slice(1),MESEN[m-1],MESPT[m-1])+' '+y};
 /* autor de las notas (confirmado por el vivero el 04/12/2026); una nota puede traer el suyo en p.autor / p.autor_en. Va solo en la nota, no en las tarjetas */
 const BAUTOR=p=>p.autor?L('Por ','By ','Por ')+L(p.autor,p.autor_en||p.autor,p.autor_pt||p.autor):L('Por el equipo técnico de Vivero de Lobos','By the Vivero de Lobos technical team','Pela equipe técnica do Vivero de Lobos');
-const bmeta=(p,k)=>`<div class="bl-meta">${k?`<span class="kicker">${BCAT[p.c]}</span>`:`<b>${BCAT[p.c]}</b>`}${p.f?`<span>${k?'':'· '}${bdate(p.f)}</span>`:''}${k?`<span>${p.f?'· ':''}${esc(BAUTOR(p))}</span>`:''}${p.borrador?'<em class="bl-draft">Borrador</em>':''}</div>`;
+/* minutos de lectura: unas 200 palabras por minuto */
+const bmin=p=>Math.max(1,Math.round((ntx(p).b||'').replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length/200));
+const bmeta=(p,k)=>`<div class="bl-meta">${k?`<span class="kicker">${BCAT[p.c]}</span>`:`<b>${BCAT[p.c]}</b>`}${p.f?`<span>${k?'':'· '}${bdate(p.f)}</span>`:''}${k?`<span>${p.f?'· ':''}${esc(BAUTOR(p))}</span><span>· ${bmin(p)} ${L('min de lectura','min read','min de leitura')}</span>${p.act&&p.act!==p.f?`<span>· ${L('Actualizada','Updated','Atualizada')}: ${bdate(p.act)}</span>`:''}`:''}${p.borrador?'<em class="bl-draft">Borrador</em>':''}</div>`;
 const bcard=(p,big)=>{const t=ntx(p);return `<a class="bl-card c-${p.c}${big?' big':''}" href="#/blog/${p.sl}"><div class="bl-cv"${p.img?` style="background-image:url('${IMG(p.img)}')"`:''}>${p.img?'':esc(L(p.k,p.ke||p.k,p.kp||p.k)||'')}</div>${bmeta(p)}<h2>${esc(t.t)}</h2><p>${esc(t.x)}</p><span class="bl-go">Leer nota →</span></a>`};
 function drawBlog(slug){bl.slug=slug||null;const p=slug&&POSTS.find(x=>x.sl===slug);$('#bl-list').hidden=!!p;$('#bl-post').hidden=!p;
   if(!p){$('#bl-grid').innerHTML=POSTS.filter(x=>bl.c==='all'||x.c===bl.c).map((x,i)=>bcard(x,!i&&bl.c==='all')).join('');$$('#bl-cats .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===bl.c));return}
   const t=ntx(p);seo(t.t+BR,t.x);
   $('#bl-head').innerHTML=bmeta(p,1)+`<h1>${esc(t.t)}</h1><p>${esc(t.x)}</p>`;
   $('#bl-cover').hidden=!p.img;$('#bl-cover').innerHTML=p.img?`<img src="${IMG(p.img)}" alt="${esc(t.t)}">`:'';$('#bl-body').innerHTML=t.b;
-  $$('#bl-body a[href^="#/blog/"]').forEach(a=>{const s=a.getAttribute('href').slice(7).split(/[?#/]/)[0];if(s&&!POSTS.some(x=>x.sl===s))a.replaceWith(...a.childNodes)});   /* enlace a una nota que no está publicada (borrador o borrada): queda como texto */
+  /* fotos del texto: la dirección vale desde cualquier página; los lugares para fotos que faltan solo se ven fuera del sitio publicado */
+  $$('#bl-body .bl-foto').forEach(f=>{const i=$('img',f);if(!i){if(PUB||window.VDL_VOLCADO)f.remove();return}const s=i.getAttribute('src')||'';if(!/^(\/|https?:)/.test(s))i.setAttribute('src',IMG(s));i.loading='lazy';i.decoding='async'});
+  /* índice: con cuatro subtítulos o más, después del recuadro «En pocas palabras» (o del primer párrafo) */
+  const hs=$$('#bl-body>h2');hs.forEach((h,i)=>h.id='s'+(i+1));
+  if(hs.length>3){const d=document.createElement('nav');d.className='bl-toc';d.setAttribute('aria-label',L('En esta nota','In this article','Neste artigo'));
+   d.innerHTML=`<b>${L('En esta nota','In this article','Neste artigo')}</b><ul>${hs.map(h=>`<li><a href="#/blog/${p.sl}" data-ir="${h.id}">${esc(h.textContent)}</a></li>`).join('')}</ul>`;
+   ($('#bl-body>.bl-clave')||$('#bl-body>p')||$('#bl-body').firstChild).after(d)}
+  const es=(p.esp||[]).map(x=>SP.find(s=>s.sl===x)).filter(Boolean);$('#bl-esp').hidden=!es.length;
+  $('#bl-esp').innerHTML=es.length?`<h2>${L('Especies de esta nota','Species in this article','Espécies deste artigo')}</h2><div class="fx-rel">${es.map(x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||CATS[x.c])}</span></a>`).join('')}</div>`:'';
+  $$('#bl-body a[href^="#/blog/"]').forEach(a=>{if(a.dataset.ir)return;const s=a.getAttribute('href').slice(7).split(/[?#/]/)[0];if(s&&!POSTS.some(x=>x.sl===s))a.replaceWith(...a.childNodes)});   /* enlace a una nota que no está publicada (borrador o borrada): queda como texto */
   $('#bl-falta').hidden=!p.borrador;$('#bl-falta').innerHTML=p.borrador?`<h4>Borrador</h4><p>Esta nota todavía no se publica. Datos que faltan para completarla:</p><ul>${(p.falta||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
   $('#bl-more').innerHTML=POSTS.filter(x=>x!==p).slice(0,3).map(x=>bcard(x)).join('')}
+$('#bl-body').addEventListener('click',e=>{const a=e.target.closest('[data-ir]');if(!a)return;e.preventDefault();const h=document.getElementById(a.dataset.ir);if(!h)return;h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});setTimeout(()=>{const t=h.getBoundingClientRect().top;if(t>innerHeight/2||t<-20)h.scrollIntoView()},900)});
 $('#bl-cats').onclick=e=>{const b=e.target.closest('.chip');if(b){bl.c=b.dataset.c;drawBlog()}};
 /* para el panel: vuelve a armar la lista de notas con lo que haya en CONTENIDO.blog y redibuja el blog si está a la vista */
 function redibujarBlog(){POSTS.length=0;POSTS.push(...(CT.blog||window.POSTS||[]).filter(verNota));const h=here().split('?')[0].split('/');

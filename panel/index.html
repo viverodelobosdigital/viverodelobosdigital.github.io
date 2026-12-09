@@ -149,6 +149,17 @@ aside .pie a{color:var(--crema)}
 .cuerpo .bl-note{background:var(--soft);border-radius:9px;padding:8px 11px}
 .cuerpo .bl-hint{color:var(--muted);font-size:12.5px}
 .cuerpo .bl-tbl{overflow:auto}
+.cuerpo h3{font-family:var(--display);font-weight:700;font-size:16px;line-height:1.25;margin-top:1em}
+.cuerpo .bl-clave{background:var(--soft);border-radius:9px;padding:8px 11px}
+.cuerpo .bl-fuentes{font-size:12.5px;color:var(--muted)}
+.cuerpo figure{border:1px solid var(--line);border-radius:9px;padding:8px;background:var(--bg)}
+.cuerpo figure img{display:block;max-width:100%;max-height:260px;border-radius:6px}
+.cuerpo figure:not(:has(img)){border:1.5px dashed var(--muted)}
+.cuerpo figure:not(:has(img))::before{content:'Foto pendiente: ' attr(data-pide);display:block;font-size:12.5px;font-weight:600;margin-bottom:6px}
+.cuerpo figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;padding:3px 6px;border-radius:6px;outline:0;min-height:1.6em}
+.cuerpo figcaption:focus{background:#fff;box-shadow:0 0 0 2px rgba(113,160,136,.3)}
+.cuerpo figcaption:empty::before{content:'Epígrafe de la foto';opacity:.6}
+.cuerpo .fig-b{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .marca-b{display:flex;gap:8px;align-items:center;font-size:14px}
 .cmp .marca-b input{width:auto}
 
@@ -545,25 +556,33 @@ function setNotas(l){if(igual(l,FAB.blog))delete cont.blog;else cont.blog=l;verB
 function cambiarNota(sl,fn){const l=JSON.parse(JSON.stringify(notas())),n=l.find(x=>x.sl===sl);if(!n)return;fn(n);setNotas(l)}
 const ponerEn=(x,e)=>{if(!e.t&&!e.x&&!e.b)delete x.en;else x.en=e};
 /* el texto de una nota: solo las etiquetas y los enlaces que el sitio usa en el blog (lo mismo que acepta el servidor) */
-const BLOQ=new Set(['p','h2','h3','ul','ol','li','b','strong','i','em','br','a','table','thead','tbody','tr','th','td','div']),CLASES=new Set(['bl-note','bl-hint','bl-tbl','g']),ENLACE=/^(https?:\/\/|mailto:|tel:|#\/)[^"<>\s]*$/;
+const BLOQ=new Set(['p','h2','h3','ul','ol','li','b','strong','i','em','br','a','table','thead','tbody','tr','th','td','div','figure','figcaption','img']),CLASES=new Set(['bl-note','bl-hint','bl-tbl','bl-clave','bl-fuentes','bl-foto','g']),FOTO_TX=/^\/?img\/(especies\/)?[\w.\-]+\.(webp|jpg|jpeg|png)$/i,ENLACE=/^(https?:\/\/|mailto:|tel:|#\/)[^"<>\s]*$/;
 function sanear(raiz){const d=raiz.cloneNode(true);
-  $$('script,style,iframe,object,embed,link,meta,img,svg,form,input,button,textarea,select',d).forEach(n=>n.remove());
+  $$('script,style,iframe,object,embed,link,meta,svg,form,input,button,textarea,select',d).forEach(n=>n.remove());
+  $$('img',d).forEach(n=>{const f=n.parentElement&&n.parentElement.closest('figure.bl-foto'),u=n.getAttribute('src')||'';if(!f||!FOTO_TX.test(u)||$$('img',f).length>1&&$('img',f)!==n)n.remove();else n.setAttribute('src',u.replace(/^\//,''))});
+  $$('figure',d).forEach(n=>{if(!n.classList.contains('bl-foto'))n.replaceWith(...n.childNodes)});
+  $$('figcaption',d).forEach(n=>{if(!n.parentElement||n.parentElement.tagName!=='FIGURE')n.replaceWith(...n.childNodes)});
   $$('*',d).forEach(n=>{const t=n.tagName.toLowerCase();
-    if(t==='div'&&!n.classList.contains('bl-tbl')){const q=document.createElement(n.querySelector('p,h2,h3,ul,ol,table,div')?'section':'p');q.append(...n.childNodes);n.replaceWith(q);if(q.tagName==='SECTION')q.replaceWith(...q.childNodes);return}
+    if(t==='div'&&!n.classList.contains('bl-tbl')&&!n.classList.contains('bl-clave')){const q=document.createElement(n.querySelector('p,h2,h3,ul,ol,table,div')?'section':'p');q.append(...n.childNodes);n.replaceWith(q);if(q.tagName==='SECTION')q.replaceWith(...q.childNodes);return}
     if(!BLOQ.has(t)||(t==='a'&&!ENLACE.test(n.getAttribute('href')||''))){n.replaceWith(...n.childNodes);return}
-    [...n.attributes].forEach(a=>{const ok=(a.name==='class'&&CLASES.has(a.value))||(t==='a'&&a.name==='href')||((t==='td'||t==='th')&&/^(col|row)span$/.test(a.name)&&/^\d{1,2}$/.test(a.value));if(!ok)n.removeAttribute(a.name)})});
-  let p=null;[...d.childNodes].forEach(n=>{if(n.nodeType===1&&/^(P|H2|H3|UL|OL|TABLE|DIV)$/.test(n.tagName)){p=null;return}
+    [...n.attributes].forEach(a=>{const ok=(a.name==='class'&&CLASES.has(a.value))||(t==='a'&&a.name==='href')||(t==='figure'&&a.name==='data-pide'&&!/[<>"]/.test(a.value))||(t==='img'&&(a.name==='src'||a.name==='alt'))||((t==='td'||t==='th')&&/^(col|row)span$/.test(a.name)&&/^\d{1,2}$/.test(a.value));if(!ok)n.removeAttribute(a.name)})});
+  let p=null;[...d.childNodes].forEach(n=>{if(n.nodeType===1&&/^(P|H2|H3|UL|OL|TABLE|DIV|FIGURE)$/.test(n.tagName)){p=null;return}
     if(n.nodeType!==1&&n.nodeType!==3){n.remove();return}
     if(!p){if(n.nodeType===3&&!n.nodeValue.trim()){n.remove();return}p=document.createElement('p');n.before(p)}p.append(n)});
   $$('p,h2,h3,li,ul,ol',d).forEach(n=>{if(!n.textContent.trim())n.remove()});
   return sinNbsp(d.innerHTML).trim()}
 const sanearHTML=h=>sanear(new DOMParser().parseFromString('<body>'+(h||''),'text/html').body);
+/* el texto de la nota para editarlo: cada foto es un bloque fijo con su epígrafe editable y botones (sanear() los saca al guardar) */
+const FIGB=f=>`<span class="fig-b" contenteditable="false"><button type="button" class="mini" data-fig="elegir">${$('img',f)?'Cambiar foto':'Elegir o subir la foto'}</button>${$('img',f)?'<button type="button" class="mini" data-fig="quitar">Quitar la foto</button>':''}<button type="button" class="mini" data-fig="borrar">Sacar este lugar</button></span>`;
+function armarFig(f){f.setAttribute('contenteditable','false');const i=$('img',f);if(i)i.setAttribute('src','/'+i.getAttribute('src').replace(/^\//,''));
+  let c=$('figcaption',f);if(!c){c=document.createElement('figcaption');f.append(c)}c.setAttribute('contenteditable','true');$('.fig-b',f)?.remove();c.insertAdjacentHTML('afterend',FIGB(f))}
+function vistaCuerpo(h){const d=new DOMParser().parseFromString('<body>'+sanearHTML(h),'text/html').body;$$('figure.bl-foto',d).forEach(armarFig);return d.innerHTML}
 function editorNota(n){const en=n.en||{t:'',x:'',b:''},fab=(FAB.blog||[]).find(x=>x.sl===n.sl),cam=fab&&!igual(n,fab);
-  const herr=`<div class="herr">${[['h2','Subtítulo'],['p','Texto'],['ul','Lista'],['ol','Lista numerada'],['b','Negrita'],['a','Enlace'],['nota','Destacado']].map(h=>`<button type="button" data-h="${h[0]}">${h[1]}</button>`).join('')}</div>`;
+  const herr=`<div class="herr">${[['h2','Subtítulo'],['p','Texto'],['ul','Lista'],['ol','Lista numerada'],['b','Negrita'],['a','Enlace'],['nota','Destacado'],['foto','Foto']].map(h=>`<button type="button" data-h="${h[0]}">${h[1]}</button>`).join('')}</div>`;
   return `<button class="mini" data-nota-volver>‹ Todas las notas</button><p class="sub" style="margin-top:8px">viverodelobos.com › blog › ${esc(n.sl)}</p>
    <div class="cmp"><header><span>Título</span></header><input data-nv="t" value="${esc(n.es.t)}" aria-label="Título"></div>
    <div class="cmp"><div class="rot"><span>Resumen: se ve en el listado y en Google</span>${cuenta(n.es.x.length,160)}</div><textarea data-nv="x" rows="3" aria-label="Resumen">${esc(n.es.x)}</textarea></div>
-   <div class="cmp"><header><span>Texto de la nota</span></header>${herr}<div class="ed cuerpo" contenteditable data-nb="es" aria-label="Texto de la nota">${sanearHTML(n.es.b)}</div></div>
+   <div class="cmp"><header><span>Texto de la nota</span></header>${herr}<div class="ed cuerpo" contenteditable data-nb="es" aria-label="Texto de la nota">${vistaCuerpo(n.es.b)}</div></div>
    <h2 class="sec">Datos de la nota</h2>
    <div class="cmp"><header><span>Tipo</span></header><select data-nd="c" aria-label="Tipo">${Object.entries(TIPON).map(([k,v])=>`<option value="${k}"${n.c===k?' selected':''}>${v}</option>`).join('')}</select></div>
    <div class="cmp"><header><span>Fecha: mes y año</span></header><input type="month" data-nd="f" value="${esc(n.f||'')}" aria-label="Fecha"></div>
@@ -574,7 +593,7 @@ function editorNota(n){const en=n.en||{t:'',x:'',b:''},fab=(FAB.blog||[]).find(x
    <h2 class="sec">En inglés</h2><p class="sub">Si el título o el texto en inglés quedan vacíos, la nota se lee en español también en la versión en inglés.</p>
    <div class="cmp"><header><span>Título</span></header><input data-ne="t" value="${esc(en.t)}" aria-label="Título en inglés"></div>
    <div class="cmp"><header><span>Resumen</span></header><textarea data-ne="x" rows="3" aria-label="Resumen en inglés">${esc(en.x)}</textarea></div>
-   <div class="cmp"><header><span>Texto de la nota</span></header>${herr}<div class="ed cuerpo" contenteditable data-nb="en" aria-label="Texto de la nota en inglés">${sanearHTML(en.b)}</div></div>
+   <div class="cmp"><header><span>Texto de la nota</span></header>${herr}<div class="ed cuerpo" contenteditable data-nb="en" aria-label="Texto de la nota en inglés">${vistaCuerpo(en.b)}</div></div>
    <div class="cmp"><header><span>Palabra de portada</span></header><input data-nd="ke" value="${esc(n.ke||'')}" aria-label="Palabra de portada en inglés"></div>
    <p class="fila" style="margin-top:18px">${cam?'<button class="mini" data-nota-rest>Volver a la nota original</button>':''}<button class="mini" data-nota-q>Eliminar la nota</button></p>`}
 function cambioNota(t){const n=notaS();if(!n)return;const c=t.closest('.cmp'),sl=n.sl,k=t.dataset.nv||t.dataset.ne||t.dataset.nd;
@@ -608,6 +627,8 @@ function herramienta(b){const ed=$('.cuerpo',b.closest('.cmp')),s=getSelection()
   if(h==='h2'||h==='p'){if(li&&ed.contains(li))lista(ed,li.parentElement.tagName.toLowerCase());return h==='h2'?cmd('formatBlock','h2'):cmd('formatBlock','p')}
   if(h==='ul'||h==='ol')return lista(ed,h);
   if(h==='b')return cmd('bold');
+  if(h==='foto'){let q=(a.nodeType===1?a:a.parentElement);while(q&&q.parentElement!==ed)q=q.parentElement;if(!q)return aviso('Hacé clic en el renglón debajo del que va la foto.');
+    const n=notaS();return elegirFoto(src=>{const f=document.createElement('figure');f.className='bl-foto';f.innerHTML=`<img src="${esc(src)}" alt="${esc(n?n.es.t:'')}"><figcaption></figcaption>`;q.after(f);armarFig(f);cambioCuerpo(ed);$('figcaption',f).focus()},{max:1600,nombre:n?n.es.t:''})}
   if(h==='nota'){const a=s.anchorNode,q=(a.nodeType===1?a:a.parentElement).closest('p');if(!q||!ed.contains(q))return aviso('El destacado se aplica a un párrafo de texto.');
     q.classList.toggle('bl-note');if(!q.className)q.removeAttribute('class');return cambioCuerpo(ed)}
   if(s.isCollapsed)return aviso('Primero seleccioná las palabras que van a ser el enlace.');
@@ -694,6 +715,10 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let b;
   if(c('[data-nota-q]'))return quitarNota();
   if(c('[data-nota-rest]')){const f=FAB.blog.find(x=>x.sl===notaSel);if(f)cambiarNota(notaSel,x=>{Object.keys(x).forEach(k=>delete x[k]);Object.assign(x,JSON.parse(JSON.stringify(f)))});return pintar()}
   if(b=c('[data-h]'))return herramienta(b);
+  if(b=c('[data-fig]')){const f=b.closest('figure'),ed=b.closest('.cuerpo'),n=notaS();if(!f||!ed)return;const k=b.dataset.fig;
+    if(k==='borrar'){f.remove();return cambioCuerpo(ed)}
+    if(k==='quitar'){$('img',f)?.remove();armarFig(f);return cambioCuerpo(ed)}
+    return elegirFoto(src=>{let i=$('img',f);if(!i){i=document.createElement('img');i.alt=($('figcaption',f).textContent.trim()||(n?n.es.t:'')).slice(0,250);f.prepend(i)}i.setAttribute('src',src);armarFig(f);cambioCuerpo(ed)},{max:1600,nombre:n?n.es.t:''})}
   if(c('[data-np]')){const n=notaS();return n&&elegirFoto(src=>{cambiarNota(n.sl,x=>{x.img=src});pintar()},{max:1600,nombre:n.es.t})}
   if(c('[data-npq]')){const n=notaS();if(n){cambiarNota(n.sl,x=>{delete x.img;if(!x.k)x.k='Nota'});pintar()}return}
   if(b=c('.persona [data-pf]')){const i=+b.closest('.persona').dataset.i;return elegirFoto(src=>{const l=equipo().map(x=>({...x}));l[i].f=src;setEquipo(l);pintar()},{w:600,h:600})}
@@ -721,7 +746,7 @@ document.addEventListener('input',e=>{const t=e.target;let c;
   if(c=t.closest('.cmp[data-ecom]'))return cambioCom(c);
   if(c=t.closest('.cmp[data-c]'))return cambioCat(c);
   if(t.matches('[data-nv],[data-ne],[data-nd]'))return cambioNota(t);
-  if(t.matches('[data-nb]'))return cambioCuerpo(t);
+  if(t.closest('[data-nb]'))return cambioCuerpo(t.closest('[data-nb]'));
   c=t.closest('.cmp[data-k]');
   if(!c){if(t.matches('[data-dh]'))cambioHora(t);else if(c=t.closest('.cmp[data-d]'))cambioDato(c);else if(c=t.closest('.cmp[data-g]'))cambioSeo(c);return}
   if(t.matches('[data-es],[data-en]'))cambioTexto(c);else if(t.matches('[data-alt]'))cambioFoto(c,{alt:t.value});else if(t.matches('[data-alt-en]'))cambioFoto(c,{alt_en:t.value})});

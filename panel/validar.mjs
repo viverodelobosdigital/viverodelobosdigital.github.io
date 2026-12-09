@@ -56,7 +56,8 @@ function validarEspecie(n, v) {
   return o;
 }
 // blog: el cuerpo de una nota es HTML, pero solo con las etiquetas que el sitio usa en las notas y enlaces comunes
-const ETQ = /^<\/(p|h2|h3|ul|ol|li|b|strong|i|em|a|table|thead|tbody|tr|th|td|div)>$|^<(p|h2|h3|ul|ol|li|b|strong|i|em|br|a|table|thead|tbody|tr|th|td|div)((?:\s+(?:class="(?:bl-note|bl-hint|bl-tbl|g)"|colspan="\d{1,2}"|rowspan="\d{1,2}"|target="_blank"|rel="[a-z ]*"|href="(?:https:\/\/|http:\/\/|mailto:|tel:|#\/)[^"<>\s]*"))*)\s*\/?>$/;
+// fotos dentro del texto: <figure class="bl-foto"> con <img src="img/…" alt="…"> y <figcaption>; sin img es un lugar para una foto que falta (data-pide dice cuál)
+const ETQ = /^<\/(p|h2|h3|ul|ol|li|b|strong|i|em|a|table|thead|tbody|tr|th|td|div|figure|figcaption)>$|^<(p|h2|h3|ul|ol|li|b|strong|i|em|br|a|table|thead|tbody|tr|th|td|div|figure|figcaption|img)((?:\s+(?:class="(?:bl-note|bl-hint|bl-tbl|bl-clave|bl-fuentes|bl-foto|g)"|data-pide="[^"<>]{1,500}"|alt="[^"<>]{0,300}"|src="img\/(?:especies\/)?[\w.\-]+\.(?:webp|jpg|jpeg|png)"|colspan="\d{1,2}"|rowspan="\d{1,2}"|target="_blank"|rel="[a-z ]*"|href="(?:https:\/\/|http:\/\/|mailto:|tel:|#\/)[^"<>\s]*"))*)\s*\/?>$/;
 const CUERPO = v => typeof v === 'string' && v.length <= 80000 && (v.match(/<[^>]*>/g) || []).every(t => ETQ.test(t)) && !/[<>]/.test(v.replace(/<[^>]*>/g, ''));
 function validarNota(n, usadas) {
   const mal = t => { throw new Error('Nota del blog: ' + t); };
@@ -67,15 +68,18 @@ function validarNota(n, usadas) {
   if (!['noticias', 'guias', 'tutoriales'].includes(n.c)) mal('falta el tipo en ' + n.sl);
   const o = { sl: n.sl, c: n.c };
   if (n.f != null) { if (typeof n.f !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(n.f)) mal('fecha no válida en ' + n.sl); o.f = n.f; }
-  for (const k of ['k', 'ke']) if (n[k] != null) { if (!TXT(n[k], 30)) mal('palabra de portada no válida en ' + n.sl); o[k] = n[k]; }
+  for (const k of ['k', 'ke', 'kp']) if (n[k] != null) { if (!TXT(n[k], 30)) mal('palabra de portada no válida en ' + n.sl); o[k] = n[k]; }
   if (n.img != null) { if (!FOTO_E(n.img)) mal('falta la foto de portada de ' + n.sl); o.img = n.img; }
   if (!o.img && !o.k) mal('a ' + n.sl + ' le falta la foto o la palabra de portada');
+  if (n.act != null) { if (typeof n.act !== 'string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(n.act)) mal('fecha de actualización no válida en ' + n.sl); o.act = n.act; }
+  if (n.esp != null) { if (!Array.isArray(n.esp) || n.esp.length > 12 || !n.esp.every(x => typeof x === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(x) && x.length <= 80)) mal('lista de especies no válida en ' + n.sl); if (n.esp.length) o.esp = n.esp; }
   if (n.borrador) o.borrador = true;
   if (n.falta != null) { if (!Array.isArray(n.falta) || n.falta.length > 40 || !n.falta.every(x => TXT(x, 300))) mal('lista de pendientes no válida en ' + n.sl); if (n.falta.length) o.falta = n.falta; }
-  for (const l of ['es', 'en']) if (n[l] != null) {
+  for (const l of ['es', 'en', 'pt']) if (n[l] != null) {
     const t = n[l];
     if (!t || typeof t !== 'object' || !(l === 'es' ? TXT(t.t, 200) : CORTO(t.t, 200)) || !CORTO(t.x, 400) || !CUERPO(t.b)) mal('el texto de ' + n.sl + ' tiene algo que el sitio no admite');
     if (l === 'es' && !o.borrador && (!t.x.trim() || !t.b.trim())) mal('a ' + n.sl + ' le falta el resumen o el texto; dejala como borrador hasta completarla');
+    if (!(t.b.match(/src="[^"]*"/g) || []).every(m => FOTO_E(m.slice(5, -1)))) mal('una foto del texto de ' + n.sl + ' no está en el sitio');
     o[l] = { t: t.t, x: t.x, b: t.b };
   }
   if (!o.es) mal('a ' + n.sl + ' le falta el texto en español');

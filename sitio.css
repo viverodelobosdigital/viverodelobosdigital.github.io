@@ -55,7 +55,7 @@ h1,h2,h3,.cli-n,.menu a,.card .big,.year,.word,.info b{font-stretch:84%}
 .lang{--lh:42px;position:fixed;top:14px;right:14px;z-index:51;display:flex;gap:2px;padding:8px;border-radius:99px;background:color-mix(in srgb,#1F3F27 86%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);color:#F5EFE4;box-shadow:0 14px 40px -14px rgba(0,0,0,.55);font-size:12.5px;letter-spacing:.04em} /* fijo arriba a la derecha, aparte de la barra */
 /* cambio de idioma: el verde del botón cubre la pantalla con un saludo y en la página nueva vuelve a entrar en el botón */
 #lx,html.lx::after{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;color:#F5EFE4;background:radial-gradient(120% 90% at 50% 42%,#2B5034 0%,#1F3F27 52%,#16301D 100%)}
-html.lx::after{content:attr(data-lx);font:700 clamp(64px,12vw,168px)/1 Rawengulk,"Instrument Sans",sans-serif;letter-spacing:-.015em}
+html.lx::after{pointer-events:none;content:attr(data-lx);font:700 clamp(64px,12vw,168px)/1 Rawengulk,"Instrument Sans",sans-serif;letter-spacing:-.015em}
 #lx{pointer-events:none}
 #lx.solo svg,#lx.solo .lx-s{display:none} /* al llegar a la página nueva queda solo el saludo, igual que la capa de la cabecera */
 #lx .lx-c{position:relative;display:grid;place-items:center}

@@ -612,7 +612,7 @@ const GUIPT={
  mag:{t:'Magnólias: <span class="it">qual escolher</span>',p:'A magnólia de folhas perenes e a de flor lilás na primavera, comparadas dado a dado.',
   seo:['Magnólias: diferenças e qual escolher | Vivero de Lobos','Magnolia grandiflora e Magnolia liliflora comparadas: folhagem, floração, tamanho e geadas.']}};
 /* un dato de la guía en el idioma actual (gx) */
-const gx=(k,c,i)=>{const P=lang==='pt'&&GUIPT[k]&&GUIPT[k][c];if(P!=null&&P!==false)return i==null?P:P[i];const v=GUI[k][c];if(!v)return v;const x=v[lang==='en'?1:0];return i==null?x:x[i]};
+const gx=(k,c,i)=>{const P=lang==='pt'&&GUIPT[k]&&GUIPT[k][c];if(P!=null&&P!==false)return i==null?P:P[i];const v=GUI[k][c],e=lang==='en'?1:0;if(!v)return v;return c==='grn'?v[i][e]:v[e]};
 /* mínima que soporta (número de f.tm, «−34 ºC» → -34) */
 function tmin(s){const m=(s.f&&s.f.tm||'').replace('−','-').match(/-?\d+/);return m?+m[0]:99}
 /* comparación de especies (guías con cmp): tabla dato por dato + las diferencias que salen de los datos */
@@ -1048,23 +1048,23 @@ $$('.yt').forEach(y=>{const a=$('.yt-play',y),c=navigator.connection||{},O='http
  const LXW={es:['Hola','Español'],en:['Hello','English'],pt:['Olá','Português']},LXR=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,
   lxCapa=l=>{const o=document.createElement('div'),w=LXW[l]||LXW.es;o.id='lx';o.setAttribute('aria-hidden','true');o.innerHTML=`<div class="lx-c"><svg viewBox="0 0 40 40"><path d="M8 34C8 19 17 8 34 6 33 22 23 33 8 34Z"/><path d="M8 34 24 17"/></svg><b class="lx-w" data-t="${w[0]}"></b><span class="lx-s" data-t="${w[1]}"></span></div>`;document.body.append(o);return o},
   lxCirc=(el,rad)=>{const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:0,width:0,height:0},x=r.left+r.width/2,y=r.top+r.height/2,m=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+20;return[`circle(0px at ${x}px ${y}px)`,`circle(${m}px at ${x}px ${y}px)`]},
-  lxSalir=(a,l,listo)=>{$('#lx')?.remove();const o=lxCapa(l),c=o.querySelector('.lx-c'),h=o.querySelectorAll('path');
-   if(LXR()){o.animate({opacity:[0,1]},{duration:200,fill:'both'});setTimeout(listo,220);return}
+  lxSalir=(a,l,listo)=>{clearTimeout(lxSalir.t);$('#lx')?.remove();const o=lxCapa(l),c=o.querySelector('.lx-c'),h=o.querySelectorAll('path');
+   if(LXR()){o.animate({opacity:[0,1]},{duration:200,fill:'both'});lxSalir.t=setTimeout(listo,220);return}
    o.animate({clipPath:lxCirc(a)},{duration:680,easing:'cubic-bezier(.7,0,.25,1)',fill:'both'});
    c.animate([{opacity:0,transform:'translateY(22px) scale(.96)',filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:560,delay:280,easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'});
    h.forEach((p,i)=>{const n=p.getTotalLength();p.style.strokeDasharray=n;p.animate({strokeDashoffset:[n,0]},{duration:700,delay:380+i*160,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'})});
-   setTimeout(listo,920)},
-  lxEntrar=o=>{const c=o.querySelector('.lx-c'),m=$('main:not([hidden])'),fin=()=>o.remove();document.documentElement.classList.remove('lx');
+   lxSalir.t=setTimeout(listo,920)},
+  lxEntrar=o=>{const c=o.querySelector('.lx-c'),m=$('main:not([hidden])'),fin=()=>o.remove();setTimeout(fin,2500);document.documentElement.classList.remove('lx');
    if(LXR()){o.animate({opacity:[1,0]},{duration:220,fill:'both'}).onfinish=fin;return}
    c.animate([{opacity:1,transform:'none',filter:'blur(0)'},{opacity:0,transform:'translateY(-16px) scale(1.02)',filter:'blur(6px)'}],{duration:380,delay:160,easing:'cubic-bezier(.4,0,.6,1)',fill:'both'});
    o.animate({clipPath:lxCirc($('#lang a.on')).reverse()},{duration:760,delay:330,easing:'cubic-bezier(.7,0,.25,1)',fill:'both'}).onfinish=fin;
    m&&m.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:800,delay:430,easing:'cubic-bezier(.2,.7,.2,1)'})};
  /* ES / EN / PT son enlaces reales a la misma página en el otro idioma (el href lo pone seo() en cada página); en el prototipo cambian el idioma sin recargar */
  $('#lang').onclick=e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.l===lang){e.preventDefault();return}if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();const l=a.dataset.l;
-  if(!PUB){lxSalir(a,l,()=>{setLang(l);requestAnimationFrame(()=>lxEntrar($('#lx')))});return}
+  if(!PUB){lxSalir(a,l,()=>{setLang(l);setTimeout(()=>lxEntrar($('#lx')),30)});return}
   try{sessionStorage.setItem('vdl-lx',JSON.stringify({w:LXW[l][0],l,t:Date.now()}))}catch(_){}lxSalir(a,l,()=>location.assign(a.href))};
  /* volver con «atrás» a una página guardada en memoria: sacar la capa verde */
  addEventListener('pageshow',e=>{if(e.persisted){$('#lx')?.remove();document.documentElement.classList.remove('lx')}});
  setLang(PUB?lang:new URLSearchParams(location.search).get('lang')||store.get('vdl-lang','es'));
  /* llegada después de cambiar de idioma: la cabecera ya puso la capa verde (html.lx) antes de dibujar la página */
- if(document.documentElement.classList.contains('lx')){try{sessionStorage.removeItem('vdl-lx')}catch(_){}const o=lxCapa(lang);o.classList.add('solo');requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>lxEntrar(o),140)))}}
+ if(document.documentElement.classList.contains('lx')){try{sessionStorage.removeItem('vdl-lx')}catch(_){}const o=lxCapa(lang);o.classList.add('solo');setTimeout(()=>lxEntrar(o),180)}}

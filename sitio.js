@@ -53,7 +53,74 @@ const GUI={
   grn:[['De hoja perenne','Evergreen'],['De hoja caduca','Deciduous'],['Otros','Others']],
   t:['<span class="it">Árboles de</span> <span class="nb">crecimiento rápido</span>','Fast-growing <span class="it">trees</span>'],
   p:['Árboles y coníferas que en pocos años dan sombra, forman cortinas o cubren un espacio. Plantados como ejemplar envasado, el efecto es inmediato.','Trees and conifers that give shade, form windbreaks or fill a space within a few years. Planted as container-grown specimens, the effect is immediate.'],
-  seo:[['Árboles de crecimiento rápido | Vivero de Lobos','{n} árboles y coníferas de crecimiento rápido, de hoja perenne y caduca, para sombra, cortinas y cercos. Cada uno con su ficha técnica.'],['Fast-growing trees | Vivero de Lobos','{n} fast-growing trees and conifers, evergreen and deciduous, for shade, windbreaks and screens. Each with its plant profile.']]}};
+  seo:[['Árboles de crecimiento rápido | Vivero de Lobos','{n} árboles y coníferas de crecimiento rápido, de hoja perenne y caduca, para sombra, cortinas y cercos. Cada uno con su ficha técnica.'],['Fast-growing trees | Vivero de Lobos','{n} fast-growing trees and conifers, evergreen and deciduous, for shade, windbreaks and screens. Each with its plant profile.']]},
+ /* guías por zona o por condición (09/12/2026): salen de los datos de cada ficha; los grupos ordenan de lo más a lo menos tolerante */
+ cos:{sl:['plantas-para-la-costa','coastal-plants'],ok:s=>/^(Alta|Media)$/.test(s.f.sa||''),gr:s=>s.f.sa==='Alta'?0:1,
+  grn:[['Toleran salinidad alta: primera línea frente al mar','High salt tolerance: front line by the sea'],['Toleran salinidad media: más atrás o al reparo','Medium salt tolerance: further back or sheltered']],
+  t:['<span class="it">Plantas para</span> <span class="nb">la costa</span>','Plants for <span class="it">the coast</span>'],
+  p:['Especies que toleran la salinidad del suelo y del aire de mar, para la Costa Atlántica y otras zonas de suelos salinos.','Species that tolerate salty soils and sea air, for the Atlantic coast and other areas with saline soils.'],
+  nota:['Cerca del mar, el viento es tan exigente como la sal: conviene plantar primero una cortina rompeviento y proteger las plantas jóvenes.','Near the sea, wind is as demanding as salt: plant a windbreak first and protect young plants.'],
+  seo:[['Plantas para la costa y suelos salinos | Vivero de Lobos','{n} árboles, arbustos y plantas que toleran la salinidad, para la Costa Atlántica y suelos salinos. Cada una con su ficha técnica.'],['Coastal and salt-tolerant plants | Vivero de Lobos','{n} salt-tolerant trees, shrubs and plants for the Atlantic coast and saline soils. Each with its plant profile.']]},
+ inu:{sl:['plantas-para-suelos-inundables','plants-for-wet-soils'],ok:s=>/encharc|húmedo/i.test(s.f.hs||''),gr:s=>/encharc/i.test(s.f.hs)?0:1,
+  grn:[['Toleran el encharcamiento','Tolerate waterlogging'],['Para suelos húmedos, sin agua estancada','For damp soils without standing water']],
+  t:['<span class="it">Plantas para</span> <span class="nb">suelos inundables</span>','Plants for <span class="it">wet soils</span>'],
+  p:['Especies para bajos, suelos que se encharcan después de las lluvias y bordes de lagunas y arroyos.','Species for low-lying ground, soils that waterlog after rain, and the edges of ponds and streams.'],
+  seo:[['Árboles y plantas para suelos inundables | Vivero de Lobos','{n} especies para bajos y suelos que se encharcan: sauces, cipreses calvos, robles de los pantanos y más, cada una con su ficha técnica.'],['Trees and plants for wet soils | Vivero de Lobos','{n} species for low-lying, waterlogged soils: willows, bald cypress, pin oak and more, each with its plant profile.']]},
+ fri:{sl:['plantas-para-zonas-frias','cold-hardy-plants'],ok:s=>s.f.he==='Alta'&&tmin(s)<=-15,gr:s=>tmin(s)<=-20?0:1,
+  grn:[['Soportan menos de −20 ºC','Withstand below −20 ºC'],['Soportan entre −15 y −20 ºC','Withstand −15 to −20 ºC']],
+  t:['<span class="it">Plantas para</span> <span class="nb">zonas frías</span>','Plants for <span class="it">cold climates</span>'],
+  p:['Especies de alta resistencia a las heladas, para la Patagonia, la cordillera, las sierras y otras zonas de inviernos duros.','Highly frost-hardy species for Patagonia, the Andes, the hills and other areas with harsh winters.'],
+  nota:['Las temperaturas son las mínimas que soporta la planta adulta y bien enraizada; el primer invierno conviene proteger las recién plantadas.','Temperatures are the minimum a mature, well-rooted plant withstands; protect newly planted ones during their first winter.'],
+  seo:[['Plantas resistentes a las heladas para zonas frías | Vivero de Lobos','{n} árboles, coníferas y arbustos que soportan heladas fuertes, para la Patagonia, la cordillera y las sierras. Cada uno con su ficha técnica.'],['Frost-hardy plants for cold climates | Vivero de Lobos','{n} trees, conifers and shrubs that withstand hard frosts, for Patagonia, the Andes and the hills. Each with its plant profile.']]},
+ sec:{sl:['plantas-para-zonas-secas','drought-tolerant-plants'],ok:s=>s.f.ri==='Bajo'&&/^Seco/.test(s.f.hs||''),gr:s=>s.c,
+  t:['<span class="it">Plantas para</span> <span class="nb">zonas secas</span>','Plants for <span class="it">dry climates</span>'],
+  p:['Especies de riego bajo que toleran suelos secos: para Cuyo, el noroeste, el oeste pampeano y jardines de poco mantenimiento.','Low-water species that tolerate dry soils: for Cuyo, the northwest, the western pampas and low-maintenance gardens.'],
+  nota:['Hasta que enraízan, todas necesitan riego regular; después se arreglan con poca agua.','Until they take root, all of them need regular watering; after that they get by with little water.'],
+  seo:[['Plantas para zonas secas y poco riego | Vivero de Lobos','{n} árboles, arbustos y plantas de riego bajo que toleran suelos secos, para Cuyo, el noroeste y jardines de poco mantenimiento.'],['Drought-tolerant plants | Vivero de Lobos','{n} low-water trees, shrubs and plants that tolerate dry soils, for dry climates and low-maintenance gardens.']]},
+ som:{sl:['arboles-de-sombra','shade-trees'],ok:s=>s.c===0&&!!s.f.cp&&s.f.cp[1]>=8&&!!s.f.h&&s.f.h[1]>=8,gr:s=>s.f.fo==='Caducifolio'?0:s.f.fo==='Perenne'?1:2,
+  grn:[['De hoja caduca: sombra en verano y sol en invierno','Deciduous: shade in summer, sun in winter'],['De hoja perenne: sombra todo el año','Evergreen: shade all year round'],['Semiperennes','Semi-evergreen']],
+  t:['<span class="it">Árboles</span> <span class="nb">de sombra</span>','Shade <span class="it">trees</span>'],
+  p:['Árboles de copa amplia, de 8 m o más de diámetro, para dar sombra en parques, jardines grandes y estacionamientos.','Trees with broad crowns, 8 m or more across, to give shade in parks, large gardens and car parks.'],
+  seo:[['Árboles de sombra: cuáles plantar | Vivero de Lobos','{n} árboles de copa amplia para dar sombra, de hoja caduca y perenne: plátanos, tilos, fresnos y más, cada uno con su ficha técnica.'],['Shade trees: which to plant | Vivero de Lobos','{n} broad-crowned shade trees, deciduous and evergreen: plane trees, lindens, ash and more, each with its plant profile.']]},
+ chi:{sl:['arboles-para-jardines-chicos','trees-for-small-gardens'],ok:s=>s.c===0&&!!s.f.h&&s.f.h[1]<=8,gr:s=>s.f.h[1]<=6?0:1,
+  grn:[['Hasta 6 m de altura','Up to 6 m tall'],['De 6 a 8 m de altura','6 to 8 m tall']],
+  t:['<span class="it">Árboles para</span> <span class="nb">jardines chicos</span>','Trees for <span class="it">small gardens</span>'],
+  p:['Árboles que de adultos no pasan los 8 m de altura: para patios, frentes, jardines chicos y lugares con cables cerca.','Trees that stay under 8 m when mature: for patios, front gardens, small gardens and spots with overhead cables.'],
+  seo:[['Árboles para jardines chicos y patios | Vivero de Lobos','{n} árboles que no pasan los 8 m de altura, para patios, frentes y jardines chicos. Cada uno con su ficha técnica.'],['Trees for small gardens and patios | Vivero de Lobos','{n} trees that stay under 8 m, for patios, front gardens and small gardens. Each with its plant profile.']]},
+ cer:{sl:['plantas-para-cercos','hedge-plants'],ok:s=>(s.f.us||[]).some(u=>u==='Seto / cerco'||u==='Cortina rompeviento'),gr:s=>(s.f.us||[]).includes('Seto / cerco')?0:1,
+  grn:[['Para cercos','For hedges'],['Para cortinas rompeviento','For windbreaks']],
+  t:['<span class="it">Plantas para</span> <span class="nb">cercos y cortinas</span>','Plants for <span class="it">hedges and windbreaks</span>'],
+  p:['Arbustos, coníferas y árboles para cerrar un límite, ganar privacidad o frenar el viento.','Shrubs, conifers and trees to close off a boundary, gain privacy or block the wind.'],
+  seo:[['Plantas para cercos y cortinas rompeviento | Vivero de Lobos','{n} especies para cercos vivos y cortinas rompeviento: fotinias, ligustrinas, cipreses, casuarinas y más, cada una con su ficha técnica.'],['Hedge and windbreak plants | Vivero de Lobos','{n} species for hedges and windbreaks: photinia, privet, cypress, casuarina and more, each with its plant profile.']]},
+ /* comparaciones (cmp = nombres de data.js): las pidieron los clientes por WhatsApp; la tabla y las diferencias salen de las fichas */
+ fre:{sl:['fresnos-cual-elegir','ash-trees-compared'],cmp:['Fraxinus americano','Fraxinus angustifolia raywood','Fraxinus aurea','Fraxinus excelsior','Fraxinus uhdei majestic beauty'],
+  t:['Fresnos: <span class="it">cuál elegir</span>','Ash trees: <span class="it">which one to choose</span>'],
+  p:['Americano, rojo, dorado, europeo y Majestic Beauty, comparados dato por dato.','American, Raywood, golden, European and Majestic Beauty ash, compared point by point.'],
+  seo:[['Fresnos: diferencias y cuál elegir | Vivero de Lobos','Fresno americano, rojo, dorado, europeo y Majestic Beauty comparados: tamaño, crecimiento, color de otoño, raíces y vereda.'],['Ash trees compared: which one to choose | Vivero de Lobos','American, Raywood, golden, European and Majestic Beauty ash compared: size, growth, autumn colour, roots and street use.']]},
+ pla:{sl:['platano-tilo-o-fresno','plane-linden-or-ash'],cmp:['Platanus acerifolia','Tilia moltkei','Fraxinus americano'],
+  t:['Plátano, tilo <span class="it">o fresno</span>','Plane, linden <span class="it">or ash</span>'],
+  p:['Tres árboles grandes de sombra, comparados dato por dato.','Three large shade trees, compared point by point.'],
+  seo:[['Plátano, tilo o fresno: cuál da mejor sombra | Vivero de Lobos','Plátano de sombra, tilo y fresno americano comparados: tamaño de copa, crecimiento, raíces, vereda y heladas.'],['Plane, linden or ash: which shade tree | Vivero de Lobos','London plane, linden and American ash compared: crown size, growth, roots, street use and frost.']]},
+ liq:{sl:['liquidambar-o-roble','sweetgum-or-oak'],cmp:['Liquidambar styraciflua','Quercus palustris','Quercus borealis'],
+  t:['Liquidámbar <span class="it">o roble</span>','Sweetgum <span class="it">or oak</span>'],
+  p:['Los árboles de mejor color de otoño, comparados dato por dato.','The trees with the best autumn colour, compared point by point.'],
+  seo:[['Liquidámbar o roble: diferencias | Vivero de Lobos','Liquidámbar, roble de los pantanos y roble americano comparados: color de otoño, tamaño, crecimiento, suelo y vereda.'],['Sweetgum or oak: differences | Vivero de Lobos','Sweetgum, pin oak and red oak compared: autumn colour, size, growth, soil and street use.']]},
+ arc:{sl:['arces-cual-elegir','maples-compared'],cmp:['Acer palmatum','Acer freemanii','Acer buergerianum','Acer saccharinum'],
+  t:['Arces: <span class="it">cuál elegir</span>','Maples: <span class="it">which one to choose</span>'],
+  p:['Arce japonés, Freeman, tridente y plateado, comparados dato por dato.','Japanese, Freeman, trident and silver maple, compared point by point.'],
+  seo:[['Arces: diferencias y cuál elegir | Vivero de Lobos','Arce japonés, arce Freeman, arce tridente y arce plateado comparados: tamaño, color de otoño, sol o sombra y vereda.'],['Maples compared: which one to choose | Vivero de Lobos','Japanese, Freeman, trident and silver maple compared: size, autumn colour, sun or shade and street use.']]},
+ jac:{sl:['jacaranda-o-lapacho','jacaranda-or-lapacho'],cmp:['Jacaranda mimosifolia','Tabebuia avellanedae','Tabebuia alba'],
+  t:['Jacarandá <span class="it">o lapacho</span>','Jacaranda <span class="it">or lapacho</span>'],
+  p:['Los grandes árboles de flor del país, comparados dato por dato.','The great flowering trees of the region, compared point by point.'],
+  seo:[['Jacarandá o lapacho: diferencias | Vivero de Lobos','Jacarandá, lapacho rosado y lapacho amarillo comparados: floración, tamaño, heladas, raíces y vereda.'],['Jacaranda or lapacho: differences | Vivero de Lobos','Jacaranda, pink and yellow lapacho compared: flowering, size, frost, roots and street use.']]},
+ cre:{sl:['crespon-o-cerezo-de-flor','crape-myrtle-or-flowering-cherry'],cmp:['Lagerstroemia indica','Cerezo de flor'],
+  t:['Crespón <span class="it">o cerezo de flor</span>','Crape myrtle <span class="it">or flowering cherry</span>'],
+  p:['Dos árboles de flor de tamaño chico, muy pedidos para vereda y frente, comparados dato por dato.','Two small flowering trees, popular for sidewalks and front gardens, compared point by point.'],
+  seo:[['Crespón o cerezo de flor: cuál plantar | Vivero de Lobos','Crespón y cerezo de flor comparados: floración, tamaño, vereda, heladas y raíces.'],['Crape myrtle or flowering cherry | Vivero de Lobos','Crape myrtle and flowering cherry compared: flowering, size, street use, frost and roots.']]},
+ mag:{sl:['magnolias-cual-elegir','magnolias-compared'],cmp:['Magnolia grandiflora','Magnolia liliflora'],
+  t:['Magnolias: <span class="it">cuál elegir</span>','Magnolias: <span class="it">which one to choose</span>'],
+  p:['La magnolia de hoja perenne y la de flor lila en primavera, comparadas dato por dato.','The evergreen magnolia and the lilac spring-flowering one, compared point by point.'],
+  seo:[['Magnolias: diferencias y cuál elegir | Vivero de Lobos','Magnolia grandiflora y Magnolia liliflora comparadas: follaje, floración, tamaño y heladas.'],['Magnolias compared: which one to choose | Vivero de Lobos','Southern magnolia and lily magnolia compared: foliage, flowering, size and frost.']]}};
 function toPath(h,l=lang){const [path,qs]=h.replace(/^#\/?/,'').split('?'),[pg,slug]=path.split('/'),p=new URLSearchParams(qs||''),e=l==='en'?1:0;let u=e?'/en/':'/';
   if(pg==='catalogo'&&CSL[p.get('c')]){u+=CSL[p.get('c')][e]+'/';p.delete('c')}
   else if(pg==='guia'&&GUI[slug])u+=GUI[slug].sl[e]+'/';
@@ -351,7 +418,7 @@ function fichaHTML(f,s,t){const sil=f.h&&f.cp&&esArbol(f),ve=f.ve||'',us=f.us||[
   <section class="fx-card fx-solo-print"><h2>Presentación comercial</h2><div class="facts">${row('Formato',f.fm)}${row('Clases de tamaño',f.cl||tamTxt(s))}${row('Disponibilidad','Consultá con tu asesor')}</div></section>
   ${f.dl?`<section class="fx-card w6"><h2>Descripción</h2><p>${esc(f.dl)}</p></section>`:''}
   ${prodHTML(s)}${faqHTML(f,s,t)}${relHTML(s)}
-  </div>${revHTML(s)}<p class="fx-note">${f.src==='v'?'Porte, rusticidad y usos según bibliografía de referencia europea; pueden variar en la región pampeana.':'Valores orientativos para la región pampeana.'} El desarrollo de cada planta depende del suelo, el clima y el manejo; ante la duda, consultá a nuestro equipo técnico.</p>`}
+  </div>${cmpLinks(s)}${revHTML(s)}<p class="fx-note">${f.src==='v'?'Porte, rusticidad y usos según bibliografía de referencia europea; pueden variar en la región pampeana.':'Valores orientativos para la región pampeana.'} El desarrollo de cada planta depende del suelo, el clima y el manejo; ante la duda, consultá a nuestro equipo técnico.</p>`}
 /* nombre común que comparten varias especies («Salvia», «Fresno dorado»…): suma lo que no comparten sus nombres científicos («Fresno dorado multitronco»), así cada ficha tiene su propio título */
 function conVar(s,t){const nom=x=>x.f?.nc||x.com||x.sci,l=SP.filter(x=>nom(x)===t);if(l.length<2||nom(s)!==t)return t;
   const w=l.map(x=>x.sci.split(' ')),a=s.sci.split(' ');let n=0;while(w.every(p=>p.length>n&&norm(p[n])===norm(w[0][n])))n++;
@@ -418,7 +485,7 @@ function catHead(){const e=lang==='en'?1:0,x=CATX[st.c],k=st.c+lang;if(catHead.k
   if(!x){$('#c-h').innerHTML=e?'Species <span class="it">catalogue</span>':'<span class="it">Catálogo de</span> especies';$('#c-p').textContent='Buscá por nombre científico o común, sumá especies a tu lista y pedí el presupuesto en un solo mensaje.';
     seo(...(e?['Plant catalogue: trees, shrubs and conifers | Vivero de Lobos',n+' species from a grower nursery: trees, conifers, shrubs, fruit trees, palms and climbers, each with its technical sheet. Ask for a quote.']:['Catálogo de árboles, arbustos y plantas | Vivero de Lobos',n+' especies de un vivero productor: árboles, coníferas, arbustos, frutales, palmeras y trepadoras, cada una con su ficha técnica. Pedí tu presupuesto.']));return}
   const c=e?CATEN[st.c]:CATS[st.c],p=x[2+e].replace('{n}',SP.filter(s=>s.c==st.c).length);$('#c-h').innerHTML=c+' <span class="it">'+x[e]+'</span>';$('#c-p').textContent=p;seo(c+' '+x[e]+BR,p.length>160?p.slice(0,p.lastIndexOf('.',p.length-2)+1):p)}
-function drawCat(){const q=norm(st.q.trim()),fs=FILT.filter(x=>st.f.has(x[0]));const r=filtrar(st.c,q,fs).sort((ORD.find(o=>o[0]===st.o)||ORD[0])[3]);
+function drawCat(){$('#cat-guias').innerHTML=guiasCat();const q=norm(st.q.trim()),fs=FILT.filter(x=>st.f.has(x[0]));const r=filtrar(st.c,q,fs).sort((ORD.find(o=>o[0]===st.o)||ORD[0])[3]);
   catHead();$('#cats').innerHTML=chipHTML(st.c);
   $('#fils').innerHTML=GRP.map(([g,es,en])=>`<div class="fgr"><span class="fgl">${L(es,en)}</span><div class="quick">${FILT.filter(x=>x[4]===g).map(x=>`<button type="button" class="chip${st.f.has(x[0])?' on':''}" data-f="${x[0]}" aria-pressed="${st.f.has(x[0])}">${x[5]?`<i class="dot" style="background:${x[5]}"></i>`:''}${L(x[1],x[2])}</button>`).join('')}</div></div>`).join('');
   $('#ftog').textContent=L('Filtros','Filters')+(st.f.size?' · '+st.f.size:'');$('#ftog').classList.toggle('on',!!st.f.size);
@@ -457,11 +524,38 @@ $('#asis').onclick=e=>{const o=e.target.closest('[data-o]'),a=e.target.closest('
 $('#grid').onclick=e=>{const a=e.target.closest('.add');if(a)toggle(SP[a.dataset.i].n)};
 
 /* ---- inicio ---- */
-function drawGuia(k){const g=GUI[k],e=lang==='en'?1:0,r=SP.filter(s=>s.f&&g.ok(s)),gs=[],a=x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||'')}</span></a>`;
-  r.forEach(s=>{const i=g.gr(s);(gs[i]=gs[i]||[]).push(s)});
+/* mínima que soporta (número de f.tm, «−34 ºC» → -34) */
+function tmin(s){const m=(s.f&&s.f.tm||'').replace('−','-').match(/-?\d+/);return m?+m[0]:99}
+/* comparación de especies (guías con cmp): tabla dato por dato + las diferencias que salen de los datos */
+function cmpHTML(g){const e=lang==='en',V=x=>e?TR(x):x,r=g.cmp.map(n=>SP.find(s=>s.n===n)).filter(s=>s&&s.f);if(r.length<2)return'';
+  const n0=s=>e?s.sci:s.f.nc||s.com||s.sci,nom=s=>r.filter(x=>n0(x)===n0(s)).length>1?s.sci:n0(s),F=k=>s=>s.f[k]?V(s.f[k]):'',
+   filas=[[L('Altura adulta','Mature height'),s=>V(rng(s.f.h))],[L('Ancho adulto','Mature width'),s=>V(rng(s.f.cp))],[L('Crecimiento','Growth'),F('cr')],[L('Follaje','Foliage'),F('fo')],
+    [L('Color en otoño','Autumn colour'),F('co')],[L('Floración','Flowering'),s=>[s.f.fe&&V(s.f.fe),s.f.fv&&V(s.f.fv)].filter(Boolean).join(' · ')],
+    [L('Resistencia a heladas','Frost hardiness'),s=>[s.f.he&&V(s.f.he),s.f.tm].filter(Boolean).join(' · ')],[L('Exposición','Exposure'),F('ex')],[L('Riego','Watering'),F('ri')],
+    [L('Sistema radicular','Root system'),F('ra')],[L('Vereda','Street use'),F('ve')],[L('Humedad del suelo','Soil moisture'),F('hs')],[L('Tolerancia a salinidad','Salt tolerance'),F('sa')],
+    [L('Tamaños que cultivamos','Sizes we grow'),s=>tamTxt(s,1)]].filter(([,f])=>r.some(s=>f(s)));
+  const tabla=`<div class="cmp-t" tabindex="0" role="region" aria-label="${L('Comparación','Comparison')}"><table><thead><tr><th scope="col"></th>${r.map(s=>`<th scope="col"><a href="#/especie/${s.sl}">${esc(nom(s))}</a>${nom(s)!==s.sci?`<i>${esc(s.sci)}</i>`:''}</th>`).join('')}</tr></thead>
+   <tbody>${filas.map(([k,f])=>`<tr><th scope="row">${k}</th>${r.map(s=>`<td>${esc(f(s)||'—')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  /* diferencias: solo donde los datos realmente cambian entre las especies */
+  const d=[],yy=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+(e?' and ':' y ')+a[a.length-1],N=a=>yy(a.map(nom));
+  const hs=r.filter(s=>s.f.h);if(hs.length>1){const o=hs.slice().sort((a,b)=>b.f.h[1]-a.f.h[1]),A=o[0],B=o[o.length-1];if(A.f.h[1]!==B.f.h[1])d.push(e?`The largest is ${nom(A)} (up to ${V(rng([A.f.h[1],A.f.h[1]]))} tall); the smallest, ${nom(B)} (up to ${V(rng([B.f.h[1],B.f.h[1]]))}).`:`El más grande es ${nom(A)} (hasta ${rng([A.f.h[1],A.f.h[1]])} de altura); el más chico, ${nom(B)} (hasta ${rng([B.f.h[1],B.f.h[1]])}).`)}
+  const rap=r.filter(s=>/ápido/.test(s.f.cr||'')),len=r.filter(s=>/^lento/i.test(s.f.cr||''));if(rap.length&&rap.length<r.length)d.push(e?`Fastest growing: ${N(rap)}.`:`Crece${rap.length>1?'n':''} más rápido: ${N(rap)}.`);if(len.length&&len.length<r.length)d.push(e?`Slowest: ${N(len)}.`:`Más lento${len.length>1?'s':''}: ${N(len)}.`);
+  const cad=r.filter(s=>s.f.fo==='Caducifolio'),per=r.filter(s=>s.f.fo==='Perenne');if(cad.length&&per.length)d.push(e?`${N(per)} keep${per.length>1?'':'s'} its leaves all year; ${N(cad)} lose${cad.length>1?'':'s'} them in winter.`:`${N(per)} no pierde${per.length>1?'n':''} la hoja; ${N(cad)} la pierde${cad.length>1?'n':''} en invierno.`);
+  const oto=r.filter(s=>s.f.co&&!/poco/i.test(s.f.co));if(oto.length&&oto.length<r.length||oto.length>1)d.push(e?`Autumn colour: ${oto.map(s=>nom(s)+' ('+lc(V(s.f.co))+')').join('; ')}.`:`Color de otoño: ${oto.map(s=>nom(s)+' ('+lc(s.f.co)+')').join('; ')}.`);
+  const vok=r.filter(s=>/^Apto/.test(s.f.ve||'')),vno=r.filter(s=>s.f.ve&&!/^Apto/.test(s.f.ve));if(vok.length&&vno.length)d.push(e?`Suitable for sidewalks: ${N(vok)}. With reservations or not suitable: ${N(vno)}.`:`Apto${vok.length>1?'s':''} para vereda: ${N(vok)}. Con reparos o no recomendado${vno.length>1?'s':''}: ${N(vno)}.`);
+  const fr=r.filter(s=>s.f.tm).sort((a,b)=>tmin(a)-tmin(b));if(fr.length>1&&tmin(fr[0])!==tmin(fr[fr.length-1]))d.push(e?`Most frost-hardy: ${nom(fr[0])} (${fr[0].f.tm}); least: ${nom(fr[fr.length-1])} (${fr[fr.length-1].f.tm}).`:`Más resistente al frío: ${nom(fr[0])} (${fr[0].f.tm}); menos: ${nom(fr[fr.length-1])} (${fr[fr.length-1].f.tm}).`);
+  return(d.length?`<h2 class="ej-esp-h">${L('Diferencias principales','Main differences')}</h2><ul class="cmp-d">${d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+`<h2 class="ej-esp-h">${L('Dato por dato','Point by point')}</h2>`+tabla}
+/* en la ficha: a qué comparaciones entra la especie */
+function cmpLinks(s){const k=Object.keys(GUI).filter(x=>GUI[x].cmp&&GUI[x].cmp.includes(s.n)),e=lang==='en'?1:0;
+  return k.length?`<p class="fx-cmpl">${L('Comparar con otras especies','Compare with other species')}: ${k.map(x=>`<a href="#/guia/${x}">${GUI[x].t[e].replace(/<[^>]+>/g,'')}</a>`).join(' · ')}</p>`:''}
+/* renglón de guías del catálogo */
+function guiasCat(){const e=lang==='en'?1:0,a=f=>Object.keys(GUI).filter(f).map(x=>`<a href="#/guia/${x}">${GUI[x].t[e].replace(/<[^>]+>/g,'')}</a>`).join('');
+  return `<p class="cat-guias"><span>${L('Guías:','Guides:')}</span>${a(x=>!GUI[x].cmp)}<a href="#/comprar">${L('Cómo comprar','How to buy')}</a></p><p class="cat-guias"><span>${L('Comparaciones:','Comparisons:')}</span>${a(x=>GUI[x].cmp)}</p>`}
+function drawGuia(k){const g=GUI[k],e=lang==='en'?1:0,r=g.cmp?g.cmp.map(n=>SP.find(s=>s.n===n)).filter(s=>s&&s.f):SP.filter(s=>s.f&&g.ok(s)),gs=[],a=x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||'')}</span></a>`;
+  if(!g.cmp)r.forEach(s=>{const i=g.gr(s);(gs[i]=gs[i]||[]).push(s)});
   $('#g-h').innerHTML=g.t[e];$('#g-p').textContent=g.p[e];
-  $('#g-n').textContent=r.length+' '+L('especies. Cada una lleva a su ficha; la disponibilidad y los tamaños se confirman en el presupuesto.','species. Each one links to its profile; availability and sizes are confirmed in the quote.');
-  $('#g-list').innerHTML=gs.map((l,i)=>l?`<h2 class="ej-esp-h">${g.grn?g.grn[i][e]:(e?CATEN:CATS)[i]}</h2><div class="fx-rel">${l.map(a).join('')}</div>`:'').join('');
+  $('#g-n').textContent=r.length+' '+(g.cmp?L('especies comparadas con los datos de sus fichas. La disponibilidad y los tamaños se confirman en el presupuesto.','species compared using their plant profiles. Availability and sizes are confirmed in the quote.'):L('especies. Cada una lleva a su ficha; la disponibilidad y los tamaños se confirman en el presupuesto.','species. Each one links to its profile; availability and sizes are confirmed in the quote.'));
+  $('#g-list').innerHTML=g.cmp?cmpHTML(g):gs.map((l,i)=>l?`<h2 class="ej-esp-h">${g.grn?g.grn[i][e]:(e?CATEN:CATS)[i]}</h2><div class="fx-rel">${l.map(a).join('')}</div>`:'').join('');
   $('#g-nota').hidden=!g.nota;$('#g-nota').textContent=g.nota?g.nota[e]:'';
   $('#g-otras').innerHTML=Object.keys(GUI).filter(x=>x!==k).map(x=>`<a href="#/guia/${x}"><span class="g-o">${GUI[x].t[e].replace(/<[^>]+>/g,'')}</span></a>`).join('');
   seo(g.seo[e][0],g.seo[e][1].replace('{n}',r.length))}

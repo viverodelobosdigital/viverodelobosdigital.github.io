@@ -617,7 +617,7 @@ main.enter{animation:vn .5s var(--ease) both}
 .rz-et button::before{content:counter(e);font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;letter-spacing:0;font-size:1.15em;color:var(--muted)}
 .rz-et button.on{color:var(--ink)}
 .rz-sim{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.rz-sc{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:#5C4330;height:clamp(400px,43vw,600px)}
+.rz-sc{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:#5C4330;height:clamp(460px,50vw,720px)}
 .rz-sc canvas{display:block;width:100%;height:100%}
 .rz-sc figcaption{position:absolute;left:14px;top:14px;height:30px;padding:0 13px;display:grid;place-items:center;border-radius:99px;font-size:13px;font-weight:600;color:#F5EFE4;background:rgba(27,22,17,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .rz-sim .tl-pp{position:absolute;z-index:2;left:50%;bottom:16px;translate:-50% 0;background:var(--surface);border-color:transparent;box-shadow:0 8px 20px -8px rgba(27,22,17,.6)}
@@ -693,7 +693,7 @@ main.enter{animation:vn .5s var(--ease) both}
   .rz-vid{grid-template-columns:1fr}.rz-reel{height:auto;width:100%;max-width:420px;justify-self:center}
 }
 @media (max-width:900px){
-  .rz-sim{gap:8px}.rz-sc{height:360px}.rz-sc figcaption{left:10px;top:10px;height:26px;padding:0 10px;font-size:12px}
+  .rz-sim{gap:8px}.rz-sc{height:440px}.rz-sc figcaption{left:10px;top:10px;height:26px;padding:0 10px;font-size:12px}
   .rz-et{display:flex;gap:6px;padding:0}
   .rz-et button{height:42px;min-width:42px;padding:0 15px;justify-content:center;align-items:center;gap:8px;border-radius:99px;background:var(--surface);font-size:15px;white-space:nowrap}
   .rz-et button span{display:none}.rz-et button.on{flex:1;background:var(--ink);color:var(--bg)}.rz-et button.on span{display:inline}.rz-et button.on::before{color:inherit}
@@ -2059,21 +2059,25 @@ $$('.yt').forEach(y=>{const a=$('.yt-play',y),c=navigator.connection||{},O='http
 
  /* el árbol, igual en las dos escenas: tramos [x1,y1,x2,y2,grosor,g,nivel] y hojas [x,y,radio,giro,tono,g,tanda de color]; g = momento de crecimiento (0 a 1) en que aparece */
  const COL=[];for(let b=0;b<24;b++){const t=((b/3|0)+.5)/8,lz=(b%3-1)*.7;COL.push(`hsl(${86+t*16-lz*5},${27+t*9}%,${15+t*19+lz*7}%)`)}
- const AR=(()=>{const r=RN(11),sg=[],hj=[];
-   const hoja=(px,py,g)=>{const t=r(),lz=cl((-px*.5-(py+140))/150,-1,1);hj.push([px,py,2.5+r()*2.1,r()*PI,t,g,(t*8|0)*3+(lz<-.33?0:lz<.33?1:2)])};
-   const rama=(px,py,a,len,w,g,dg,d)=>{const n=Math.max(3,Math.round(len/9)),p=len/n;
-     for(let i=0;i<n;i++){a+=(r()-.5)*.34+(-PI/2-a)*.04;const nx=px+Math.cos(a)*p,ny=py+Math.sin(a)*p,gi=g+dg*i/n,wi=w*(1-.72*i/n);
+ /* a escala: la maceta mide MH = 96 unidades (unos 55 cm de alto), así que 1 unidad ≈ 0,57 cm. El ejemplar llega con unos 2,9 m (H0) y fuste limpio
+    hasta 1,4 m (HF); al año el envasado suma medio metro de altura (H) y llena la copa */
+ const H0=495,H=580,HF=245,CY=(HF+H)/2+10,RV=(H-HF)/2+28,RW=135;   // CY, RV, RW: centro, medio alto y medio ancho de la copa adulta; cada rama llega hasta ese óvalo
+ const AR=(()=>{const r=RN(11),sg=[],hj=[],cy=-(HF+H)/2;
+   const hoja=(px,py,g)=>{const t=r(),lz=cl((-px*.5-(py-cy))/300,-1,1);hj.push([px,py,5.6+r()*3.8,r()*PI,t,g,(t*8|0)*3+(lz<-.33?0:lz<.33?1:2)])};
+   const rama=(px,py,a,len,w,g,dg,d)=>{const n=Math.max(3,Math.round(len/15)),p=len/n;
+     for(let i=0;i<n;i++){a+=(r()-.5)*.3+(-PI/2-a)*.02;const nx=px+Math.cos(a)*p,ny=py+Math.sin(a)*p,gi=g+dg*i/n,wi=w*(1-.72*i/n);
        sg.push([px,py,nx,ny,wi,gi,d]);
-       if(d<2&&i>0&&r()<.5)rama(nx,ny,a+(r()<.5?-1:1)*(.5+r()*.5),len*(1-i/n)*.62+12,wi*.6,gi+.02,dg*.6,d+1);
-       for(let j=0;j<(d>1?6:4);j++)hoja(nx+(r()-.5)*19,ny+(r()-.5)*19,gi+r()*.07);
+       if(d<2&&i>0&&r()<.4)rama(nx,ny,a+(r()<.5?-1:1)*(.45+r()*.5),len*(1-i/n)*.58+18,wi*.6,gi+.02,dg*.6,d+1);
+       for(let j=0;j<(d>1?5:4);j++)hoja(nx+(r()-.5)*34,ny+(r()-.5)*34,gi+r()*.06);
        px=nx;py=ny}};
-   const H=215,N=24;let px=0,py=0;
-   for(let i=0;i<N;i++){const h=(i+1)/N*H,gi=h<150?h/150*.5:.5+(h-150)/65*.5,a=-PI/2+(r()-.5)*.1,nx=px+Math.cos(a)*H/N,ny=py+Math.sin(a)*H/N,w=11*(1-.82*i/N)+1;
+   const N=46;let px=0,py=0;
+   for(let i=0;i<N;i++){const h=(i+1)/N*H,gi=h<=H0?h/H0*G0:G0+(h-H0)/(H-H0)*(1-G0),a=-PI/2+(r()-.5)*.06,nx=px+Math.cos(a)*H/N,ny=py+Math.sin(a)*H/N,w=13*(1-.85*i/N)+1;
      sg.push([px,py,nx,ny,w,gi-.02,0]);
-     if(h>64)for(const s of[-1,1])if(r()<.86){const f=Math.sin(cl((h-55)/(H-55))*PI*.82+.3);rama(nx,ny,-PI/2+s*(1+r()*.4),34+f*62,w*.5,gi+.02,.4,1)}
-     if(h>92)for(let j=0;j<7;j++)hoja(nx+(r()-.5)*22,ny+(r()-.5)*14,gi+.03+r()*.05);
+     if(h>HF)for(const s of[-1,1])if(r()<.8){const k=cl((h-HF)/(H-HF)),th=.75+.4*(1-k)+r()*.3,c=Math.cos(th),sn=Math.sin(th),u=h-CY,A=c*c/RV/RV+sn*sn/RW/RW,B=2*u*c/RV/RV,C=u*u/RV/RV-1;
+       rama(nx,ny,-PI/2+s*th,Math.max(30,(-B+Math.sqrt(B*B-4*A*C))/(2*A))*(.82+r()*.22),w*.55,gi+.02,.18,1)}
+     if(h>HF+40)for(let j=0;j<6;j++)hoja(nx+(r()-.5)*34,ny+(r()-.5)*22,gi+.03+r()*.05);
      px=nx;py=ny}
-   for(let j=0;j<10;j++)hoja((r()-.5)*14,-H-r()*8,.97);
+   for(let j=0;j<12;j++)hoja((r()-.5)*20,-H-r()*12,.97);
    hj.sort((p,q)=>p[6]-q[6]);return{sg,hj}})();
 
  /* raíces: tramos [x1,y1,x2,y2,grosor,nace,termina], con los tiempos en unidades de T */
@@ -2105,13 +2109,13 @@ $$('.yt').forEach(y=>{const a=$('.yt-play',y),c=navigator.connection||{},O='http
    for(let pasada=0;pasada<3;pasada++)for(const q of l){if(T<=q[5])continue;const w=q[4];if(pasada===2&&w<3||pasada===0&&w<1.3)continue;
      const f=q[6]>q[5]?cl((T-q[5])/(q[6]-q[5])):1,ex=q[0]+(q[2]-q[0])*f,ey=q[1]+(q[3]-q[1])*f,o=pasada===2?-w*.2:0;
      x.strokeStyle=pasada===0?'rgba(26,15,7,.55)':pasada===2?'rgba(246,226,186,.3)':q[5]>0&&T-q[6]<.1?'#F1E8D2':w>4?'#8F6B45':w>1.6?'#B8935F':w>.8?'#D3BB8E':'#E2D2AE';
-     x.lineWidth=pasada===0?w+1/s:pasada===2?w*.3:w;x.beginPath();x.moveTo(q[0]+o,q[1]+o);x.lineTo(ex+o,ey+o);x.stroke()}};
+     x.lineWidth=pasada===0?w+1/s:pasada===2?w*.3:Math.max(w,.5/s);x.beginPath();x.moveTo(q[0]+o,q[1]+o);x.lineTo(ex+o,ey+o);x.stroke()}};
  /* G: crecimiento de la copa · den: parte de las hojas que conserva · tam: tamaño de las hojas. Las hojas van por tandas de un mismo color */
  const arbol=(x,G,den,tam)=>{x.lineCap='round';
    for(let pasada=0;pasada<2;pasada++)for(const q of AR.sg){if(q[5]>=G)continue;const f=cl((G-q[5])/.03),w=q[4]*cl(.5+(G-q[5])*1.1,0,1.15);if(pasada&&w<1.6)continue;
      x.strokeStyle=pasada?'rgba(160,134,104,.55)':q[6]?'#43362B':'#4A3B2E';x.lineWidth=pasada?w*.32:w;const o=pasada?-w*.2:0;
      x.beginPath();x.moveTo(q[0]+o,q[1]);x.lineTo(q[0]+(q[2]-q[0])*f+o,q[1]+(q[3]-q[1])*f);x.stroke()}
-   x.fillStyle='rgba(26,44,22,.3)';x.beginPath();AR.sg.forEach(q=>{if(q[6]&&q[5]<G-.13){const cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2;x.moveTo(cx+6*den,cy);x.arc(cx,cy,6*den,0,7)}});x.fill();
+   x.fillStyle='rgba(26,44,22,.3)';x.beginPath();AR.sg.forEach(q=>{if(q[6]&&q[5]<G-.13){const cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2;x.moveTo(cx+13*den,cy);x.arc(cx,cy,13*den,0,7)}});x.fill();
    let b=-1;for(const h of AR.hj){if(h[5]>=G||h[3]/PI>den)continue;if(h[6]!==b){if(b>=0)x.fill();b=h[6];x.fillStyle=COL[b];x.beginPath()}
      const e=h[2]*cl((G-h[5])/.05)*tam;x.moveTo(h[0]+Math.cos(h[3])*e,h[1]+Math.sin(h[3])*e);x.ellipse(h[0],h[1],e,e*.52,h[3],0,7)}
    if(b>=0)x.fill()};
@@ -2122,7 +2126,7 @@ $$('.yt').forEach(y=>{const a=$('.yt-play',y),c=navigator.connection||{},O='http
  const pone=(e,c,dy=0,a=1,dx=0)=>{const x=e.x;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=a;x.drawImage(c,Math.round((e.c.width-c.width)/2+dx*e.s*e.d),Math.round(dy*e.s*e.d));x.restore()};
  const copa=(e,G,den,tam)=>{const k=(G*300|0)+'|'+(den*60|0)+'|'+(tam*60|0);
    if(k!==e.lk){e.lk=k;const x=e.la.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,e.la.width,e.la.height);x.restore();arbol(x,G,den,tam)}return e.la};
- const sombra=(x,a)=>{x.fillStyle=`rgba(10,6,3,${a})`;x.beginPath();x.ellipse(0,.5,64,3,0,0,7);x.fill()};
+ const sombra=(x,a)=>{x.fillStyle=`rgba(10,6,3,${a})`;x.beginPath();x.ellipse(0,.5,120,4,0,0,7);x.fill()};
 
  /* etapa 1 (T de 0 a 1), cómo llega cada uno. Los dos viajan del vivero a un lugar vacío: el suelo se corre (via) y entra el hoyo de destino.
     El envasado viaja en su maceta y baja entero; al de terrón antes lo cortan y lo izan con el pan envuelto en arpillera, y las raíces de afuera
@@ -2178,7 +2182,7 @@ $$('.yt').forEach(y=>{const a=$('.yt-play',y),c=navigator.connection||{},O='http
  const esc=$$('canvas',sim).map((c,k)=>({c,k,x:c.getContext('2d'),w:0}));
  const medir=e=>{const b=e.c.getBoundingClientRect();if(!b.width||!b.height){e.w=0;return}
    e.d=Math.min(devicePixelRatio||1,2);e.w=b.width;e.h=b.height;e.c.width=Math.round(b.width*e.d);e.c.height=Math.round(b.height*e.d);
-   e.s=Math.min(e.h/478,e.w/212);e.gy=Math.round(e.h*.585);e.f=fondo(e);e.la=capa(e,()=>{});e.lk='';
+   e.s=Math.min(e.h/930,e.w/340);e.gy=Math.round(e.h-245*e.s);e.f=fondo(e);e.la=capa(e,()=>{});e.lk='';
    if(e.k){e.l3=capa(e,cuerpo);e.l4=capa(e,arpillera);e.l1=capa(e,x=>{pan(x);x.clip();tramos(x,TE.cam,9,e.s)});e.l2=capa(e,x=>{x.beginPath();x.rect(-900,-10,1800,900);x.moveTo(-PX,0);x.ellipse(0,0,PX,PY,0,PI,0,true);x.closePath();x.clip('evenodd');tramos(x,TE.cam,9,e.s)},3)}
    else e.l1=capa(e,x=>{maceta(x);x.fillStyle='#4E3826';x.fill();x.clip();EN.per.forEach((p,i)=>{x.fillStyle=i%3?'rgba(120,88,58,.5)':'rgba(232,226,212,.75)';x.beginPath();x.arc(p[0],p[1],p[2],0,7);x.fill()});tramos(x,EN.pan,9,e.s)})};
  const dib=(e,T)=>{const x=e.x,v=via(T),cw=e.c.width,r=Math.round(v*cw);x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;if(v<1)x.drawImage(e.f,-r,0);if(v>0){x.setTransform(-1,0,0,1,2*cw-r,0);x.drawImage(e.f,0,0)}

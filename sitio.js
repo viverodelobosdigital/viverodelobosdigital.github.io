@@ -1,4 +1,5 @@
 window.CONTENIDO={"datos":{"hor1":"Lun a Vie 8 a 13 - 15 a 18","hor1_en":"Mon to Fri 8am–1pm & 3pm–6pm"},"especies":{"Acer palmatum multitronco":{"q":true},"Butia capitata export":{"q":true},"Butia yatay export":{"q":true},"Magnolia liliflora multitronco":{"q":true},"Magnolia soulageana multitronco":{"q":true},"Olivo superejemplar":{"q":true}}};
+window.VDL_IMG={"img/vivero-de-lobos-desde-el-aire-2024-09.webp":[640,960,1280,1600],"img/vivero-de-lobos-video-aereo-portada.webp":[640,960,1280,1600],"img/vivero-de-lobos-vista-aerea.webp":[640,960,1280,1920],"img/vivero-de-lobos-vista-aerea-frente.webp":[640,960,1280,1920],"img/vivero-de-lobos-desde-el-aire-2025-09.webp":[640,960,1280,1600],"img/vivero-de-lobos-desde-el-aire-2025-09-celular.webp":[640,900],"img/raiz-pan.webp":[640,900],"img/envasado-de-ejemplares-video.webp":[640,960,1280],"img/vivero-de-lobos-desde-el-aire-2026-07-celular.webp":[640,900],"img/proyectos-coniferas-recien-plantadas.webp":[640,960,1360],"img/raiz-detalle.webp":[640,900],"img/ejemplares-adultos-envasados.webp":[640,960,1280,1600],"img/organismos-forestacion-de-parque.webp":[640,960,1360],"img/vivero-de-lobos-desde-el-aire-2025-05.webp":[640,960,1280,1600],"img/vivero-de-lobos-desde-el-aire-2025-05-celular.webp":[640,900],"img/clientes-minoristas-sector-de-venta.webp":[640,960,1360],"img/palo-borracho-espinas-autoctonas.webp":[640,960,1200],"img/vivero-de-lobos-palmeras.webp":[640,960,1280,1600],"img/m2.webp":[640,800],"img/enraizado-ejemplar-envasado.webp":[640,852],"img/vivero-de-lobos-plantas.webp":[640,960,1280,1600],"img/m5.webp":[640,800],"img/vivero-de-lobos-desde-el-aire-2026-07.webp":[640,960,1280,1600],"img/vivero-de-lobos-desde-el-aire-2024-09-celular.webp":[640,900],"img/comercio-exterior-palo-borracho-singapur.webp":[640,960],"img/ejemplar-movido-con-grua.webp":[640,960,1280,1600],"img/especies/vdl-esp-0143-01.webp":[640,1000],"img/especies/vdl-esp-0013.webp":[640,977],"img/especies/vdl-esp-0119.webp":[640,918],"img/especies/vdl-esp-0012-01.webp":[640,1000],"img/especies/vdl-esp-0165.webp":[640,1000],"img/especies/vdl-esp-0021-01.webp":[640,1000],"img/especies/vdl-esp-0099.webp":[640,1000],"img/especies/vdl-esp-0077.webp":[640,1000],"img/especies/vdl-esp-0035.webp":[640,1000],"img/especies/vdl-esp-0084.webp":[640,1000],"img/especies/vdl-esp-0009.webp":[640,800],"img/especies/vdl-esp-0030.webp":[640,861],"img/especies/vdl-esp-0016-01.webp":[640,960],"img/especies/vdl-esp-0028.webp":[640,800],"img/especies/vdl-esp-0070.webp":[640,1000],"img/especies/vdl-esp-0101-01.webp":[640,1000],"img/especies/vdl-esp-0015.webp":[640,1000],"img/especies/vdl-esp-0146.webp":[640,1000],"img/especies/vdl-esp-0035-01.webp":[640,960],"img/especies/vdl-esp-0027-01.webp":[640,1000],"img/especies/vdl-esp-0009-01.webp":[640,1000],"img/especies/vdl-esp-0033-01.webp":[640,894],"img/especies/vdl-esp-0003-01.webp":[640,800],"img/especies/vdl-esp-0057.webp":[640,1000],"img/especies/vdl-esp-0013-01.webp":[640,1000],"img/especies/vdl-esp-0037-1.webp":[640,1000],"img/especies/vdl-esp-0045-01.webp":[640,1000],"img/especies/vdl-esp-0029-01.webp":[640,1000],"img/especies/vdl-esp-0059.webp":[640,1000],"img/especies/vdl-esp-0070-01.webp":[640,1000],"img/especies/vdl-esp-0098.webp":[640,1000],"img/especies/vdl-esp-0034.webp":[640,1000],"img/especies/vdl-esp-0028-01.webp":[640,960],"img/especies/vdl-esp-0003.webp":[640,800],"img/especies/vdl-esp-0010.webp":[640,1000],"img/especies/vdl-esp-0131.webp":[640,1000],"img/especies/vdl-esp-0033.webp":[640,1000],"img/especies/vdl-esp-0037.webp":[640,1000],"img/especies/vdl-esp-0007.webp":[640,1000],"img/especies/vdl-esp-0024.webp":[640,1000],"img/especies/vdl-esp-0093.webp":[640,1000],"img/especies/vdl-esp-0027.webp":[640,1000],"img/especies/vdl-esp-0133-01.webp":[640,1000],"img/especies/vdl-esp-0020.webp":[640,853],"img/especies/vdl-esp-0030-01.webp":[640,1000],"img/especies/vdl-esp-0135-01.webp":[640,1000],"img/especies/vdl-esp-0020-01.webp":[640,1000],"img/especies/vdl-esp-0069-01.webp":[640,1000],"img/especies/vdl-esp-0087-01.webp":[640,1000],"img/especies/vdl-esp-0038-02.webp":[640,1000],"img/especies/vdl-esp-0148.webp":[640,1000]};
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 /* ---- contenido editable: lo que se cambia desde el panel se guarda en contenido.js y pisa al texto o a la foto de fábrica
@@ -9,7 +10,7 @@ function aplicarContenido(l){const T=CT.textos||{},F=CT.fotos||{};
   $$('[data-en]').forEach(e=>{if(e._es==null)e._es=e.innerHTML;if(T[e.dataset.ed])return;const h=l==='en'?e.dataset.en:e._es;if(e.innerHTML!==h)e.innerHTML=h});
   for(const k in T){const v=T[k],h=l==='en'&&v.en!=null?v.en:v.es;if(h!=null)$$('[data-ed="'+k+'"]').forEach(e=>{if(e.innerHTML!==h)e.innerHTML=h})}
   for(const k in F){const v=F[k],alt=l==='en'&&v.alt_en!=null?v.alt_en:v.alt;$$('img[data-ed="'+k+'"]').forEach(e=>{
-    if(v.src)['src','data-src'].forEach(a=>{if(e.getAttribute(a)&&e.getAttribute(a)!==v.src){e.setAttribute(a,v.src);e.removeAttribute('data-movil-src');e.parentElement.tagName==='PICTURE'&&e.parentElement.querySelectorAll('source').forEach(s=>s.remove())}}); /* foto cambiada desde el panel: también en celular */
+    if(v.src)['src','data-src'].forEach(a=>{if(e.getAttribute(a)&&e.getAttribute(a)!==v.src){e.setAttribute(a,v.src);e.removeAttribute('data-movil-src');e.removeAttribute('srcset');e.parentElement.tagName==='PICTURE'&&e.parentElement.querySelectorAll('source').forEach(s=>s.remove())}}); /* foto cambiada desde el panel: también en celular */
     if(alt!=null&&e.getAttribute('alt')!==alt)e.setAttribute('alt',alt)})}}
 aplicarContenido('es');
 /* datos del negocio que se repiten en el sitio. Los de fábrica van acá (JSON, en un renglón: también los lee armar-sitio.py);
@@ -135,7 +136,10 @@ function fromPath(){const s=location.pathname.split('/').filter(Boolean),e=LX(s[
   const q=p.toString();return h+(q?'?'+q:'')}
 const here=()=>window.VDL_RUTA||(PUB?fromPath():location.hash.slice(2)||'inicio'); /* VDL_RUTA: la fija armar-sitio.py al recorrer las rutas */
 function go(h,rep,quiet){if(PUB){history[rep?'replaceState':'pushState'](null,'',toPath(h));quiet||route()}else if(quiet)history.replaceState(null,'',h);else if(rep)location.replace(location.href.split('#')[0]+h);else location.hash=h}   /* dirección completa: si la llama el panel, «#/…» solo se leería contra la dirección del panel */
-const IMG=u=>PUB?'/'+u:u;if(PUB)Object.values(window.FOTOS||{}).forEach(p=>{p.t='/'+p.t;p.g=p.g.map(u=>'/'+u);if(p.d)p.d=p.d.map(u=>'/'+u)});
+const IMG=u=>PUB?'/'+u:u;
+/* fotos con versiones chicas (las arma armar-sitio.py en el sitio publicado): srcset para que el celular baje la que alcanza
+   (lo mismo que con_srcset() en armar-sitio.py, así una foto que se vuelve a dibujar elige el mismo archivo y no se baja dos veces) */
+const SS=(u,lz=1)=>{const r=(u||'').replace(/^\//,''),w=(window.VDL_IMG||{})[r];return w?` srcset="${w.map(x=>'/'+(x===w[w.length-1]?r:r.slice(0,-5)+'.w'+x+'.webp')+' '+x+'w').join(', ')}" sizes="${lz?'auto, 100vw':'(max-width:900px) 100vw, 50vw'}"`:''};if(PUB)Object.values(window.FOTOS||{}).forEach(p=>{p.t='/'+p.t;p.g=p.g.map(u=>'/'+u);if(p.d)p.d=p.d.map(u=>'/'+u)});
 let TR=s=>s;const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
 /* especies: lo que se cambió desde el panel (CONTENIDO.especies: {nombre científico: {com, f:{dato de la ficha: valor}, en:{…}, p:{t, g:[fotos], o}}})
    pisa al nombre común, a la ficha y a las fotos de fábrica. En la ficha, un dato vacío ('' o null) lo borra. com0, f0 y p0 guardan lo de fábrica. */
@@ -212,7 +216,7 @@ for(const k in CT.seo||{}){const p=SEOP[k],o=CT.seo[k];if(p)['es','en'].forEach(
 /* equipo de ventas (página Empresa): el de fábrica es la lista escrita en la página; CONTENIDO.equipo ([{f, n, c, c_en}]) la reemplaza entera */
 const EQ0=PUB?null:$$('.eq li').map(e=>({f:$('img',e).getAttribute('src'),n:$('b',e).textContent,c:$('span',e).textContent}));
 function drawEquipo(){const q=CT.equipo;if(!q||PUB)return;$('.eq').hidden=!q.length;
-  $('.eq ul').innerHTML=q.map(p=>`<li><img loading="lazy" width="600" height="600" src="${esc(p.f)}" alt="${esc(p.n+', '+lc(p.c)+' de Vivero de Lobos')}"><b>${esc(p.n)}</b><span>${esc(lang==='en'&&p.c_en?p.c_en:p.c)}</span></li>`).join('')}
+  $('.eq ul').innerHTML=q.map(p=>`<li><img loading="lazy" width="600" height="600" src="${esc(p.f)}"${SS(p.f)} alt="${esc(p.n+', '+lc(p.c)+' de Vivero de Lobos')}"><b>${esc(p.n)}</b><span>${esc(lang==='en'&&p.c_en?p.c_en:p.c)}</span></li>`).join('')}
 aplicarDatos(lang);drawEquipo();
 /* categorías del catálogo: complemento del título y texto de presentación (español, inglés); {n} es la cantidad de especies */
 /* catálogo en portugués: [nombre de la categoría, lo que sigue en el título, descripción] */
@@ -475,7 +479,7 @@ function showFicha(sl){const s=SP.find(x=>x.sl===sl);if(!s)return false;cur=s;fq
     +(s.g?`<a class="fx-ej" href="#/ejemplares">${L('Se consigue como ejemplar envasado','Available as a container-grown specimen')} <span class="ar"></span></a>`:'')}
   /* fotos: el árbol entero en vertical y, al lado, cuadrados con los detalles de flor, hoja o fruto y las demás fotos; cada una se abre entera */
   {const p=s.p,nom=tp===s.sci?tp:tp+' ('+s.sci+')',fs=p?[{u:p.g[0],alt:nom,o:p.o},...(p.d||[]).map(u=>({u,alt:L('Detalle de ','Detail of ')+nom})),...p.g.slice(1).map(u=>({u,alt:nom}))].slice(0,3):[];
-   $('#f-fotos').innerHTML=fs.map((x,i)=>`<button type="button" class="${i?'q':'v'}"><img ${i?'loading="lazy"':'fetchpriority="high"'} src="${x.u}" alt="${esc(x.alt)}"${x.o?` style="object-position:${x.o}"`:''}></button>`).join('');
+   $('#f-fotos').innerHTML=fs.map((x,i)=>`<button type="button" class="${i?'q':'v'}"><img ${i?'loading="lazy"':'fetchpriority="high"'} src="${x.u}"${SS(x.u,i)} alt="${esc(x.alt)}"${x.o?` style="object-position:${x.o}"`:''}></button>`).join('');
    $$('#f-fotos button').forEach((b,i)=>b.onclick=()=>visor(fs.map(x=>({src:x.u,alt:x.alt,ar:'auto'})),i,b))}
   $('#f-stats').innerHTML=f?[['Altura adulta',rng(f.h)],[esArbol(f)?'Diámetro de copa':'Ancho adulto',rng(f.cp)],['Follaje',f.fo],f.es?['Esplendor',f.es]:['Crecimiento',f.cr]].filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join(''):'';
   $('#f-body').innerHTML=f?fichaHTML(f,s,t):'<div class="fx-grid"><section class="fx-card w6" style="display:block"><h2>Ficha técnica en preparación</h2><p>Todavía no publicamos la ficha de esta especie. Escribinos y nuestro equipo te pasa porte, cuidados y tamaños disponibles.</p></section>'+relHTML(s)+'</div>';
@@ -531,7 +535,7 @@ function drawCat(){$('#cat-usos').innerHTML=usosCat();$('#cat-guias').innerHTML=
   $('#res').innerHTML=r.length+' '+L(r.length===1?'especie':'especies','species')+(st.f.size||q?` <button type="button" id="clr">${L('Borrar filtros','Clear filters')}</button>`:'');
   const o=$('#ord');if(o.dataset.l!==lang){o.innerHTML=ORD.map(x=>`<option value="${x[0]}">${L(x[1],x[2])}</option>`).join('');o.dataset.l=lang;$('#ord-l').textContent=L('Ordenar','Sort by')}o.value=st.o;
   /* en el sitio publicado se escriben todas las tarjetas (para que Google vea todos los enlaces) y las que pasan de la tanda quedan ocultas */
-  $('#grid').innerHTML=r.slice(0,LIM>48?LIM:st.vis).map((s,i)=>`<article class="sp"${i>=st.vis?' hidden':''}>${s.p?`<img class="pic" loading="lazy" width="480" height="640" src="${s.p.t}" alt="${esc(s.com||(s.f&&s.f.nc)||s.sci)}">`:""}<span class="cat">${CATS[s.c]}</span><a class="sci" href="#/especie/${s.sl}">${esc(s.sci)}</a><span class="com">${esc(s.com||(s.f&&s.f.nc)||"")}</span><button class="add" data-i="${s.i}"></button></article>`).join('');
+  $('#grid').innerHTML=r.slice(0,LIM>48?LIM:st.vis).map((s,i)=>`<article class="sp"${i>=st.vis?' hidden':''}>${s.p?`<img class="pic" loading="lazy" width="480" height="640" src="${s.p.t}"${SS(s.p.t)} alt="${esc(s.com||(s.f&&s.f.nc)||s.sci)}">`:""}<span class="cat">${CATS[s.c]}</span><a class="sci" href="#/especie/${s.sl}">${esc(s.sci)}</a><span class="com">${esc(s.com||(s.f&&s.f.nc)||"")}</span><button class="add" data-i="${s.i}"></button></article>`).join('');
   $$('#grid .add').forEach(mark);$('#count').textContent=r.length+' de '+SP.length;$('#empty').hidden=!!r.length;$('#more').parentElement.hidden=r.length<=st.vis;dibAsis()}
 $('#q').oninput=e=>{st.q=e.target.value;st.vis=48;drawCat()};$('#q').form.onsubmit=e=>e.preventDefault();
 $('#more').onclick=()=>{st.vis+=48;drawCat()};
@@ -748,12 +752,12 @@ const OBRAS=[],HIST0=[
 const HISTORIAS=()=>CT.historias||HIST0;   /* CONTENIDO.historias: la lista que se armó desde el panel */
 function drawObras(k){const ob=OBRAS.filter(o=>o.s===k),hi=k==='min'||k==='pro'?HISTORIAS():[];
   $('#seg-obras').hidden=!ob.length;
-  $('#obras-g').innerHTML=ob.map((o,i)=>`<figure class="ob"><button type="button" data-o="${i}"><img loading="lazy" src="${IMG(o.f[0])}" alt="${esc(o.n)}" width="1200" height="900"></button><figcaption><b>${esc(o.n)}</b><span>${esc(o.l)}</span></figcaption></figure>`).join('');
+  $('#obras-g').innerHTML=ob.map((o,i)=>`<figure class="ob"><button type="button" data-o="${i}"><img loading="lazy" src="${IMG(o.f[0])}"${SS(o.f[0])} alt="${esc(o.n)}" width="1200" height="900"></button><figcaption><b>${esc(o.n)}</b><span>${esc(o.l)}</span></figcaption></figure>`).join('');
   $$('#obras-g button').forEach(b=>b.onclick=()=>{const o=ob[b.dataset.o];visor(o.f.map(f=>({src:IMG(f),alt:o.n,ar:'4/3'})),0,b)});
   histTira($('#seg-hist'),hi)}
 /* tira de historias de clientes: la misma pieza en el inicio y en la página de Clientes */
 function histTira(caja,hi){const f=$('.hist-f',caja);caja.hidden=!hi.length;
-  f.innerHTML=hi.map((h,i)=>`<button type="button" class="hs" data-h="${i}"><img loading="lazy" src="${IMG(h.f)}" alt="${esc(h.alt)}" width="360" height="640"></button>`).join('');
+  f.innerHTML=hi.map((h,i)=>`<button type="button" class="hs" data-h="${i}"><img loading="lazy" src="${IMG(h.f)}"${SS(h.f)} alt="${esc(h.alt)}" width="360" height="640"></button>`).join('');
   $$('.hs',f).forEach(b=>b.onclick=()=>visor(hi.map(h=>({src:IMG(h.f).replace('.webp','-grande.webp'),alt:h.alt,ar:'9/16'})),+b.dataset.h,b));
   f.scrollLeft=0;carrusel(f)}
 histTira($('#home-hist'),HISTORIAS());
@@ -796,7 +800,7 @@ function drawBlog(slug){bl.slug=slug||null;const p=slug&&POSTS.find(x=>x.sl===sl
   if(!p){$('#bl-grid').innerHTML=POSTS.filter(x=>bl.c==='all'||x.c===bl.c).map((x,i)=>bcard(x,!i&&bl.c==='all')).join('');$$('#bl-cats .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===bl.c));return}
   const t=ntx(p);seo(t.t+BR,t.x);
   $('#bl-head').innerHTML=bmeta(p,1)+`<h1>${esc(t.t)}</h1><p>${esc(t.x)}</p>`;
-  $('#bl-cover').hidden=!p.img;$('#bl-cover').innerHTML=p.img?`<img src="${IMG(p.img)}" alt="${esc(t.t)}">`:'';$('#bl-body').innerHTML=t.b;
+  $('#bl-cover').hidden=!p.img;$('#bl-cover').innerHTML=p.img?`<img src="${IMG(p.img)}"${SS(p.img,0)} alt="${esc(t.t)}">`:'';$('#bl-body').innerHTML=t.b;
   /* fotos del texto: la dirección vale desde cualquier página; los lugares para fotos que faltan solo se ven fuera del sitio publicado */
   $$('#bl-body .bl-foto').forEach(f=>{const i=$('img',f);if(!i){if(PUB||window.VDL_VOLCADO)f.remove();return}const s=i.getAttribute('src')||'';if(!/^(\/|https?:)/.test(s))i.setAttribute('src',IMG(s));i.loading='lazy';i.decoding='async'});
   /* índice: con cuatro subtítulos o más, después del recuadro «En pocas palabras» (o del primer párrafo) */

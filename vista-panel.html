@@ -504,7 +504,7 @@ footer{background:#1F3F27;color:#F5EFE4;border-radius:calc(var(--r) + 12px) calc
 .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:30px;padding:44px 0 50px;font-size:15px;color:#C3BCA6}
 .fg h3{font-family:var(--sans);font-size:13px;color:#F5EFE4;font-weight:600;margin-bottom:14px;letter-spacing:normal;word-spacing:normal;line-height:1.5;font-stretch:normal}
 .fg a{display:block;padding:4px 0;transition:color .2s}.fg a:hover{color:var(--lime)}
-.word{font-family:var(--display);font-weight:800;font-size:clamp(44px,12.4vw,236px);letter-spacing:-.035em;line-height:.76;white-space:nowrap;text-align:center;color:#28492F;user-select:none;margin-bottom:-.06em}
+.word{font-family:var(--display);font-weight:800;font-size:clamp(44px,12.4vw,236px);letter-spacing:-.035em;line-height:.76;white-space:nowrap;text-align:center;color:transparent;background:linear-gradient(#28492F,#28492F);-webkit-background-clip:text;background-clip:text;user-select:none;margin-bottom:-.06em}
 .dock{display:none}
 .toast{position:fixed;left:50%;bottom:28px;translate:-50% 300%;z-index:80;background:var(--ink);color:var(--bg);padding:13px 22px;border-radius:99px;font-weight:600;font-size:14.5px;opacity:0;visibility:hidden;transition:translate .45s var(--ease),opacity .3s,visibility .3s;box-shadow:0 14px 34px -12px rgba(0,0,0,.5)}
 .toast.show{translate:-50% 0;opacity:1;visibility:visible}
@@ -696,7 +696,7 @@ main.enter{animation:vn .5s var(--ease) both}
   .rz-sim{gap:8px}.rz-sc{height:440px}.rz-sc figcaption{left:10px;top:10px;height:26px;padding:0 10px;font-size:12px}
   .rz-et{display:flex;gap:6px;padding:0}
   .rz-et button{height:42px;min-width:42px;padding:0 15px;justify-content:center;align-items:center;gap:8px;border-radius:99px;background:var(--surface);font-size:15px;white-space:nowrap}
-  .rz-et button span{display:none}.rz-et button.on{flex:1;background:var(--ink);color:var(--bg)}.rz-et button.on span{display:inline}.rz-et button.on::before{color:inherit}
+  .rz-et button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.rz-et button.on{flex:1;background:var(--ink);color:var(--bg)}.rz-et button.on span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}.rz-et button.on::before{color:inherit}
   .rz-row{padding:24px 22px 28px}
   .rz-row ol{grid-template-columns:minmax(0,1fr);margin-top:24px}
   .rz-row li{padding:0 0 24px 32px;font-size:15px}.rz-row li:last-child{padding-bottom:0}
@@ -747,7 +747,7 @@ form.card .fld textarea{flex:1}
 <body>
 
 <nav class="nav" aria-label="Principal">
-  <a class="logo" href="#/" aria-label="Vivero de Lobos, inicio"><img data-ed="menu.f1" src="img/vivero-de-lobos-logo-blanco.svg" alt="Vivero de Lobos"></a>
+  <a class="logo" href="#/" aria-label="Vivero de Lobos, inicio"><img data-ed="menu.f1" src="img/vivero-de-lobos-logo-blanco.svg" alt="Vivero de Lobos" width="128" height="46"></a>
   <div class="links">
     <a data-ed="menu.t1" href="#/catalogo" data-nav="catalogo">Catálogo</a>
     <a data-ed="menu.t2" href="#/ejemplares" data-nav="ejemplares">Ejemplares</a>
@@ -865,7 +865,7 @@ form.card .fld textarea{flex:1}
   <div class="wrap">
     <header class="ph"><h1 data-ed="ejemplares.t1" data-en="Container-grown <span class=&quot;it&quot;>specimen trees</span>"><span class="it">Ejemplares</span> envasados</h1><p data-ed="ejemplares.t2">Somos pioneros, y el único vivero del país, en ofrecer ejemplares y semiejemplares envasados, con un sistema radicular bien desarrollado.</p></header>
     <div class="two">
-      <div class="photo"><img data-ed="ejemplares.f1" src="img/ejemplares-adultos-envasados.webp" alt="Ejemplares adultos envasados"></div>
+      <div class="photo"><img data-ed="ejemplares.f1" fetchpriority="high" width="1600" height="900" src="img/ejemplares-adultos-envasados.webp" alt="Ejemplares adultos envasados"></div>
       <div class="prose"><h2 data-ed="ejemplares.t3">Años de crecimiento, <span class="it">ya resueltos</span></h2><p data-ed="ejemplares.t4">Ofrecemos árboles y palmeras en tamaño adulto. Ahorrás años de crecimiento y lográs un impacto visual inmediato en tu obra.</p><p data-ed="ejemplares.t5">El crecimiento de las plantas envasadas se nota de manera inmediata, a diferencia de las plantas en terrón, que suelen mostrarlo después de al menos un año de plantadas.</p><a data-ed="ejemplares.t6" class="btn b-ink" style="align-self:flex-start;margin-top:auto" href="#/contacto">Consultar por ejemplares <span class="ar"></span></a></div>
     </div>
     <figure class="yt" data-yt="s0Ef1rONN8g"><img data-ed="ejemplares.f2" loading="lazy" src="img/envasado-de-ejemplares-video.webp" alt="Árboles recién envasados en macetas de cultivo con sustrato, junto a la máquina que los traslada" width="1280" height="720"><figcaption data-ed="ejemplares.t7">Video del vivero · 1 min 25 s</figcaption><h2 data-ed="ejemplares.t8"><span class="it">Así</span> se envasa <span class="it">un ejemplar</span></h2><a class="yt-play" href="https://www.youtube.com/watch?v=s0Ef1rONN8g" target="_blank" rel="noopener" aria-label="Reproducir el video: así se envasa un ejemplar"></a></figure>
@@ -1138,7 +1138,7 @@ form.card .fld textarea{flex:1}
     <p data-ed="pie.t22" class="fcopy">© 2026 Vivero de Lobos. Todos los derechos reservados. Se prohíbe la reproducción total o parcial de los textos, fotografías y videos de este sitio sin autorización previa y por escrito.</p>
     <p class="flegal"><a href="#/privacidad">Política de privacidad</a><a href="#/terminos">Términos y condiciones</a></p>
     <div class="fg">
-      <div><img data-ed="pie.f1" src="img/vivero-de-lobos-logo-blanco.svg" alt="Vivero de Lobos" style="height:46px;margin-bottom:16px"><p data-ed-no="pie.t4"><span data-ed="pie.t21">Vivero productor desde 1947.</span><br><span data-dato="dir">Ruta 205 y Turdó</span>, <span data-dato="loc">Lobos, Bs. As.</span></p></div>
+      <div><img data-ed="pie.f1" src="img/vivero-de-lobos-logo-blanco.svg" alt="Vivero de Lobos" width="128" height="46" style="height:46px;width:auto;margin-bottom:16px"><p data-ed-no="pie.t4"><span data-ed="pie.t21">Vivero productor desde 1947.</span><br><span data-dato="dir">Ruta 205 y Turdó</span>, <span data-dato="loc">Lobos, Bs. As.</span></p></div>
       <div><h3 data-ed="pie.t5">Sitio</h3><a data-ed="pie.t6" href="#/catalogo">Catálogo</a><a data-ed="pie.t7" href="#/ejemplares">Ejemplares</a><a data-ed="pie.t8" href="#/empresa">Empresa</a><a data-ed="pie.t9" href="#/blog">Blog</a><a data-ed="pie.t10" href="#/contacto">Contacto</a><a href="#/comprar">Cómo comprar</a></div>
       <div><h3>Guías</h3><a href="#/guia/nat">Plantas nativas</a><a href="#/guia/ver">Árboles para vereda</a><a href="#/guia/rap">Crecimiento rápido</a></div>
       <div><h3 data-ed="pie.t11">Clientes</h3><a data-ed="pie.t12" href="#/clientes?s=min">Minoristas</a><a data-ed="pie.t13" href="#/clientes?s=pro">Proyectos y desarrollos</a><a data-ed="pie.t14" href="#/clientes?s=ofi">Organismos oficiales</a><a data-ed="pie.t15" href="#/clientes?s=exp">Comercio exterior</a></div>
@@ -1184,7 +1184,7 @@ function aplicarContenido(l){const T=CT.textos||{},F=CT.fotos||{};
   $$('[data-en]').forEach(e=>{if(e._es==null)e._es=e.innerHTML;if(T[e.dataset.ed])return;const h=l==='en'?e.dataset.en:e._es;if(e.innerHTML!==h)e.innerHTML=h});
   for(const k in T){const v=T[k],h=l==='en'&&v.en!=null?v.en:v.es;if(h!=null)$$('[data-ed="'+k+'"]').forEach(e=>{if(e.innerHTML!==h)e.innerHTML=h})}
   for(const k in F){const v=F[k],alt=l==='en'&&v.alt_en!=null?v.alt_en:v.alt;$$('img[data-ed="'+k+'"]').forEach(e=>{
-    if(v.src)['src','data-src'].forEach(a=>{if(e.getAttribute(a)&&e.getAttribute(a)!==v.src){e.setAttribute(a,v.src);e.removeAttribute('data-movil-src');e.parentElement.tagName==='PICTURE'&&e.parentElement.querySelectorAll('source').forEach(s=>s.remove())}}); /* foto cambiada desde el panel: también en celular */
+    if(v.src)['src','data-src'].forEach(a=>{if(e.getAttribute(a)&&e.getAttribute(a)!==v.src){e.setAttribute(a,v.src);e.removeAttribute('data-movil-src');e.removeAttribute('srcset');e.parentElement.tagName==='PICTURE'&&e.parentElement.querySelectorAll('source').forEach(s=>s.remove())}}); /* foto cambiada desde el panel: también en celular */
     if(alt!=null&&e.getAttribute('alt')!==alt)e.setAttribute('alt',alt)})}}
 aplicarContenido('es');
 /* datos del negocio que se repiten en el sitio. Los de fábrica van acá (JSON, en un renglón: también los lee armar-sitio.py);
@@ -1310,7 +1310,10 @@ function fromPath(){const s=location.pathname.split('/').filter(Boolean),e=LX(s[
   const q=p.toString();return h+(q?'?'+q:'')}
 const here=()=>window.VDL_RUTA||(PUB?fromPath():location.hash.slice(2)||'inicio'); /* VDL_RUTA: la fija armar-sitio.py al recorrer las rutas */
 function go(h,rep,quiet){if(PUB){history[rep?'replaceState':'pushState'](null,'',toPath(h));quiet||route()}else if(quiet)history.replaceState(null,'',h);else if(rep)location.replace(location.href.split('#')[0]+h);else location.hash=h}   /* dirección completa: si la llama el panel, «#/…» solo se leería contra la dirección del panel */
-const IMG=u=>PUB?'/'+u:u;if(PUB)Object.values(window.FOTOS||{}).forEach(p=>{p.t='/'+p.t;p.g=p.g.map(u=>'/'+u);if(p.d)p.d=p.d.map(u=>'/'+u)});
+const IMG=u=>PUB?'/'+u:u;
+/* fotos con versiones chicas (las arma armar-sitio.py en el sitio publicado): srcset para que el celular baje la que alcanza
+   (lo mismo que con_srcset() en armar-sitio.py, así una foto que se vuelve a dibujar elige el mismo archivo y no se baja dos veces) */
+const SS=(u,lz=1)=>{const r=(u||'').replace(/^\//,''),w=(window.VDL_IMG||{})[r];return w?` srcset="${w.map(x=>'/'+(x===w[w.length-1]?r:r.slice(0,-5)+'.w'+x+'.webp')+' '+x+'w').join(', ')}" sizes="${lz?'auto, 100vw':'(max-width:900px) 100vw, 50vw'}"`:''};if(PUB)Object.values(window.FOTOS||{}).forEach(p=>{p.t='/'+p.t;p.g=p.g.map(u=>'/'+u);if(p.d)p.d=p.d.map(u=>'/'+u)});
 let TR=s=>s;const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
 /* especies: lo que se cambió desde el panel (CONTENIDO.especies: {nombre científico: {com, f:{dato de la ficha: valor}, en:{…}, p:{t, g:[fotos], o}}})
    pisa al nombre común, a la ficha y a las fotos de fábrica. En la ficha, un dato vacío ('' o null) lo borra. com0, f0 y p0 guardan lo de fábrica. */
@@ -1387,7 +1390,7 @@ for(const k in CT.seo||{}){const p=SEOP[k],o=CT.seo[k];if(p)['es','en'].forEach(
 /* equipo de ventas (página Empresa): el de fábrica es la lista escrita en la página; CONTENIDO.equipo ([{f, n, c, c_en}]) la reemplaza entera */
 const EQ0=PUB?null:$$('.eq li').map(e=>({f:$('img',e).getAttribute('src'),n:$('b',e).textContent,c:$('span',e).textContent}));
 function drawEquipo(){const q=CT.equipo;if(!q||PUB)return;$('.eq').hidden=!q.length;
-  $('.eq ul').innerHTML=q.map(p=>`<li><img loading="lazy" width="600" height="600" src="${esc(p.f)}" alt="${esc(p.n+', '+lc(p.c)+' de Vivero de Lobos')}"><b>${esc(p.n)}</b><span>${esc(lang==='en'&&p.c_en?p.c_en:p.c)}</span></li>`).join('')}
+  $('.eq ul').innerHTML=q.map(p=>`<li><img loading="lazy" width="600" height="600" src="${esc(p.f)}"${SS(p.f)} alt="${esc(p.n+', '+lc(p.c)+' de Vivero de Lobos')}"><b>${esc(p.n)}</b><span>${esc(lang==='en'&&p.c_en?p.c_en:p.c)}</span></li>`).join('')}
 aplicarDatos(lang);drawEquipo();
 /* categorías del catálogo: complemento del título y texto de presentación (español, inglés); {n} es la cantidad de especies */
 /* catálogo en portugués: [nombre de la categoría, lo que sigue en el título, descripción] */
@@ -1650,7 +1653,7 @@ function showFicha(sl){const s=SP.find(x=>x.sl===sl);if(!s)return false;cur=s;fq
     +(s.g?`<a class="fx-ej" href="#/ejemplares">${L('Se consigue como ejemplar envasado','Available as a container-grown specimen')} <span class="ar"></span></a>`:'')}
   /* fotos: el árbol entero en vertical y, al lado, cuadrados con los detalles de flor, hoja o fruto y las demás fotos; cada una se abre entera */
   {const p=s.p,nom=tp===s.sci?tp:tp+' ('+s.sci+')',fs=p?[{u:p.g[0],alt:nom,o:p.o},...(p.d||[]).map(u=>({u,alt:L('Detalle de ','Detail of ')+nom})),...p.g.slice(1).map(u=>({u,alt:nom}))].slice(0,3):[];
-   $('#f-fotos').innerHTML=fs.map((x,i)=>`<button type="button" class="${i?'q':'v'}"><img ${i?'loading="lazy"':'fetchpriority="high"'} src="${x.u}" alt="${esc(x.alt)}"${x.o?` style="object-position:${x.o}"`:''}></button>`).join('');
+   $('#f-fotos').innerHTML=fs.map((x,i)=>`<button type="button" class="${i?'q':'v'}"><img ${i?'loading="lazy"':'fetchpriority="high"'} src="${x.u}"${SS(x.u,i)} alt="${esc(x.alt)}"${x.o?` style="object-position:${x.o}"`:''}></button>`).join('');
    $$('#f-fotos button').forEach((b,i)=>b.onclick=()=>visor(fs.map(x=>({src:x.u,alt:x.alt,ar:'auto'})),i,b))}
   $('#f-stats').innerHTML=f?[['Altura adulta',rng(f.h)],[esArbol(f)?'Diámetro de copa':'Ancho adulto',rng(f.cp)],['Follaje',f.fo],f.es?['Esplendor',f.es]:['Crecimiento',f.cr]].filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join(''):'';
   $('#f-body').innerHTML=f?fichaHTML(f,s,t):'<div class="fx-grid"><section class="fx-card w6" style="display:block"><h2>Ficha técnica en preparación</h2><p>Todavía no publicamos la ficha de esta especie. Escribinos y nuestro equipo te pasa porte, cuidados y tamaños disponibles.</p></section>'+relHTML(s)+'</div>';
@@ -1706,7 +1709,7 @@ function drawCat(){$('#cat-usos').innerHTML=usosCat();$('#cat-guias').innerHTML=
   $('#res').innerHTML=r.length+' '+L(r.length===1?'especie':'especies','species')+(st.f.size||q?` <button type="button" id="clr">${L('Borrar filtros','Clear filters')}</button>`:'');
   const o=$('#ord');if(o.dataset.l!==lang){o.innerHTML=ORD.map(x=>`<option value="${x[0]}">${L(x[1],x[2])}</option>`).join('');o.dataset.l=lang;$('#ord-l').textContent=L('Ordenar','Sort by')}o.value=st.o;
   /* en el sitio publicado se escriben todas las tarjetas (para que Google vea todos los enlaces) y las que pasan de la tanda quedan ocultas */
-  $('#grid').innerHTML=r.slice(0,LIM>48?LIM:st.vis).map((s,i)=>`<article class="sp"${i>=st.vis?' hidden':''}>${s.p?`<img class="pic" loading="lazy" width="480" height="640" src="${s.p.t}" alt="${esc(s.com||(s.f&&s.f.nc)||s.sci)}">`:""}<span class="cat">${CATS[s.c]}</span><a class="sci" href="#/especie/${s.sl}">${esc(s.sci)}</a><span class="com">${esc(s.com||(s.f&&s.f.nc)||"")}</span><button class="add" data-i="${s.i}"></button></article>`).join('');
+  $('#grid').innerHTML=r.slice(0,LIM>48?LIM:st.vis).map((s,i)=>`<article class="sp"${i>=st.vis?' hidden':''}>${s.p?`<img class="pic" loading="lazy" width="480" height="640" src="${s.p.t}"${SS(s.p.t)} alt="${esc(s.com||(s.f&&s.f.nc)||s.sci)}">`:""}<span class="cat">${CATS[s.c]}</span><a class="sci" href="#/especie/${s.sl}">${esc(s.sci)}</a><span class="com">${esc(s.com||(s.f&&s.f.nc)||"")}</span><button class="add" data-i="${s.i}"></button></article>`).join('');
   $$('#grid .add').forEach(mark);$('#count').textContent=r.length+' de '+SP.length;$('#empty').hidden=!!r.length;$('#more').parentElement.hidden=r.length<=st.vis;dibAsis()}
 $('#q').oninput=e=>{st.q=e.target.value;st.vis=48;drawCat()};$('#q').form.onsubmit=e=>e.preventDefault();
 $('#more').onclick=()=>{st.vis+=48;drawCat()};
@@ -1923,12 +1926,12 @@ const OBRAS=[],HIST0=[
 const HISTORIAS=()=>CT.historias||HIST0;   /* CONTENIDO.historias: la lista que se armó desde el panel */
 function drawObras(k){const ob=OBRAS.filter(o=>o.s===k),hi=k==='min'||k==='pro'?HISTORIAS():[];
   $('#seg-obras').hidden=!ob.length;
-  $('#obras-g').innerHTML=ob.map((o,i)=>`<figure class="ob"><button type="button" data-o="${i}"><img loading="lazy" src="${IMG(o.f[0])}" alt="${esc(o.n)}" width="1200" height="900"></button><figcaption><b>${esc(o.n)}</b><span>${esc(o.l)}</span></figcaption></figure>`).join('');
+  $('#obras-g').innerHTML=ob.map((o,i)=>`<figure class="ob"><button type="button" data-o="${i}"><img loading="lazy" src="${IMG(o.f[0])}"${SS(o.f[0])} alt="${esc(o.n)}" width="1200" height="900"></button><figcaption><b>${esc(o.n)}</b><span>${esc(o.l)}</span></figcaption></figure>`).join('');
   $$('#obras-g button').forEach(b=>b.onclick=()=>{const o=ob[b.dataset.o];visor(o.f.map(f=>({src:IMG(f),alt:o.n,ar:'4/3'})),0,b)});
   histTira($('#seg-hist'),hi)}
 /* tira de historias de clientes: la misma pieza en el inicio y en la página de Clientes */
 function histTira(caja,hi){const f=$('.hist-f',caja);caja.hidden=!hi.length;
-  f.innerHTML=hi.map((h,i)=>`<button type="button" class="hs" data-h="${i}"><img loading="lazy" src="${IMG(h.f)}" alt="${esc(h.alt)}" width="360" height="640"></button>`).join('');
+  f.innerHTML=hi.map((h,i)=>`<button type="button" class="hs" data-h="${i}"><img loading="lazy" src="${IMG(h.f)}"${SS(h.f)} alt="${esc(h.alt)}" width="360" height="640"></button>`).join('');
   $$('.hs',f).forEach(b=>b.onclick=()=>visor(hi.map(h=>({src:IMG(h.f).replace('.webp','-grande.webp'),alt:h.alt,ar:'9/16'})),+b.dataset.h,b));
   f.scrollLeft=0;carrusel(f)}
 histTira($('#home-hist'),HISTORIAS());
@@ -1971,7 +1974,7 @@ function drawBlog(slug){bl.slug=slug||null;const p=slug&&POSTS.find(x=>x.sl===sl
   if(!p){$('#bl-grid').innerHTML=POSTS.filter(x=>bl.c==='all'||x.c===bl.c).map((x,i)=>bcard(x,!i&&bl.c==='all')).join('');$$('#bl-cats .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===bl.c));return}
   const t=ntx(p);seo(t.t+BR,t.x);
   $('#bl-head').innerHTML=bmeta(p,1)+`<h1>${esc(t.t)}</h1><p>${esc(t.x)}</p>`;
-  $('#bl-cover').hidden=!p.img;$('#bl-cover').innerHTML=p.img?`<img src="${IMG(p.img)}" alt="${esc(t.t)}">`:'';$('#bl-body').innerHTML=t.b;
+  $('#bl-cover').hidden=!p.img;$('#bl-cover').innerHTML=p.img?`<img src="${IMG(p.img)}"${SS(p.img,0)} alt="${esc(t.t)}">`:'';$('#bl-body').innerHTML=t.b;
   /* fotos del texto: la dirección vale desde cualquier página; los lugares para fotos que faltan solo se ven fuera del sitio publicado */
   $$('#bl-body .bl-foto').forEach(f=>{const i=$('img',f);if(!i){if(PUB||window.VDL_VOLCADO)f.remove();return}const s=i.getAttribute('src')||'';if(!/^(\/|https?:)/.test(s))i.setAttribute('src',IMG(s));i.loading='lazy';i.decoding='async'});
   /* índice: con cuatro subtítulos o más, después del recuadro «En pocas palabras» (o del primer párrafo) */

@@ -353,12 +353,19 @@ const REFS={
 const USO={'Jardín pequeño':'jp','Parque':'pq','Vereda':'ve','Alineación':'ca','Plaza / espacio público':'pz','Maceta / contenedor':'ma','Seto / cerco':'se','Cortina rompeviento':'cv','Borde de agua':'ag','Punto focal de otoño':'ot'};
 const VIC={a:'jp',b:'pq',c:'ro',d:'ta',e:'cs',f:'ma',g:'ai',h:'gr',i:'bq',j:'bo',k:'se',l:'sl',m:'cv',n:'ca',o:'ve',p:'vi',q:'po',r:'mar',s:'as',t:'fp',M:'fp',u:'hp',v:'me',w:'pa',x:'ph',A:'sol',B:'ms',C:'sb',H:'fc'};
 const EXPO=/^(sol|ms|sb)$/;
-function refsHTML(f){if(f.ic){const k=[...f.ic].map(c=>VIC[c]).filter(Boolean).sort((a,b)=>EXPO.test(b)-EXPO.test(a));(f.rf||'').split(' ').forEach(x=>x&&k.push(x));const ic=g=>`<svg viewBox="0 0 24 24" aria-hidden="true">${g}</svg>`;
-    return (f.z?`<div class="z">${ic(`<text x="12" y="16" text-anchor="middle">${esc(f.z)}</text>`)}<span>Zona de rusticidad ${esc(f.z)}</span></div>`:'')+[...new Set(k)].filter(x=>REFS[x]).map(x=>`<div>${ic(REFS[x][1])}<span>${REFS[x][0]}</span></div>`).join('')}
-  const k=f.ex?[norm(f.ex).startsWith('sol pleno')?'sol':/media/i.test(f.ex)?'ms':'sb']:[];(f.us||[]).forEach(u=>USO[u]&&k.push(USO[u]));
-  if(f.co&&f.co!=='Poco relevante')k.push('ot');if(f.fv&&!f.fv.startsWith('Poco'))k.push('fl');if(f.he==='Alta')k.push('he');(f.rf||'').split(' ').forEach(x=>x&&k.push(x));
-  const ic=g=>`<svg viewBox="0 0 24 24" aria-hidden="true">${g}</svg>`;
-  return (f.z?`<div class="z">${ic(`<text x="12" y="16" text-anchor="middle">${esc(f.z)}</text>`)}<span>Zona de rusticidad ${esc(f.z)}</span></div>`:'')+[...new Set(k)].filter(x=>REFS[x]).map(x=>`<div>${ic(REFS[x][1])}<span>${REFS[x][0]}</span></div>`).join('')}
+function refKeys(f){let k;if(f.ic){k=[...f.ic].map(c=>VIC[c]).filter(Boolean).sort((a,b)=>EXPO.test(b)-EXPO.test(a))}
+  else{k=f.ex?[norm(f.ex).startsWith('sol pleno')?'sol':/media/i.test(f.ex)?'ms':'sb']:[];(f.us||[]).forEach(u=>USO[u]&&k.push(USO[u]));
+  if(f.co&&f.co!=='Poco relevante')k.push('ot');if(f.fv&&!f.fv.startsWith('Poco'))k.push('fl');if(f.he==='Alta')k.push('he')}
+  (f.rf||'').split(' ').forEach(x=>x&&k.push(x));return[...new Set(k)].filter(x=>REFS[x])}
+function refsHTML(f){const ic=g=>`<svg viewBox="0 0 24 24" aria-hidden="true">${g}</svg>`;
+  return (f.z?`<div class="z">${ic(`<text x="12" y="16" text-anchor="middle">${esc(f.z)}</text>`)}<span>Zona de rusticidad ${esc(f.z)}</span></div>`:'')+refKeys(f).map(x=>`<div>${ic(REFS[x][1])}<span>${REFS[x][0]}</span></div>`).join('')}
+/* tarjeta del catálogo: la exposición y las dos características que más distinguen a la especie */
+const ICP=['so','na','he','sq','an','as','mar','ca','ve','fp','me','ot','fl','vi','po','cv','se','ma','jp','pq'];
+const ICF={g:'fill="#A9C7B5"',s:'fill="#EAB889"',t:'fill="#E0CAA3"',w:'fill="#C9DCD2"',c:'fill="#FFFCF7"',k:'fill="#7D6856"',o:'fill="rgba(43,33,24,.16)" stroke="none"',lc:'stroke="#F5EFE4"'};
+/* cada dibujo va una sola vez en la página (#ic-spr) y las tarjetas lo nombran con <use>: así el catálogo no pesa más */
+function icSprite(){if($('#ic-spr'))return;$('#grid').insertAdjacentHTML('beforebegin',`<svg id="ic-spr" width="0" height="0" style="position:absolute" aria-hidden="true">${ICP.concat(['sol','ms','sb']).map(x=>`<symbol id="ic-${x}" viewBox="0 0 24 24">${REFS[x][1].replace(/class="(\w+)"/g,(m,c)=>ICF[c]||'')}</symbol>`).join('')}</svg>`)}
+function cardIcs(f){if(!f)return'';const k=refKeys(f),e=k.find(x=>EXPO.test(x)),o=ICP.filter(x=>k.includes(x)).slice(0,e?2:3);
+  return [e,...o].filter(Boolean).map(x=>`<i role="img" title="${REFS[x][0]}"><svg><use href="#ic-${x}"/></svg></i>`).join('').replace(/^(.+)$/,'<span class="ics">$1</span>')}
 function treeSVG(f){const H=f.h[1],W=f.cp[1],sc=178/Math.max(H,6),g=214,th=H*sc,cw=Math.min(W*sc,220),cx=160,top=g-th,ch=th*.76,tw=Math.max(4,th*.04),fc=norm(f.fc0||f.fc||'');let c;
   if(fc.startsWith('piramidal')||fc==='columnar')c=`<path d="M${cx} ${top}Q${cx+cw*.62} ${top+ch*.8} ${cx+cw/2} ${top+ch}Q${cx} ${top+ch*1.1} ${cx-cw/2} ${top+ch}Q${cx-cw*.62} ${top+ch*.8} ${cx} ${top}Z"/>`;
   else if(fc==='llorona')c=`<path d="M${cx-cw/2} ${g-th*.12}Q${cx-cw*.56} ${top} ${cx} ${top}Q${cx+cw*.56} ${top} ${cx+cw/2} ${g-th*.12}Q${cx+cw*.3} ${top+ch*.7} ${cx} ${top+ch*.62}Q${cx-cw*.3} ${top+ch*.7} ${cx-cw/2} ${g-th*.12}Z"/>`;
@@ -537,7 +544,7 @@ function drawCat(){$('#cat-usos').innerHTML=usosCat();$('#cat-guias').innerHTML=
   $('#res').innerHTML=r.length+' '+L(r.length===1?'especie':'especies','species')+(st.f.size||q?` <button type="button" id="clr">${L('Borrar filtros','Clear filters')}</button>`:'');
   const o=$('#ord');if(o.dataset.l!==lang){o.innerHTML=ORD.map(x=>`<option value="${x[0]}">${L(x[1],x[2])}</option>`).join('');o.dataset.l=lang;$('#ord-l').textContent=L('Ordenar','Sort by')}o.value=st.o;
   /* en el sitio publicado se escriben todas las tarjetas (para que Google vea todos los enlaces) y las que pasan de la tanda quedan ocultas */
-  $('#grid').innerHTML=r.slice(0,LIM>48?LIM:st.vis).map((s,i)=>`<article class="sp"${i>=st.vis?' hidden':''}>${s.p?`<img class="pic" loading="lazy" width="480" height="640" src="${s.p.t}"${SS(s.p.t)} alt="${esc(s.com||(s.f&&s.f.nc)||s.sci)}">`:""}<span class="cat">${CATS[s.c]}</span><a class="sci" href="#/especie/${s.sl}">${esc(s.sci)}</a><span class="com">${esc(s.com||(s.f&&s.f.nc)||"")}</span><button class="add" data-i="${s.i}"></button></article>`).join('');
+  icSprite();$('#grid').innerHTML=r.slice(0,LIM>48?LIM:st.vis).map((s,i)=>`<article class="sp"${i>=st.vis?' hidden':''}>${s.p?`<img class="pic" loading="lazy" width="480" height="640" src="${s.p.t}"${SS(s.p.t)} alt="${esc(s.com||(s.f&&s.f.nc)||s.sci)}">`:""}<span class="cat">${CATS[s.c]}</span><a class="sci" href="#/especie/${s.sl}">${esc(s.sci)}</a><span class="com">${esc(s.com||(s.f&&s.f.nc)||"")}</span>${cardIcs(s.f)}<button class="add" data-i="${s.i}"></button></article>`).join('');
   $$('#grid .add').forEach(mark);$('#count').textContent=r.length+' de '+SP.length;$('#empty').hidden=!!r.length;$('#more').parentElement.hidden=r.length<=st.vis;dibAsis()}
 $('#q').oninput=e=>{st.q=e.target.value;st.vis=48;drawCat()};$('#q').form.onsubmit=e=>e.preventDefault();
 $('#more').onclick=()=>{st.vis+=48;drawCat()};
@@ -566,7 +573,7 @@ $('#atog').onclick=()=>{asis.abierto=true;asis.i=0;asis.r=[];dibAsis();$('#asis'
 $('#asis').onclick=e=>{const o=e.target.closest('[data-o]'),a=e.target.closest('[data-a]');
   if(o){asis.r[asis.i]=+o.dataset.o;if(++asis.i<ASIS.length)dibAsis();else aplicarAsis();return}
   if(!a)return;const k=a.dataset.a;if(k==='x'){asis.abierto=false;asis.fin=null}else if(k==='v')asis.i--;else if(k==='o'){asis.abierto=true;asis.i=0}dibAsis()};
-$('#grid').onclick=e=>{const a=e.target.closest('.add');if(a)toggle(SP[a.dataset.i].n)};
+$('#grid').onclick=e=>{const a=e.target.closest('.add');if(a)toggle(SP[a.dataset.i].n);else if(e.target.closest('.ics'))e.target.closest('.sp').querySelector('.sci').click()};
 
 /* ---- inicio ---- */
 /* guías en portugués: título, bajada, nota, grupos y textos para Google ({n} = cantidad) */

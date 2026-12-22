@@ -258,29 +258,6 @@ section{padding:90px 0}
 /* ---------- ficha técnica ---------- */
 .back{display:inline-flex;gap:8px;font-size:14px;font-weight:600;color:var(--muted);margin:4px 0 20px}
 a.back:hover,.back a:hover{color:var(--ink)}
-.fx-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:14px;align-items:start;margin-bottom:14px}
-.fx-h{background:var(--surface);border-radius:var(--r);padding:clamp(22px,3.2vw,46px)}
-.fx-h h1{font-size:clamp(42px,6.2vw,100px);font-weight:750;letter-spacing:-.015em;line-height:.92;margin:0 0 10px;text-wrap:balance}
-.fx-sci{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.6vw,36px);color:var(--muted);line-height:1.1}
-.fx-lead{font-size:clamp(17px,1.5vw,20px);max-width:580px;margin-top:20px}
-.fx-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
-.fx-stats:empty{display:none}
-.fx-fotos{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:1fr 1fr;gap:10px;margin-top:26px}.fx-fotos:has(.v:only-child){grid-template-columns:1fr;max-width:440px}.fx-fotos:empty{display:none}
-.fx-fotos button{position:relative;min-width:0;border-radius:16px;overflow:hidden;background:#27452F;cursor:zoom-in}
-.fx-fotos .v{grid-row:1/3;aspect-ratio:3/4}.fx-fotos .q:nth-child(2):last-child{grid-row:2}
-.fx-fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .9s var(--ease)}.fx-fotos button:hover img{scale:1.04}
-.fx-stats div{background:var(--bg);border-radius:18px;padding:14px 16px}
-.fx-stats span{display:block;font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
-.fx-stats b{font-family:var(--display);font-stretch:84%;font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.01em;line-height:1.1;display:block;margin-top:6px}
-.fx-buy{background:var(--surface);border-radius:var(--r);padding:26px;position:sticky;top:96px;display:flex;flex-direction:column}
-.fx-buy .lbl{font-family:var(--display);font-stretch:84%;font-size:24px;font-weight:700;letter-spacing:-.01em;margin-bottom:16px}
-.fx-buy .facts{margin-bottom:0}.fx-buy .facts div{padding:12px 0;align-items:center}
-.fx-buy .facts b{text-align:right;max-width:64%;font-weight:600;display:inline-flex;align-items:center;justify-content:flex-end;gap:10px}
-/* el presupuesto queda en una franja al pie del panel: cantidad + sumar, y debajo las dos acciones secundarias */
-.fx-act{display:flex;align-items:center;gap:10px;margin-top:20px}.fx-act .btn{flex:1;justify-content:center}
-.fx-alt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 18px;margin-top:10px}
-.fx-alt a,.fx-alt button{padding:9px 0;font-size:14px;font-weight:500;color:var(--muted);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line);transition:color .2s}
-.fx-alt a:hover,.fx-alt button:hover{color:var(--ink)}
 .fx-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
 .fx-card{background:var(--surface);border-radius:var(--r);padding:26px;grid-column:span 2}
 .fx-card.w6{grid-column:span 6}
@@ -302,19 +279,7 @@ a.back:hover,.back a:hover{color:var(--ink)}
 .fx-card .facts b{text-align:right;max-width:64%;font-weight:600;display:inline-flex;align-items:center;justify-content:flex-end;gap:10px}
 .fx-card>p{color:var(--muted);font-size:17px;max-width:900px}
 .mt{display:inline-flex;gap:3px;flex:none}.mt i{width:8px;height:8px;border-radius:50%;background:var(--line)}.mt i.on{background:var(--mint)}
-.fx-scale svg{width:100%;height:auto;display:block;color:var(--muted)}
-.fx-scale small{display:block;font-size:13px;color:var(--muted);margin-top:8px}
-.fx-usos{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.fx-prod-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:36px;align-items:start}.fx-prod-in:not(:has(.fx-pasos)){grid-template-columns:1fr}
-.fx-pasos{list-style:none;counter-reset:p;display:grid;gap:14px;margin:0;padding:0}.fx-pasos li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;gap:10px;color:var(--muted);line-height:1.5}
-.fx-pasos li::before{content:counter(p);width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--ink);font-weight:600;font-size:13px;display:grid;place-items:center}
-.fx-tams h3{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--muted);letter-spacing:normal;margin-bottom:6px;word-spacing:normal;font-stretch:normal;line-height:1.5}
-.fx-tam{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}.fx-tam>span{font-weight:600;font-size:14px}
-.fx-tam div{display:flex;flex-wrap:wrap;gap:6px}.fx-tam b{font-weight:500;font-size:13.5px;padding:5px 11px;border-radius:99px;background:var(--soft)}
-.fx-rev{margin:22px 0 0;display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px}.fx-rev span{width:24px;height:24px;border-radius:50%;background:#1F3F27;color:#F5EFE4;display:grid;place-items:center;font-size:13px;flex:none}
-.fx-tams small{display:block;margin-top:12px;color:var(--muted);font-size:13px;line-height:1.5}.fx-tams small a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-@media (max-width:640px){.fx-prod-in{grid-template-columns:1fr;gap:22px}.fx-tam{grid-template-columns:1fr;gap:6px}}
-.fx-usos span{padding:6px 12px;border-radius:99px;background:var(--soft);font-size:13.5px;font-weight:500}
+.fx-rev{margin:18px 0 0;display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px}.fx-rev span{width:24px;height:24px;border-radius:50%;background:#1F3F27;color:#F5EFE4;display:grid;place-items:center;font-size:13px;flex:none}
 .vb{padding:5px 12px;border-radius:99px;font-size:13.5px;font-weight:600;background:var(--soft)}
 .vb.ok{background:var(--lime);color:#2B2118}.vb.no{background:none;border:1px solid var(--line)}
 .refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px 18px}
@@ -325,10 +290,65 @@ a.back:hover,.back a:hover{color:var(--ink)}
 .sp .ics svg{display:block;width:34px;height:34px;padding:5px;border-radius:50%;background:var(--soft);fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:background .3s}.sp:hover .ics svg{background:var(--bg)}
 .refs .z svg{background:var(--lime);color:#2B2118}
 .refs text{fill:var(--ink);stroke:none;font:700 11px var(--sans)}.refs text.p{font-size:6.4px;font-weight:600}
-.fx-note{font-size:13px;color:var(--muted);margin:18px 4px 0;max-width:780px}
 .fx-print{display:none}
-.fx-solo-print{display:none}
-@media print{.fx-solo-print{display:block}}
+/* ---------- página de cada especie: una sola lámina, con la foto (o el dibujo a escala) a la izquierda ---------- */
+.es{background:var(--surface);border-radius:var(--r);overflow:hidden}
+.es-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.es-top:has(.es-ph:empty){grid-template-columns:minmax(0,1fr)}.es-ph:empty{display:none}
+.es-ph{position:relative;min-height:640px;background:var(--soft)}
+.es-ph>.v{position:absolute;inset:0;width:100%;overflow:hidden;cursor:zoom-in}.es-ph>.v img{width:100%;height:100%;object-fit:cover;transition:scale .9s var(--ease)}.es-ph>.v:hover img{scale:1.03}
+.es-min{position:absolute;left:18px;bottom:18px;display:flex;gap:10px}.es-min button{width:104px;height:104px;border-radius:16px;overflow:hidden;border:3px solid var(--surface);cursor:zoom-in}.es-min img{width:100%;height:100%;object-fit:cover}
+.es-dib{position:absolute;inset:0;padding:34px 30px 54px}.es-dib svg{width:100%;height:100%;display:block}.es-dib small{position:absolute;left:0;right:0;bottom:20px;text-align:center;font-size:13px;color:var(--muted)}
+.es svg.pl text{font:600 15px var(--sans);fill:var(--ink)}
+.es-h{padding:clamp(28px,3.4vw,52px);display:flex;flex-direction:column;justify-content:center}
+.es-h h1{font-size:clamp(38px,4.7vw,72px);letter-spacing:-.015em;line-height:.96;text-wrap:balance;overflow-wrap:break-word}
+.es-sci{font-family:var(--serif);font-style:italic;font-size:clamp(21px,2vw,29px);color:var(--muted);line-height:1.15;margin-top:8px}.es-sci:empty{display:none}
+.es-lead{font-size:17.5px;max-width:52ch;margin-top:18px}
+.es-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 22px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}.es-key:empty{display:none}
+.es-key span{display:block;font-size:13.5px;color:var(--muted)}.es-key b{display:block;font-family:var(--display);font-stretch:84%;font-weight:700;font-size:21px;line-height:1.12;margin-top:3px;word-spacing:-.1em}
+.es-buy{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.es-top:has(.es-ph:empty) .es-buy{max-width:640px}.es-tm{display:grid;gap:7px}.es-tm div{display:grid;grid-template-columns:140px 1fr;gap:12px;font-size:15px}.es-tm span{color:var(--muted)}.es-tm b{font-weight:600}
+.es-lk{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;font-size:14px}.es-lk a,.es-lk button,.es-mas,.es-pdf{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line);transition:text-decoration-color .2s}.es-lk a:hover,.es-lk button:hover,.es-mas:hover,.es-pdf:hover{text-decoration-color:currentColor}
+.es-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}.es-act .b-lime{flex:1}.es-act .qty button{width:40px;height:40px}
+.es-s{padding:clamp(38px,4.6vw,66px) clamp(22px,3.8vw,56px)}.es-s+.es-s{border-top:1px solid var(--line)}.es-s+.es-tam,.es-tam+.es-s{border-top:0}
+.es-s h2{font-size:clamp(27px,2.7vw,38px);margin-bottom:22px}.es-s h3{font-family:var(--sans);font-size:15px;font-weight:600;letter-spacing:normal;word-spacing:normal;font-stretch:normal;line-height:1.4}
+/* cómo es: texto, calendario del año y, si hay, la foto de detalle y el porte a escala */
+.es-como{display:grid;gap:40px clamp(30px,4.4vw,64px);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.es-como>div>p{font-size:17px;line-height:1.62;max-width:62ch}.es-como>:only-child{grid-column:1/3}
+.es-vis{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;align-items:stretch}.es-vis figure{position:relative;background:var(--soft);border-radius:var(--r-s);min-height:360px}.es-vis .es-dib{padding:22px 18px 46px}.es-vis .es-dib small{bottom:15px}
+.es-vis button{position:absolute;inset:0;width:100%;border-radius:var(--r-s);overflow:hidden;cursor:zoom-in}.es-vis img{width:100%;height:100%;object-fit:cover}
+.es-cal{display:grid;grid-template-columns:82px repeat(8,minmax(0,1fr));gap:9px 0;align-items:center;font-size:13.5px}.es-como p+.es-cal{margin-top:30px}
+.es-cal b{grid-row:1;grid-column:span 2;font-weight:600;padding-left:9px;border-left:1px solid var(--line);line-height:1.3}.es-cal b:first-child{grid-column:2/span 2}.es-cal span{grid-column:1;grid-row:var(--f);color:var(--muted)}.es-cal i{height:18px;border-radius:99px;grid-row:var(--f)}
+/* usos y rasgos */
+.es-ref{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(30px,4.4vw,64px)}.es-ref>:only-child{grid-column:1/3}.es-ref .refs{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+/* tamaños: franja verde */
+.es-tam{background:#1F3F27;color:#F5EFE4;--line:#3B5C46;--muted:#C9C3AE;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px clamp(30px,4.4vw,64px)}
+.es-tam ol{list-style:none;counter-reset:p;display:grid;gap:14px;padding:0}.es-tam li{counter-increment:p;display:grid;grid-template-columns:26px 1fr;color:var(--muted);font-size:15.5px}.es-tam li::before{content:counter(p);color:#EAB889;font-weight:600}
+.es-tam dl{border-bottom:1px solid var(--line)}.es-tam dl div{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}.es-tam dt{font-weight:600}.es-tam dd{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:4px 20px;color:var(--muted);font-size:15px}.es-tam dd b{font-weight:600;color:#F5EFE4}
+.es-tam small{display:block;margin-top:14px;color:var(--muted);font-size:13px}.es-tam small a{color:#F5EFE4;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+/* ficha técnica: una sola tabla en columnas */
+.es-ft-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px clamp(26px,3.4vw,50px)}.es-ft-g:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.es-ft h3{padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.es-ft-g>div>div{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.4}.es-ft-g>div>div>span{color:var(--muted)}.es-ft-g b{font-weight:600}
+.es-ft .mt{margin:0 0 0 8px;translate:0 -1px}.es-cf{display:inline-flex;gap:4px;margin-left:8px;translate:0 1px}.es-cf i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(43,33,24,.22)}
+.es-nota{font-size:13px;color:var(--muted);max-width:86ch;margin-top:24px}
+/* preguntas */
+.es-faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:10px clamp(30px,4.4vw,64px)}.es-faq h2{margin:0 0 10px}.es-faq>div:first-child p{color:var(--muted);font-size:15px}
+.es-faq details:first-child{border-top:0;padding-top:4px}.es-faq:not(.todo) details:nth-of-type(n+7){display:none}.es-faq.todo .es-mas{display:none}.es-mas{margin-top:16px;font-size:15px}
+/* relacionadas */
+.es-rel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}.es-rel a{min-width:0}.es-rel .im{display:block;aspect-ratio:4/5;border-radius:var(--r-s);overflow:hidden;background:var(--soft);margin-bottom:10px}.es-rel .im svg{width:100%;height:100%;padding:14px;display:block}.es-rel img{width:100%;height:100%;object-fit:cover}.es-rel img,.es-rel .im svg{transition:scale .7s var(--ease)}.es-rel a:hover :is(img,svg){scale:1.04}
+.es-rel i{font-family:var(--serif);font-size:19px;line-height:1.1;display:block}.es-rel a>span:last-child{font-size:13.5px;color:var(--muted);line-height:1.35;display:block;margin-top:3px}
+.es-s .fx-cmpl{margin:26px 0 0}.es-pdf{display:block;margin:18px 4px 0;font-size:14px;color:var(--muted)}
+@media (max-width:1040px){
+  .es-top{grid-template-columns:minmax(0,1fr)}.es-ph{min-height:0;aspect-ratio:1}
+  .es-como,.es-ref,.es-tam,.es-faq{grid-template-columns:minmax(0,1fr)}.es-como>:only-child,.es-ref>:only-child{grid-column:auto}
+  .es-ft-g,.es-ft-g:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.es-rel{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .es-ph{aspect-ratio:4/5}.es-ph:has(.es-dib){aspect-ratio:1}.es-ph .es-dib{padding:22px 16px 44px}.es-ph .es-dib small{bottom:14px}.es-min{left:12px;bottom:12px}.es-min button{width:80px;height:80px;border-radius:13px}
+  .es-h{padding:26px 22px 32px}.es-key{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.es-key b{font-size:19px}.es-tm div{grid-template-columns:112px 1fr}
+  .es-act .b-ghost{flex-basis:100%}
+  .es-ft-g,.es-ft-g:has(>:nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}.es-ref .refs{grid-template-columns:1fr 1fr}.es-rel{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+  .es-vis figure{min-height:270px}.es-cal{grid-template-columns:66px repeat(8,minmax(0,1fr));font-size:12px}.es-cal b{padding-left:4px;font-size:11px;letter-spacing:-.02em}.es-vis figure:nth-child(2) svg.pl text{font-size:24px}.es-vis figure:nth-child(2) svg.pl text:last-of-type{translate:0 4px}.es-tam dl div{grid-template-columns:minmax(0,1fr);gap:4px}
+}
 .sp .cat b{color:var(--ink);font-weight:700}
 
 /* ---------- dialogs ---------- */
@@ -501,7 +521,6 @@ footer{background:#1F3F27;color:#F5EFE4;border-radius:calc(var(--r) + 12px) calc
 .g-nota{color:var(--muted);font-size:15px;max-width:620px;margin-top:26px}.g-pie{display:flex;gap:10px;flex-wrap:wrap;margin:34px 0 50px}
 .cp-faq{margin-top:40px;max-width:900px}
 .ej-esp-p{color:var(--muted);font-size:17px;max-width:620px;margin:-6px 0 26px}.ej-esp-h{font-size:22px;margin:26px 0 12px}#ej-esp .fx-rel a{background:var(--surface)}#ej-esp .fx-rel a:hover{background:var(--soft)}
-.facts .fx-ej{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .flegal{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:8px;font-size:12.5px}.flegal a{color:#C3BCA6;opacity:.8;text-decoration:underline;text-underline-offset:3px}.flegal a:hover{opacity:1}
 .legal h2{font-size:clamp(22px,2.2vw,28px)}.legal p,.legal li{color:var(--muted)}.legal-f{font-size:14px}.legal-c{list-style:none;padding-left:0!important}.legal-c li+li{margin-top:.2em!important}
 .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:30px;padding:44px 0 50px;font-size:15px;color:#C3BCA6}
@@ -519,7 +538,7 @@ main.enter{animation:vn .5s var(--ease) both}
 
 @media (max-width:1240px){.nav{left:10px;translate:none}.lang{right:10px;padding:8px 5px}.lang a{min-width:32px;padding:0 5px}} /* que la barra no tape el botón de idioma */
 @media (max-width:1040px){
-  .fx-top{grid-template-columns:minmax(0,1fr)}.fx-buy{position:static}.fx-card{grid-column:span 3}
+  .fx-card{grid-column:span 3}
   .t5{grid-area:2/1/3/2}.t8{grid-area:2/2/3/4}.t6{grid-area:2/4/3/5}
   .nav .links,.nav .btn{display:none}.burger{display:grid}
   /* con el menú al lado, «Mi lista» lleva su nombre para no confundirse con él */
@@ -531,8 +550,7 @@ main.enter{animation:vn .5s var(--ease) both}
   section{padding:64px 0}
 }
 @media (max-width:640px){
-  .fx-card{grid-column:span 6;padding:22px}.refs{grid-template-columns:1fr 1fr;gap:12px}.refs div{font-size:13px;gap:9px}.refs svg{width:46px;height:46px;padding:6px}.fx-stats{grid-template-columns:1fr 1fr}
-  .fx-fotos{grid-template-columns:1fr 1fr;grid-template-rows:none;max-width:none}.fx-fotos .v{grid-column:1/3;grid-row:auto}.fx-fotos .q,.fx-fotos .q:nth-child(2):last-child{grid-row:auto;aspect-ratio:1}
+  .fx-card{grid-column:span 6;padding:22px}.refs{grid-template-columns:1fr 1fr;gap:12px}.refs div{font-size:13px;gap:9px}.refs svg{width:46px;height:46px;padding:6px}
   .wrap{padding:0 14px}
   :root{--r:22px}
   main{padding-top:88px}
@@ -737,10 +755,10 @@ form.card .fld textarea{flex:1}
 @media print{.fx-card{flex-basis:calc(50% - 14px)}.fx-card.w6{flex-basis:100%}}
 @media print{
   :root,:root[data-theme],:root:not([data-theme=light]){--bg:#fff;--surface:#fff;--soft:#eef0e8;--ink:#111;--muted:#555;--line:#cfd3c6}
-  .nav,.menu,footer,.dock,.fx-buy,.back,.toast{display:none!important}
-  main{padding-top:0}.fx-top{grid-template-columns:1fr}.fx-h{padding:0 0 10px}.fx-h h1{font-size:54px}
+  .nav,.menu,footer,.dock,.lang,.es-buy,.es-pdf,.es-min,.back,.toast{display:none!important}
+  main{padding-top:0}.es{overflow:visible;zoom:.68}.es-top{grid-template-columns:2fr 3fr}.es-ph{min-height:300px;aspect-ratio:auto}.es-h{padding:0 0 0 24px}.es-h h1{font-size:42px}.es-s{padding:22px 0;break-inside:avoid;border-top:1px solid var(--line)!important}.es-s h2{font-size:23px;margin-bottom:12px}
+  .es-como,.es-ref{grid-template-columns:1fr 1fr}.es-tam{background:none;color:var(--ink);--muted:#555;--line:#cfd3c6}.es-tam dd b,.es-tam li::before,.es-tam small a{color:var(--ink)}.es-ft-g{grid-template-columns:repeat(3,1fr)!important}.es-vis{max-height:380px}.es-cal b{font-size:12px;padding-left:5px}.es-tam{grid-template-columns:5fr 7fr}.es-ref .refs{grid-template-columns:1fr 1fr}.es *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .fx-card{border:1px solid var(--line);break-inside:avoid;padding:18px}.fx-card{grid-column:span 3}.fx-card.w6{grid-column:span 6}
-  .fx-stats div{border:1px solid var(--line)}
   .fx-print{display:block;font-size:12px;color:#555;margin-bottom:14px}
   *{animation:none!important}body{background-image:none}.car-b,.vis,.hist{display:none!important}
 }
@@ -831,16 +849,20 @@ form.card .fld textarea{flex:1}
   <div class="wrap">
     <p data-ed-no="especie.t1" class="fx-print"><span data-ed="especie.t4">Vivero de Lobos · Ficha técnica de especie · viverodelobos.com</span> · <span data-dato="dir">Ruta 205 y Turdó</span>, Lobos</p>
     <nav class="back" aria-label="Ruta de navegación"><a data-ed="menu.t19" href="#/catalogo">Catálogo</a><span data-ed-no="menu.t20" aria-hidden="true">›</span><a id="f-crumb" href="#/catalogo"></a></nav>
-    <div class="fx-top">
-      <header class="fx-h"><h1 id="f-com"></h1><p class="fx-sci" id="f-sci"></p><p class="fx-lead" id="f-lead"></p><div class="fx-fotos" id="f-fotos"></div><div class="fx-stats" id="f-stats"></div></header>
-      <aside class="fx-buy" id="ficha">
-        <h2 class="lbl" id="f-lbl">Características principales</h2>
-        <div class="facts" id="f-key"></div>
-        <div class="fx-act"><div class="qty" role="group" aria-label="Cantidad"><button data-ed-no="especie.t2" data-q="-1" aria-label="Menos">−</button><output id="f-q">1</output><button data-ed-no="especie.t3" data-q="1" aria-label="Más">+</button></div><button class="btn b-lime" id="f-add">Sumar a mi lista</button></div>
-        <div class="fx-alt"><a id="f-wa" target="_blank" rel="noopener">Consultar por WhatsApp</a><button type="button" id="f-print">Imprimir o guardar en PDF</button></div>
-      </aside>
-    </div>
-    <div id="f-body"></div>
+    <article class="es">
+      <div class="es-top">
+        <div class="es-ph" id="f-fotos"></div>
+        <header class="es-h"><h1 id="f-com"></h1><p class="es-sci" id="f-sci"></p><p class="es-lead" id="f-lead"></p>
+          <div class="es-key" id="f-stats"></div>
+          <div class="es-buy" id="ficha">
+            <div id="f-key"></div>
+            <div class="es-act"><div class="qty" role="group" aria-label="Cantidad"><button data-ed-no="especie.t2" data-q="-1" aria-label="Menos">−</button><output id="f-q">1</output><button data-ed-no="especie.t3" data-q="1" aria-label="Más">+</button></div><button class="btn b-lime" id="f-add">Sumar a mi lista</button><a class="btn b-ghost" id="f-wa" target="_blank" rel="noopener">WhatsApp</a></div>
+          </div>
+        </header>
+      </div>
+      <div id="f-body"></div>
+    </article>
+    <button type="button" class="es-pdf" id="f-print">Imprimir o guardar en PDF</button>
   </div>
 </main>
 
@@ -1480,7 +1502,7 @@ $('#form').onsubmit=e=>{e.preventDefault();const fm=e.target,vac=[fm.nombre,fm.m
 let cur=null,fq=1;
 const LV={ri:{'Bajo':1,'Medio':2,'Medio-alto':3,'Alto':4},he:{'Baja':1,'Media':2,'Alta':3},cr:{'Lento':1,'Medio':2,'Rápido':3,'Muy rápido':4},sa:{'Baja':1,'Media':2,'Alta':3}};
 const meter=(v,k,max)=>{const n=LV[k][v]||0;return n?'<span class="mt" aria-hidden="true">'+'<i class="on"></i>'.repeat(n)+'<i></i>'.repeat(max-n)+'</span>':''};
-const row=(k,v,m='')=>v?`<div><span>${k}</span><b>${m}${esc(v)}</b></div>`:'';
+const row=(k,v,m='')=>v?`<div><span>${k}</span><b>${esc(v)}${m}</b></div>`:'';
 /* tamaños que se venden (de la lista de precios, armar-catalogo.py): [litros mín, litros máx, 1 si también va en terrón] */
 const tamTxt=(s,prosa)=>{const z=s.tz;if(!z)return'';const n=x=>String(x).replace('.',lang==='en'?'.':','),e=z[1]?(z[0]===z[1]?L(`En envase de ${n(z[0])} L`,`In ${n(z[0])} L containers`,`Em vaso de ${n(z[0])} L`):L(`En envases de ${n(z[0])} a ${n(z[1])} L`,`In containers from ${n(z[0])} to ${n(z[1])} L`,`Em vasos de ${n(z[0])} a ${n(z[1])} L`)):'';
   return z[2]?(e?e+(prosa?L(', y también en terrón',', and also root-balled',', e também em torrão'):L(' · también en terrón',' · also root-balled',' · também em torrão')):L('En terrón','Root-balled','Em torrão')):e};
@@ -1534,8 +1556,11 @@ function refKeys(f){let k;if(f.ic){k=[...f.ic].map(c=>VIC[c]).filter(Boolean).so
   else{k=f.ex?[norm(f.ex).startsWith('sol pleno')?'sol':/media/i.test(f.ex)?'ms':'sb']:[];(f.us||[]).forEach(u=>USO[u]&&k.push(USO[u]));
   if(f.co&&f.co!=='Poco relevante')k.push('ot');if(f.fv&&!f.fv.startsWith('Poco'))k.push('fl');if(f.he==='Alta')k.push('he')}
   (f.rf||'').split(' ').forEach(x=>x&&k.push(x));return[...new Set(k)].filter(x=>REFS[x])}
-function refsHTML(f){const ic=g=>`<svg viewBox="0 0 24 24" aria-hidden="true">${g}</svg>`;
-  return (f.z?`<div class="z">${ic(`<text x="12" y="16" text-anchor="middle">${esc(f.z)}</text>`)}<span>Zona de rusticidad ${esc(f.z)}</span></div>`:'')+refKeys(f).map(x=>`<div>${ic(REFS[x][1])}<span>${REFS[x][0]}</span></div>`).join('')}
+/* en la página de la especie van en dos grupos: para qué sirve y qué la distingue (la zona de rusticidad está en la ficha técnica) */
+const REFUSO=new Set('jp pq pz ve ca ma se cv ag ai gr bq bo sl ro ta cs fc'.split(' ')),USO2={'Borduras':'bo','Taludes':'ta','Cubresuelo':'cs','Jardín rocoso':'ro'};
+function refsHTML(f){const k=[...new Set(refKeys(f).concat((f.us||[]).map(u=>USO[u]||USO2[u])))].filter(x=>REFS[x]),
+  g=(t,l)=>l.length?`<div><h2>${t}</h2><div class="refs">${l.map(x=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${REFS[x][1]}</svg><span>${REFS[x][0]}</span></div>`).join('')}</div></div>`:'';
+  return k.length?`<section class="es-s es-ref">${g(L('Para qué sirve','What it is good for','Para que serve'),k.filter(x=>REFUSO.has(x)))}${g(L('Qué la distingue','What sets it apart','O que a distingue'),k.filter(x=>!REFUSO.has(x)))}</section>`:''}
 /* tarjeta del catálogo: la exposición y las dos características que más distinguen a la especie */
 const ICP=['so','na','he','sq','an','as','mar','ca','ve','fp','me','ot','fl','vi','po','cv','se','ma','jp','pq'];
 const ICF={g:'fill="#A9C7B5"',s:'fill="#EAB889"',t:'fill="#E0CAA3"',w:'fill="#C9DCD2"',c:'fill="#FFFCF7"',k:'fill="#7D6856"',o:'fill="rgba(43,33,24,.16)" stroke="none"',lc:'stroke="#F5EFE4"'};
@@ -1543,12 +1568,68 @@ const ICF={g:'fill="#A9C7B5"',s:'fill="#EAB889"',t:'fill="#E0CAA3"',w:'fill="#C9
 function icSprite(){if($('#ic-spr'))return;$('#grid').insertAdjacentHTML('beforebegin',`<svg id="ic-spr" width="0" height="0" style="position:absolute" aria-hidden="true">${ICP.concat(['sol','ms','sb']).map(x=>`<symbol id="ic-${x}" viewBox="0 0 24 24">${REFS[x][1].replace(/class="(\w+)"/g,(m,c)=>ICF[c]||'')}</symbol>`).join('')}</svg>`)}
 function cardIcs(f){if(!f)return'';const k=refKeys(f),e=k.find(x=>EXPO.test(x)),o=ICP.filter(x=>k.includes(x)).slice(0,e?2:3);
   return [e,...o].filter(Boolean).map(x=>`<i role="img" title="${REFS[x][0]}"><svg><use href="#ic-${x}"/></svg></i>`).join('').replace(/^(.+)$/,'<span class="ics">$1</span>')}
-function treeSVG(f){const H=f.h[1],W=f.cp[1],sc=178/Math.max(H,6),g=214,th=H*sc,cw=Math.min(W*sc,220),cx=160,top=g-th,ch=th*.76,tw=Math.max(4,th*.04),fc=norm(f.fc0||f.fc||'');let c;
-  if(fc.startsWith('piramidal')||fc==='columnar')c=`<path d="M${cx} ${top}Q${cx+cw*.62} ${top+ch*.8} ${cx+cw/2} ${top+ch}Q${cx} ${top+ch*1.1} ${cx-cw/2} ${top+ch}Q${cx-cw*.62} ${top+ch*.8} ${cx} ${top}Z"/>`;
-  else if(fc==='llorona')c=`<path d="M${cx-cw/2} ${g-th*.12}Q${cx-cw*.56} ${top} ${cx} ${top}Q${cx+cw*.56} ${top} ${cx+cw/2} ${g-th*.12}Q${cx+cw*.3} ${top+ch*.7} ${cx} ${top+ch*.62}Q${cx-cw*.3} ${top+ch*.7} ${cx-cw/2} ${g-th*.12}Z"/>`;
-  else c=`<ellipse cx="${cx}" cy="${top+ch/2}" rx="${cw/2}" ry="${ch/2}"/>`;
-  const ph=1.7*sc,px=Math.min(cx+cw/2+30,330),r=ph*.1;
-  return `<svg viewBox="0 0 360 232" role="img" aria-label="Porte adulto: hasta ${H} m de altura y ${W} m de copa, comparado con una persona"><rect x="${cx-tw/2}" y="${top+ch*.55}" width="${tw}" height="${g-top-ch*.55}" rx="${tw/3}" fill="currentColor" opacity=".55"/><g fill="var(--mint)" opacity=".9">${c}</g><circle cx="${px}" cy="${g-ph+r}" r="${r}" fill="currentColor"/><rect x="${px-ph*.11}" y="${g-ph+r*2.2}" width="${ph*.22}" height="${ph-r*2.2}" rx="${ph*.08}" fill="currentColor"/><path d="M8 ${g}H352M22 ${top}V${g}M17 ${top}h10" stroke="currentColor" stroke-width="1.2" fill="none" opacity=".6"/><text x="32" y="${top+11}" font-size="13" font-weight="600" fill="currentColor">${H} m</text></svg>`}
+/* dibujo a escala de la especie: sale de su altura, su ancho, la forma de su copa y el color de su flor (siempre igual para la misma especie).
+   Es la imagen principal cuando no hay foto, la comparación de tamaño cuando la hay y la miniatura de las relacionadas (md=0: sin medidas ni persona) */
+const FLC={bla:'#FFFCF7',ama:'#E8C23F',nar:'#E08A3C',roj:'#B8332A',ros:'#E487AE',lil:'#8D7BC6'},HOJ=['#4F7D63','#71A088','#A9C7B5'];
+const med=(v,u=1)=>(v<1?Math.round(v*100):String(v).replace('.',lang==='en'?'.':','))+(u?v<1?' cm':' m':'');
+function plantaSVG(s,bw,bh,md=1){const f=s.f;if(!f||!f.h)return'';
+  let q=2166136261;for(const c of s.n)q=Math.imul(q^c.charCodeAt(0),16777619);
+  const rnd=()=>{q=Math.imul(q^q>>>15,2246822507);q=Math.imul(q^q>>>13,3266489909);return((q^=q>>>16)>>>0)/4294967296},az=(a,b)=>a+(b-a)*rnd(),n=x=>Math.round(x*10)/10,
+   fc=norm(f.fc||''),PAR=/aparas|sombrill|candelab|paragua/.test(fc),H=f.h[1],W=f.cp?f.cp[1]:H*.6,per=md&&H>=1.2,ex=per?1.3:0,mx=md?46:4,mr=md?16:4,mb=md?40:8,mt=md?16:6,
+   sc=Math.min((bh-mt-mb)/Math.max(H,per?1.9:0),(bw-mx-mr)/(W+ex)),g=bh-mb,h=H*sc,w=W*sc,cx=mx+(bw-mx-mr-ex*sc)/2,top=g-h,
+   T=s.c===5?'pal':s.c===7?'bam':s.c===6?'tre':s.c===4&&!/tapiz/.test(fc)&&(/abanico|hojas|arque|erecta|erguida|gramin/.test(fc)||/phormium|agapanth|dietes|dietis|cyperus|kniphof|hemeroc|\biris|festuca|pennis|stipa|cortader|carex|miscant|liriope|ophiopog|acorus/i.test(s.n))?'gra':s.c===4?'mat':/lloron|pendul/.test(fc)?'llo':/mata|arbust/.test(fc)||s.c===2&&!/multitronco/.test(fc)?'arb':PAR?'ext':s.c===1&&/postrad|rastrer|tapiz|globos|esferic|enan|compact/.test(fc)?'mat':/column|fastig/.test(fc)?'col':s.c===1&&/cupress|thuja|chamaecyp|junip|libocedr|calocedr|taxus|platyclad|biota/i.test(s.n)?'con':s.c===1&&!/redond|extend/.test(fc)?'cni':/piram|conic/.test(fc)?'con':/extend|amplia/.test(fc)?'ext':'red',
+   C=HOJ,TR='#8A6F57',circ=(x,y,r)=>`M${n(x-r)} ${n(y)}a${n(r)} ${n(r)} 0 1 0 ${n(2*r)} 0a${n(r)} ${n(r)} 0 1 0 ${n(-2*r)} 0`,
+   pt=(d,c)=>`<path fill="${c}" d="${d}"/>`,tz=(d,c,a)=>`<path fill="none" stroke="${c}" stroke-width="${n(a)}" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`,
+   elip=u=>Math.sqrt(Math.max(0,1-(2*u-1)**2)),aa=Math.max(3,Math.min(h*.045,w*.12));
+  const vy=md?Math.max(0,Math.floor(Math.min(top,per?g-1.7*sc:top)-mt)):0;let o='',flor=null;
+  /* copa: silueta de la forma con borde de hojas (círculos) y luces hacia arriba a la izquierda; ev(u) = medio ancho a la altura u (0 arriba, 1 abajo) */
+  const copa=(y0,y1,cw,ev)=>{const ch=y1-y0,r0=Math.min(cw,ch*1.4)*.1,X=(u,k)=>cx+k*ev(u)*(cw/2-r0*.7),N=11,iz=[],de=[];
+    for(let i=0;i<=N;i++){const u=i/N,y=y0+r0*.7+u*(ch-r0*1.4);iz.push([X(u,-1),y]);de.unshift([X(u,1),y])}
+    const bd=iz.concat(de);let a='M'+bd.map(p=>n(p[0])+' '+n(p[1])).join('L')+'Z',b='',c='',pv=bd[bd.length-1];
+    for(const p of bd){const d=Math.hypot(p[0]-pv[0],p[1]-pv[1]);if(d<r0*.85)continue;const k=Math.max(1,Math.round(d/(r0*1.3)));for(let j=1;j<=k;j++)a+=circ(pv[0]+(p[0]-pv[0])*j/k,pv[1]+(p[1]-pv[1])*j/k,r0*az(.8,1.2));pv=p}
+    const mas=Math.max(1,Math.min(2.4,ch/cw));for(let i=0;i<22*mas;i++){const u=az(.06,.86);b+=circ(cx+az(-.86,.5)*ev(u)*(cw/2-r0),y0+r0+u*(ch-r0*2),r0*az(.55,1.05))}
+    for(let i=0;i<11*mas;i++){const u=az(.05,.66);c+=circ(cx+az(-.78,.12)*ev(u)*(cw/2-r0),y0+r0+u*(ch-r0*2),r0*az(.3,.6))}
+    flor=()=>{const u=az(.05,.92);return[cx+az(-.9,.9)*ev(u)*(cw/2-r0*.6),y0+r0*.8+u*(ch-r0*1.6),r0]};
+    return pt(a,C[0])+pt(b,C[1])+pt(c,C[2])},
+   tronco=(y,a)=>pt(`M${n(cx-a*.75)} ${n(g)}Q${n(cx-a*.4)} ${n(g-(g-y)*.3)} ${n(cx-a*.35)} ${n(y)}L${n(cx+a*.35)} ${n(y)}Q${n(cx+a*.4)} ${n(g-(g-y)*.3)} ${n(cx+a*.75)} ${n(g)}Z`,TR);
+  if(T==='pal'){const R=Math.min(w/2,h*.55),cy=top+R*.72;o+=tronco(cy,Math.max(3,aa*.85));
+    for(const[k,c,m]of[[8,0,1],[7,1,.9],[4,2,.72]]){let d='';for(let i=0;i<k;i++){const a=(-1+2*(i+.5)/k)*(c===2?1.1:1.9)+az(-.08,.08),l=R*m*az(.9,1),x=cx+Math.sin(a)*l,y=cy-Math.cos(a)*l*.62+Math.abs(Math.sin(a))*l*.3,qx=cx+Math.sin(a)*l*.55,qy=cy-Math.abs(Math.cos(a))*l*.6-l*.16;
+      d+=`M${n(cx)} ${n(cy)}Q${n(qx)} ${n(qy-l*.09)} ${n(x)} ${n(y)}Q${n(qx)} ${n(qy+l*.13)} ${n(cx)} ${n(cy)}Z`}o+=pt(d,C[c])}}
+  else if(T==='bam'){const D=['','',''],V=['',''];for(let i=0;i<13;i++){const x=cx+az(-.3,.3)*w,x2=x+(x-cx)*.5+az(-.05,.05)*w,y=top+az(0,.22)*h;V[i%2]+=`M${n(x)} ${n(g)}Q${n(x)} ${n(g-h*.6)} ${n(x2)} ${n(y)}`;
+      for(let j=0;j<9;j++){const u=az(.3,1),hx=x+(x2-x)*u*u,hy=g-(g-y)*u,l=Math.min(w,h)*az(.08,.14),z=az(-1,1);D[j%3]+=`M${n(hx)} ${n(hy)}q${n(z*l*.6)} ${n(-l*.25)} ${n(z*l)} ${n(l*.5)}q${n(-z*l*.7)} ${n(-l*.1)} ${n(-z*l)} ${n(-l*.5)}`}}
+    o+=tz(V[0],'#8FA36B',Math.max(2,w*.018))+tz(V[1],'#6E8B5A',Math.max(2,w*.016))+D.map((d,i)=>pt(d,C[i])).join('')}
+  else if(T==='gra'){const D=['','',''];for(let i=0;i<46;i++){const u=az(-1,1),l=Math.sqrt(1-u*u*.72)*az(.72,1),x=cx+u*w*.09,x2=cx+u*w*.49,y2=g-h*l*.94;D[i%3]+=`M${n(x)} ${n(g)}Q${n(x+(x2-x)*.25)} ${n(y2-(g-y2)*.12)} ${n(x2)} ${n(y2)}`}
+    o+=D.map((d,i)=>tz(d,C[i],Math.max(2,Math.min(w,h)*.017))).join('');flor=()=>{const u=az(-.75,.75);return[cx+u*w*.42,g-h*Math.sqrt(1-u*u*.72)*az(.86,.95),Math.min(w,h)*.1]}}
+  else if(T==='tre'){const z=Math.min(w/2,h*.3),k=az(0,.5);o+=tz([-.7,0,.7].map(k=>`M${n(cx+k*z)} ${n(g)}V${n(top)}`).join('')+[.12,.37,.62,.87].map(k=>`M${n(cx-z)} ${n(top+h*k)}H${n(cx+z)}`).join(''),TR,Math.max(2,z*.05))+copa(top+h*.03,g-h*.06,z*2,u=>.84+.1*Math.sin(u*9+k))}
+  else if(T==='cni'){const bajo=g-h*.07,k=Math.max(5,Math.min(9,Math.round(h/w*3.4))),e=(bajo-top)/k;o+=tronco(bajo-h*.06,aa*.8);
+    [[1,0],[.7,1],[.36,2]].forEach(([m,c])=>{let d='';for(let i=k-1;i>=0;i--){const y0=top+e*i-(i?h*.03:0),y1=top+e*(i+1),a=w/2*(i+1)/k*m,x=cx-w*.04*(i+1)/k*c,s1=c?.3*e:0,s2=c?-.12*e:.14*e,s3=c?.22*e:0;
+      d+=`M${n(cx)} ${n(y0)}Q${n(x+a*.35)} ${n(y1-e*.4)} ${n(x+a)} ${n(y1-s1)}Q${n(x+a*.5)} ${n(y1+s2)} ${n(x)} ${n(y1-s3)}Q${n(x-a*.5)} ${n(y1+s2)} ${n(x-a)} ${n(y1-s1)}Q${n(x-a*.35)} ${n(y1-e*.4)} ${n(cx)} ${n(y0)}Z`}o+=pt(d,C[c])})}
+  else if(T==='llo'){o+=tronco(top+h*.4,aa*1.2)+copa(top,top+h*.5,w*.9,elip);const D=['','',''];for(let i=0;i<44;i++){const u=az(-1,1),x=cx+u*w*.45,y=top+h*(.2+.16*u*u),l=h*az(.42,.68)*(1-.12*Math.abs(u));D[i%3]+=`M${n(cx+u*w*.4)} ${n(y)}Q${n(x+u*w*.03)} ${n(y+l*.3)} ${n(x+u*w*.02)} ${n(Math.min(g-h*.04,y+l))}`}
+    o+=D.map((d,i)=>tz(d,C[i],Math.max(2,w*.016))).join('')}
+  else if(T==='arb'||T==='mat'){const al=T==='arb'?h*.07:0;if(al)o+=tz([-.16,-.06,.05,.15].map(k=>`M${n(cx+k*w*.5)} ${n(g)}L${n(cx+k*w*1.1)} ${n(g-h*.3)}`).join(''),TR,Math.max(2,w*.018));o+=copa(top,g-al,w,u=>Math.sqrt(Math.max(0,1-(1-u)**2.1))*(1-.2*Math.max(0,(u-.72)/.28)))}
+  else{const y1=g-h*(PAR?.52:s.c===1?.05:{red:.27,ext:.36,con:.17,col:.1}[T]),rm=y1-(y1-top)*.34,ev={red:elip,ext:u=>PAR?Math.sqrt(Math.max(0,1-(1-Math.min(1,u*1.2))**2))*(u>.8?1-(u-.8)*1.4:1):Math.sqrt(Math.max(0,1-(1-Math.min(1,u*1.35))**2))*(u>.74?1-(u-.74)*1.7:1),con:u=>u<.84?.1+.9*(u/.84)**.8:1-(u-.84)*2.6,col:u=>Math.min(1,Math.sin(Math.PI*Math.min(1,u*.86+.03))**.6*1.02)*(u>.9?1-(u-.9)*4:1)}[T];
+    if(/multitronco/.test(fc))o+=tz([-.34,-.12,.12,.36].map(k=>`M${n(cx+k*aa*2)} ${n(g)}Q${n(cx+k*aa*2.6)} ${n(g-(g-rm)*.5)} ${n(cx+k*w*.62)} ${n(rm)}`).join(''),TR,aa*.62);
+    else o+=tronco(rm,aa)+tz(`M${n(cx)} ${n(y1+h*.03)}L${n(cx-w*.2)} ${n(rm)}M${n(cx)} ${n(y1)}L${n(cx+w*.21)} ${n(rm)}`,TR,aa*.42);
+    o+=copa(top,y1,w,ev)}
+  const cf=String(f.cf||'').split(',').filter(x=>FLC[x]);
+  if(flor&&cf.length&&!/^poco/i.test(f.fv||'')){const D={};for(let i=0,k=T==='gra'?12:26;i<k;i++){const[x,y,r]=flor(),c=FLC[cf[i%cf.length]];D[c]=(D[c]||'')+circ(x,y,Math.max(1.6,r*az(.17,.27)))}for(const c in D)o+=pt(D[c],c)}
+  let m='';if(md){const y=g+15,x=16;
+    m=`<path d="M${x} ${n(top)}V${n(g)}M${x-5} ${n(top)}h10M${x-5} ${n(g)}h10${f.cp?`M${n(cx-w/2)} ${n(y)}H${n(cx+w/2)}M${n(cx-w/2)} ${n(y-5)}v10M${n(cx+w/2)} ${n(y-5)}v10`:''}" stroke="#7D6856" stroke-width="1.2" fill="none" opacity=".7"/><text x="${x+9}" y="${n(top+11)}">${med(H)}</text>${f.cp?`<text x="${n(cx)}" y="${n(y+19)}" text-anchor="middle">${med(W)}</text>`:''}`;
+    if(per){const e=1.7*sc,px=cx+w/2+.65*sc+3;const P=(x,y)=>n(px+x*e)+' '+n(g-y*e);m+=`<path fill="#7D6856" d="${circ(px,g-e*.93,e*.066)}M${P(-.035,.86)}L${P(.035,.86)}Q${P(.12,.845)} ${P(.13,.78)}L${P(.15,.5)}Q${P(.135,.465)} ${P(.115,.5)}L${P(.09,.72)}L${P(.085,.5)}L${P(.07,.02)}Q${P(.045,0)} ${P(.018,.02)}L${P(0,.44)}L${P(-.018,.02)}Q${P(-.045,0)} ${P(-.07,.02)}L${P(-.085,.5)}L${P(-.09,.72)}L${P(-.115,.5)}Q${P(-.135,.465)} ${P(-.15,.5)}L${P(-.13,.78)}Q${P(-.12,.845)} ${P(-.035,.86)}Z"/>`}}
+  return`<svg class="pl" viewBox="0 ${vy} ${bw} ${n(bh-vy)}" preserveAspectRatio="xMidYM${md?'id':'ax'} meet" ${md?`role="img" aria-label="${L(`Porte adulto: hasta ${med(H)} de altura`,`Mature size: up to ${med(H)} tall`,`Porte adulto: até ${med(H)} de altura`)}${f.cp?L(` y ${med(W)} de ancho`,` and ${med(W)} wide`,` e ${med(W)} de largura`):''}"`:'aria-hidden="true"'}><ellipse cx="${n(cx)}" cy="${n(g)}" rx="${n(Math.max(w*.5,20))}" ry="${md?6:4}" fill="#2B2118" opacity=".1"/>${o}${m}</svg>`}
+/* el año de la especie: cuándo tiene hoja, cuándo florece y cuándo está en su mejor momento, en medias estaciones (0 y 1 = primavera … 6 y 7 = invierno) */
+function medias(t){const r=new Set();if(!t)return r;t=norm(t.replace(/\([^)]*\)/g,'').replace(/[–-]/g,' a ')).replace(/con repeticion a /,'');if(/todo el ano/.test(t))return new Set([0,1,2,3,4,5,6,7]);
+  const ep=x=>{const i=['primavera','verano','otono','invierno'].findIndex(e=>x.includes(e))*2;return i<0?null:/fin/.test(x)?[i+1,i+1]:/princip|comien/.test(x)?[i,i]:[i,i+1]};
+  t.split(/,|\sy\s/).forEach(p=>{const l=p.split(/\sa\s/).map(ep).filter(Boolean);if(!l.length)return;for(let i=l[0][0],z=l[l.length-1][1],k=0;k<8;k++,i=(i+1)%8){r.add(i);if(i===z)break}});return r}
+const COO=[[/amarill|dorad|ambar/,'#DDAF45'],[/naranj/,'#D9793A'],[/cobriz|bronce|pardo/,'#A8683C'],[/roj/,'#B4402E'],[/purpur/,'#7B3A55']];
+function calHTML(s){const f=s.f,fo=f.fo||'',cad=fo==='Caducifolio',semi=/^semi/i.test(fo),fl=medias(f.fe),es=medias(f.es);if(!fo||!fl.size&&!cad)return'';
+  const V=HOJ[1],un=(a,b)=>new Set(Array.from({length:b-a+1},(_,i)=>a+i)),gr=l=>l.length>1?`linear-gradient(90deg,${l.join(',')})`:l[0],
+   sg=(set,c,mas='')=>{let h='';for(let i=0;i<8;i++)if(set.has(i)&&!(i&&set.has(i-1))){let j=i;while(j<7&&set.has(j+1))j++;h+=[[i+2,j+3,c,mas]].map(x=>`<i style="--f:FILA;grid-column:${x[0]}/${x[1]};background:${x[2]}${x[3]}"></i>`)[0]}return h},
+   co=f.co&&!/^poco/i.test(f.co)?/multi/i.test(f.co)?['#DDAF45','#D9793A','#B4402E']:COO.filter(x=>x[0].test(norm(f.co))).map(x=>x[1]):[],cf=String(f.cf||'').split(',').filter(x=>FLC[x]).map(x=>FLC[x]),
+   fs=[[L('Follaje','Foliage','Folhagem'),co.length?sg(un(0,3),V)+sg(un(4,5),gr(co))+(cad?'':sg(un(6,7),V,semi?';opacity:.4':'')):cad?sg(un(0,5),V):semi?sg(un(0,5),V)+sg(un(6,7),V,';opacity:.4'):sg(un(0,7),V)]];
+  if(fl.size)fs.push([L('Flor','Flowers','Flor'),sg(fl,cf.length?gr(cf):'#EAB889',cf[0]===FLC.bla?';box-shadow:inset 0 0 0 1px #CDBFA4':'')]);
+  if(es.size&&es.size<8)fs.push([L('Esplendor','At its best','Esplendor'),sg(es,'#7D6856')]);
+  return`<div class="es-cal" aria-hidden="true"><b>${L('Primavera','Spring','Primavera')}</b><b>${L('Verano','Summer','Verão')}</b><b>${L('Otoño','Autumn','Outono')}</b><b>${L('Invierno','Winter','Inverno')}</b>${fs.map((x,i)=>`<span style="--f:${i+2}">${x[0]}</span>${x[1].replace(/FILA/g,i+2)}`).join('')}</div>`}
 const esArbol=f=>!f.src||/Árbol|Conífera|Frutal|Palmera/.test(f.fm||'');
 /* preguntas frecuentes de la ficha: los mismos datos de la tabla, dichos en oraciones (así los encuentra quien busca "¿resiste heladas?").
    El orden y las preguntas nuevas (distancia, sombra, suelos que se encharcan o salinos, usos, época de plantación) salen de lo que más preguntan los clientes por WhatsApp (chats de 2026).
@@ -1596,33 +1677,37 @@ function faqHTML(f,s,t){const e=lang==='en',P=lang==='pt',K=(es,en,pt)=>P?pt:e?e
   if(s.g)q.push(K(['¿Se consigue en tamaño grande?',`Sí. La cultivamos en nuestro vivero de Lobos como semiejemplar y ejemplar envasado, lista para plantar.${s.tz&&s.tz[1]?` ${tamTxt(s,1)}.`:''}`],
     ['Is it available as a large tree?',`Yes. We grow it in our nursery in Lobos as a container-grown semi-specimen and specimen tree, ready to plant.${s.tz&&s.tz[1]?` ${tamTxt(s,1)}.`:''}`],
     ['Existe em tamanho grande?',`Sim. Nós a cultivamos em nosso viveiro de Lobos como semiexemplar e exemplar em vaso, pronta para plantar.${s.tz&&s.tz[1]?` ${tamTxt(s,1)}.`:''}`]));
-  return q.length?`<section class="fx-card w6 fx-faq"><h2>${esc(t)}: ${K('preguntas frecuentes','frequently asked questions','perguntas frequentes')}</h2>${q.map(x=>`<details><summary>${x[0]}</summary><p>${esc(x[1])}</p></details>`).join('')}</section>`:''}
+  return q.length?`<section class="es-s es-faq fx-faq"><div><h2>${K('Preguntas frecuentes','Frequently asked questions','Perguntas frequentes')}</h2><p>${esc(t)}</p></div><div>${q.map(x=>`<details><summary>${x[0]}</summary><p>${esc(x[1])}</p></details>`).join('')}${q.length>6?`<button type="button" class="es-mas">${K(`Ver las ${q.length} preguntas`,`See all ${q.length} questions`,`Ver as ${q.length} perguntas`)}</button>`:''}</div></section>`:''}
 /* revisión del equipo técnico: la marca el panel (contenido.js, especies[n].rev = AAAA-MM-DD); sin marca no se muestra nada */
 function revHTML(s){const r=((CT.especies||{})[s.n]||{}).rev;if(!r)return'';const[y,m]=r.split('-'),e=lang==='en',
   mes=(e?['January','February','March','April','May','June','July','August','September','October','November','December']:lang==='pt'?['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro']:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'])[+m-1];
   return`<p class="fx-rev"><span aria-hidden="true">✓</span>${L(`Ficha revisada por el equipo técnico de Vivero de Lobos · ${mes} de ${y}`,`Profile reviewed by the Vivero de Lobos technical team · ${mes} ${y}`,`Ficha revisada pela equipe técnica do Vivero de Lobos · ${mes} de ${y}`)}</p>`}
-/* «Cómo lo producimos»: los tamaños en que cultivamos la especie (del maestro, sin precios) y cómo se cría en envase (lo mismo que dice la página de Ejemplares) */
-function prodHTML(s){const z=(window.TAMS||{})[s.n];if(!z||!z.length)return'';const e=lang==='en',P=lang==='pt',K=(a,b,c)=>P?c:e?b:a,nm=x=>String(x).replace('.',e?'.':','),m=x=>nm(Math.round(x/10)/10),
-  med=r=>{const[,,k,a,b]=r;if(!k||!a)return'';const ab=b&&b!==a;
-    const r2=ab?'–'+b:'',h2=ab?'–'+m(b):'',es=a<100?a+' cm':m(a)+' m';
-    return k==='c'?K(`${a}${r2} cm de tronco`,`${a}${r2} cm girth`,`${a}${r2} cm de circunferência do tronco`):k==='h'?K(`${m(a)}${h2} m de altura`,`${m(a)}${h2} m tall`,`${m(a)}${h2} m de altura`):K(`${es} de estípite`,`${es} clear trunk`,`${es} de estipe`)},
-  NOM=K(['En envase','Estándar','Semiejemplar','Ejemplar','Súper ejemplar'],['In containers','Standard','Semi-specimen','Specimen','Extra-large specimen'],['Em vaso','Padrão','Semiexemplar','Exemplar','Superexemplar']),gr=[];
-  for(const r of z){const t=r[1]?NOM[r[0]]:K('En terrón','Root-balled','Em torrão'),x=[r[1]?nm(r[1])+' L':'',med(r)].filter(Boolean).join(' · ');if(!x)continue;
-    let g=gr.find(y=>y[0]===t);if(!g)gr.push(g=[t,[]]);g[1].includes(x)||g[1].push(x)}
-  if(!gr.length)return'';const env=z.some(r=>r[1]);
-  return`<section class="fx-card w6 fx-prod"><h2>${K('Cómo lo producimos','How we grow it','Como a produzimos')}</h2><div class="fx-prod-in">${env?`<ol class="fx-pasos">
-   <li>${K('Se cría en maceta de cultivo, con sustrato orgánico y riego ajustado a cada especie.','Grown in a nursery container, with organic substrate and watering adjusted to each species.','É criada em vaso de cultivo, com substrato orgânico e rega ajustada a cada espécie.')}</li>
-   <li>${K('Todo su sistema de raíces se forma adentro del envase: viaja y se planta con las raíces completas, en cualquier época del año.','Its whole root system forms inside the container: it travels and is planted with all its roots, at any time of year.','Todo o sistema de raízes se forma dentro do vaso: ela viaja e é plantada com as raízes completas, em qualquer época do ano.')}</li>
-   <li>${K('Con tratamientos preventivos certificados por SENASA.','With preventive treatments certified by SENASA.','Com tratamentos preventivos certificados pelo SENASA.')}</li></ol>`:''}
-   <div class="fx-tams"><h3>${K('Tamaños que cultivamos','Sizes we grow','Tamanhos que cultivamos')}</h3>${gr.map(([t,l])=>`<div class="fx-tam"><span>${t}</span><div>${l.map(x=>`<b>${x}</b>`).join('')}</div></div>`).join('')}
-   <small>${K(`Medidas de referencia${z.some(r=>r[2]==='c')?' (el tronco se mide por su circunferencia)':''}. La disponibilidad de cada tamaño se confirma en el presupuesto.`,`Reference sizes${z.some(r=>r[2]==='c')?' (trunks are measured by girth)':''}. Availability of each size is confirmed in the quote.`,`Medidas de referência${z.some(r=>r[2]==='c')?' (o tronco é medido pela circunferência)':''}. A disponibilidade de cada tamanho é confirmada no orçamento.`)}${env?` <a href="#/ejemplares">${K('Cómo producimos los ejemplares','How we grow our specimen trees','Como produzimos os exemplares')} →</a>`:''}</small></div></div></section>`}
+/* tamaños en que cultivamos la especie (del maestro, sin precios), agrupados: [nombre, [[litros, medida]…]] */
+function tamGr(s){const z=(window.TAMS||{})[s.n]||[],nm=x=>String(x).replace('.',lang==='en'?'.':','),m=x=>nm(Math.round(x/10)/10),
+  md=r=>{const[,,k,a,b]=r;if(!k||!a)return'';const ab=b&&b!==a,r2=ab?'–'+b:'',h2=ab?'–'+m(b):'',es=a<100?a+' cm':m(a)+' m';
+    return k==='c'?L(`${a}${r2} cm de tronco`,`${a}${r2} cm girth`,`${a}${r2} cm de circunferência do tronco`):k==='h'?L(`${m(a)}${h2} m de altura`,`${m(a)}${h2} m tall`,`${m(a)}${h2} m de altura`):L(`${es} de estípite`,`${es} clear trunk`,`${es} de estipe`)},
+  NOM=L(['En envase','Estándar','Semiejemplar','Ejemplar','Súper ejemplar'],['In containers','Standard','Semi-specimen','Specimen','Extra-large specimen'],['Em vaso','Padrão','Semiexemplar','Exemplar','Superexemplar']),gr=[];
+  for(const r of z){const t=r[1]?NOM[r[0]]:L('En terrón','Root-balled','Em torrão'),x=[r[1]||0,md(r)];if(!x[0]&&!x[1])continue;
+    let g=gr.find(y=>y[0]===t);if(!g)gr.push(g=[t,[]]);g[1].some(y=>y[0]===x[0]&&y[1]===x[1])||g[1].push(x)}
+  return gr}
+/* un renglón por tamaño, para la cabecera */
+function tamRes(s){const nm=x=>String(x).replace('.',lang==='en'?'.':',');return tamGr(s).map(([t,l])=>{const v=l.map(x=>x[0]).filter(Boolean),a=nm(Math.min(...v)),b=nm(Math.max(...v));
+  return[t,v.length?a===b?a+' L'+(l.length===1&&l[0][1]?' · '+l[0][1]:''):L(`${a} a ${b} L`,`${a} to ${b} L`,`${a} a ${b} L`):l.length===1?l[0][1]:L(`${l.length} medidas`,`${l.length} sizes`,`${l.length} medidas`)]})}
+/* franja «Tamaños que cultivamos», con la cría en envase (lo mismo que dice la página de Ejemplares) */
+function prodHTML(s){const gr=tamGr(s),pp=PROPIA(s);if(!gr.length||!pp&&gr.length<2&&gr[0][1].length<2)return'';const z=window.TAMS[s.n],nm=x=>String(x).replace('.',lang==='en'?'.':','),env=z.some(r=>r[1]),tr=z.some(r=>r[2]==='c');
+  return`<section class="es-s es-tam" id="f-tam"><div><h2>${pp?L('Tamaños que cultivamos','Sizes we grow','Tamanhos que cultivamos'):L('Tamaños','Sizes','Tamanhos')}</h2>${env&&pp?`<ol>
+   <li>${L('Se cría en maceta de cultivo, con sustrato orgánico y riego ajustado a cada especie.','Grown in a nursery container, with organic substrate and watering adjusted to each species.','É criada em vaso de cultivo, com substrato orgânico e rega ajustada a cada espécie.')}</li>
+   <li>${L('Todo su sistema de raíces se forma adentro del envase: viaja y se planta con las raíces completas, en cualquier época del año.','Its whole root system forms inside the container: it travels and is planted with all its roots, at any time of year.','Todo o sistema de raízes se forma dentro do vaso: ela viaja e é plantada com as raízes completas, em qualquer época do ano.')}</li>
+   <li>${L('Con tratamientos preventivos certificados por SENASA.','With preventive treatments certified by SENASA.','Com tratamentos preventivos certificados pelo SENASA.')}</li></ol>`:''}</div>
+   <div><dl>${gr.map(([t,l])=>`<div><dt>${t}</dt><dd>${l.map(x=>`<span>${x[0]?`<b>${nm(x[0])} L</b>${x[1]?' · '+x[1]:''}`:`<b>${x[1]}</b>`}</span>`).join('')}</dd></div>`).join('')}</dl>
+   <small>${L(`Medidas de referencia${tr?' (el tronco se mide por su circunferencia)':''}. La disponibilidad de cada tamaño se confirma en el presupuesto.`,`Reference sizes${tr?' (trunks are measured by girth)':''}. Availability of each size is confirmed in the quote.`,`Medidas de referência${tr?' (o tronco é medido pela circunferência)':''}. A disponibilidade de cada tamanho é confirmada no orçamento.`)}${env&&pp?` <a href="#/ejemplares">${L('Cómo producimos los ejemplares','How we grow our specimen trees','Como produzimos os exemplares')} →</a>`:''}</small></div></section>`}
 /* especies relacionadas: primero las del mismo género y después las de la misma categoría que sirven para lo mismo
    (usos en común, vereda, follaje y altura parecida); a igual parecido, las que tienen ficha y foto */
 function relHTML(s){const g=s.sci.split(' ')[0],r=SP.filter(x=>x!==s&&x.sci.split(' ')[0]===g).slice(0,4),a=s.f||{},hm=f=>f&&f.h?(f.h[0]+f.h[1])/2:null;
   const pts=x=>{const b=x.f||{},ua=a.us||[],ub=b.us||[],ha=hm(a),hb=hm(b);return ua.filter(u=>ub.includes(u)).length*2+(/^Apto/.test(a.ve||'')&&/^Apto/.test(b.ve||'')?2:0)+(a.fo&&a.fo===b.fo?1:0)
     +(ha!=null&&hb!=null?Math.max(0,2-Math.abs(ha-hb)/4):0)+(x.f?.5:0)+(x.p?.5:0)};
   SP.filter(x=>x!==s&&x.c===s.c&&!r.includes(x)&&x.sci.split(' ')[0]!==g).map(x=>[pts(x),Math.abs(x.i-s.i),x]).sort((p,q)=>q[0]-p[0]||p[1]-q[1]).slice(0,6-r.length).forEach(p=>r.push(p[2]));
-  return r.length?`<section class="fx-card w6 fx-relc"><h2>${L('Especies relacionadas','Related species','Espécies relacionadas')}</h2><div class="fx-rel">${r.map(x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||CATS[x.c])}</span></a>`).join('')}</div></section>`:''}
+  return r.length?`<section class="es-s fx-relc"><h2>${L('Especies relacionadas','Related species','Espécies relacionadas')}</h2><div class="es-rel">${r.map(x=>`<a href="#/especie/${x.sl}"><span class="im">${x.p?`<img loading="lazy" width="480" height="640" src="${x.p.t}"${SS(x.p.t)} alt="">`:plantaSVG(x,200,240,0)}</span><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||CATS[x.c])}</span></a>`).join('')}</div>${cmpLinks(s)}</section>`:''}
 /* herbáceas y gramíneas (categoría 4) no son de producción propia: en sus páginas no se afirma */
 const PROPIA=s=>s.c!==4,SINF=s=>(PROPIA(s)?'Producción propia en nuestro vivero de Lobos. ':'')+'Consultanos tamaños, envases y disponibilidad.';
 function seoFicha(s,f,t){const e=lang==='en',P=lang==='pt',K=(a,b,c)=>P?c:e?b:a,V=x=>e?TR(x):P?TP(x):x,c=t.split(' · ')[0],nm=c===s.sci||P&&SP.filter(x=>x.sci===s.sci).length<2?s.sci:e||P?s.sci+' ('+c+')':c+' ('+s.sci+')',x1=K(': ficha técnica y cuidados',': size, hardiness and care',': ficha técnica e cuidados'),x2=K(': ficha técnica',': plant profile',': ficha técnica'),
@@ -1633,18 +1718,15 @@ function seoFicha(s,f,t){const e=lang==='en',P=lang==='pt',K=(a,b,c)=>P?c:e?b:a,
   if(f){let x='';[f.h&&K('altura adulta ','mature height ','altura adulta ')+V(rng(f.h)),f.fo&&(e?lc(V(f.fo))+' foliage':K('follaje ','','folhagem ')+lc(V(f.fo))),f.ex&&lc(V(f.ex)),f.he&&K('resistencia a heladas ','frost hardiness ','resistência a geadas ')+lc(V(f.he))].filter(Boolean).every(y=>{const n=x?x+', '+y:y;if((d+' '+n+'.').length>158)return false;x=n;return true});
     if(x)d+=' '+x.charAt(0).toUpperCase()+x.slice(1)+'.'}
   seo(ti,d)}
-function fichaHTML(f,s,t){const sil=f.h&&f.cp&&esArbol(f),ve=f.ve||'',us=f.us||[],v0=f.ve0||ve,vk=v0.startsWith('Apto')?'ok':v0.startsWith('No')?'no':'';
-  return `<div class="fx-grid">
-  <section class="fx-card w6"><h2>Referencias</h2><div class="refs">${refsHTML(f)}</div></section>
-  ${sil?`<section class="fx-card fx-scale"><h2>Porte adulto</h2>${treeSVG(f)}<small>Tamaño máximo estimado junto a una persona de 1,70 m.${f.fc?' Copa '+esc((f.fc0||f.fc).toLowerCase())+'.':''}</small></section>`:''}
-  <section class="fx-card"><h2>Comportamiento y sitio</h2><div class="facts">${row('Crecimiento',f.cr,meter(f.cr,'cr',4))}${row('Exposición',f.ex)}${row('Riego',f.ri,meter(f.ri,'ri',4))}${row('Resistencia a heladas',f.he,meter(f.he,'he',3))}${row('Temperatura mínima',f.tm)}${row('Zona de rusticidad',f.z?'Zona '+f.z+' (USDA)':'')}${row('Sistema radicular',f.ra)}</div></section>
-  <section class="fx-card"><h2>${f.fe||f.fv||f.co?'Floración y follaje':'Follaje y porte'}</h2><div class="facts">${row('Follaje',f.fo)}${row('Época de floración',f.fe)}${row('Floración',f.fv)}${row('Color en otoño',f.co)}${row('Época de esplendor',f.es)}${sil?'':row('Porte',f.fc)+row('Altura adulta',rng(f.h))+row('Ancho adulto',rng(f.cp))}</div></section>
-  ${f.su||f.to||f.ps?`<section class="fx-card"><h2>Suelo y tolerancias</h2><div class="facts">${row('Suelo',f.su)}${row('Profundidad de suelo',f.ps)}${row('Humedad del suelo',f.hs)}${row('pH del suelo',f.ph)}${row('Suelo calcáreo',f.ca)}${row('Tolerancia a salinidad',f.sa,meter(f.sa,'sa',3))}${row('Tolerancias',f.to)}</div></section>`:''}
-  ${ve||us.length?`<section class="fx-card"><h2>Aptitud urbana y usos</h2>${ve?`<div class="facts"><div><span>Vereda</span><b><span class="vb ${vk}">${esc(ve)}</span></b></div></div>`:''}<div class="fx-usos">${us.map(u=>'<span>'+esc(u)+'</span>').join('')}</div></section>`:''}
-  <section class="fx-card fx-solo-print"><h2>Presentación comercial</h2><div class="facts">${row('Formato',f.fm)}${row('Clases de tamaño',f.cl||tamTxt(s))}${row('Disponibilidad','Consultá con tu asesor')}</div></section>
-  ${f.dl?`<section class="fx-card w6"><h2>Descripción</h2><p>${esc(f.dl)}</p></section>`:''}
-  ${prodHTML(s)}${faqHTML(f,s,lang==='pt'&&!(fichaPt(s)||{}).nc?s.sci:t)}${relHTML(s)}
-  </div>${cmpLinks(s)}${revHTML(s)}<p class="fx-note">${f.src==='v'?'Porte, rusticidad y usos según bibliografía de referencia europea; pueden variar en la región pampeana.':'Valores orientativos para la región pampeana.'} El desarrollo de cada planta depende del suelo, el clima y el manejo; ante la duda, consultá a nuestro equipo técnico.</p>`}
+function fichaHTML(f,s,t){const cal=calHTML(s),p=s.p,det=p&&p.d&&p.d[0],
+   esc1=(w,h)=>`<div class="es-dib">${plantaSVG(s,w,h)}<small>${L('Porte adulto a escala','Mature size, to scale','Porte adulto em escala')}</small></div>`,
+   vis=(det?`<figure><button type="button" data-foto="1"><img loading="lazy" src="${det}"${SS(det)} alt="${esc(L('Detalle de ','Detail of ','Detalhe de ')+t)}"></button></figure>`:'')+(f.h?`<figure>${esc1(det?300:460,det?340:330)}</figure>`:''),
+   col=(h,x)=>x?`<div><h3>${h}</h3>${x}</div>`:'',cf=String(s.f.cf||'').split(',').filter(x=>FLC[x]),fd=cf.length?`<span class="es-cf" aria-hidden="true">${cf.map(x=>`<i style="background:${FLC[x]}"></i>`).join('')}</span>`:'';
+  return `<section class="es-s es-como"><div><h2>${L('Cómo es','About this species','Como é')}</h2><p>${esc(f.dl||f.d)}</p>${p?cal:''}</div>${p?`<div class="es-vis">${vis}</div>`:cal?`<div><h2>${L('Su año','Through the year','Seu ano')}</h2>${cal}</div>`:''}</section>
+  ${refsHTML(f)}${prodHTML(s)}
+  <section class="es-s es-ft"><h2>${L('Ficha técnica','Plant profile','Ficha técnica')}</h2><div class="es-ft-g">${col(L('Porte, follaje y flor','Size, foliage and flowers','Porte, folhagem e flor'),row('Altura adulta',rng(f.h))+row(esArbol(f)?'Diámetro de copa':'Ancho adulto',rng(f.cp))+row('Porte',f.fc)+row('Crecimiento',f.cr,meter(f.cr,'cr',4))+row('Follaje',f.fo)+row('Color en otoño',f.co)+row('Época de floración',f.fe)+row('Floración',f.fv,fd)+row('Época de esplendor',f.es))}${col(L('Sitio y clima','Site and climate','Local e clima'),row('Exposición',f.ex)+row('Riego',f.ri,meter(f.ri,'ri',4))+row('Resistencia a heladas',f.he,meter(f.he,'he',3))+row('Temperatura mínima',f.tm)+row('Zona de rusticidad',f.z?'Zona '+f.z+' (USDA)':'')+row('Vereda',f.ve)+row('Tolerancias',f.to))}${col(L('Suelo y raíces','Soil and roots','Solo e raízes'),row('Suelo',f.su)+row('Profundidad de suelo',f.ps)+row('Humedad del suelo',f.hs)+row('pH del suelo',f.ph)+row('Suelo calcáreo',f.ca)+row('Tolerancia a salinidad',f.sa,meter(f.sa,'sa',3))+row('Sistema radicular',f.ra))}</div>
+  <p class="es-nota">${f.src==='v'?'Porte, rusticidad y usos según bibliografía de referencia europea; pueden variar en la región pampeana.':'Valores orientativos para la región pampeana.'} El desarrollo de cada planta depende del suelo, el clima y el manejo; ante la duda, consultá a nuestro equipo técnico.</p>${revHTML(s)}</section>
+  ${faqHTML(f,s,$('#f-com').textContent)}${relHTML(s)}`}
 /* nombre común que comparten varias especies («Salvia», «Fresno dorado»…): suma lo que no comparten sus nombres científicos («Fresno dorado multitronco»), así cada ficha tiene su propio título */
 function conVar(s,t){const nom=x=>x.f?.nc||x.com||x.sci,l=SP.filter(x=>nom(x)===t);if(l.length<2||nom(s)!==t)return t;
   const w=l.map(x=>x.sci.split(' ')),a=s.sci.split(' ');let n=0;while(w.every(p=>p.length>n&&norm(p[n])===norm(w[0][n])))n++;
@@ -1658,19 +1740,20 @@ function showFicha(sl){const s=SP.find(x=>x.sl===sl);if(!s)return false;cur=s;fq
   const tp=lang==='pt'&&!(en&&en.nc)?s.sci:t;
   $('#f-com').textContent=h1;$('#f-sci').textContent=h1!==s.sci?s.sci:lang!=='es'&&t!==s.sci?t:'';
   $('#f-lead').textContent=f?f.d:SINF(s);
-  /* panel lateral: lo principal del árbol de un vistazo (el detalle completo va en las tarjetas de abajo); sin ficha, solo lo comercial */
-  {const ve=f&&f.ve||'',v0=f&&f.ve0||ve,vk=v0.startsWith('Apto')?'ok':v0.startsWith('No')?'no':'';
-   $('#f-lbl').textContent='Sumala a tu presupuesto';
-   $('#f-key').innerHTML=(f?row('Formato',f.fm):'')+row('Tamaños',f&&f.cl||tamTxt(s)||'A confirmar según stock')+(PROPIA(s)?row('Producción','Propia, en Lobos'):'')+row('Disponibilidad','Consultá con tu asesor')
-    +(s.g?`<a class="fx-ej" href="#/ejemplares">${L('Se consigue como ejemplar envasado','Available as a container-grown specimen')} <span class="ar"></span></a>`:'')}
-  /* fotos: el árbol entero en vertical y, al lado, cuadrados con los detalles de flor, hoja o fruto y las demás fotos; cada una se abre entera */
-  {const p=s.p,nom=tp===s.sci?tp:tp+' ('+s.sci+')',fs=p?[{u:p.g[0],alt:nom,o:p.o},...(p.d||[]).map(u=>({u,alt:L('Detalle de ','Detail of ')+nom})),...p.g.slice(1).map(u=>({u,alt:nom}))].slice(0,3):[];
-   $('#f-fotos').innerHTML=fs.map((x,i)=>`<button type="button" class="${i?'q':'v'}"><img ${i?'loading="lazy"':'fetchpriority="high"'} src="${x.u}"${SS(x.u,i)} alt="${esc(x.alt)}"${x.o?` style="object-position:${x.o}"`:''}></button>`).join('');
-   $$('#f-fotos button').forEach((b,i)=>b.onclick=()=>visor(fs.map(x=>({src:x.u,alt:x.alt,ar:'auto'})),i,b))}
-  $('#f-stats').innerHTML=f?[['Altura adulta',rng(f.h)],[esArbol(f)?'Diámetro de copa':'Ancho adulto',rng(f.cp)],['Follaje',f.fo],f.es?['Esplendor',f.es]:['Crecimiento',f.cr]].filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join(''):'';
-  $('#f-body').innerHTML=f?fichaHTML(f,s,t):'<div class="fx-grid"><section class="fx-card w6" style="display:block"><h2>Ficha técnica en preparación</h2><p>Todavía no publicamos la ficha de esta especie. Escribinos y nuestro equipo te pasa porte, cuidados y tamaños disponibles.</p></section>'+relHTML(s)+'</div>';
+  /* tamaños resumidos (el detalle va en la franja verde); si la especie no está en el maestro, el texto a mano */
+  {const tm=tamRes(s),l=[];if(tamGr(s).reduce((a,x)=>a+x[1].length,0)>1)l.push(`<button type="button" data-ir="f-tam">${L('Ver todas las medidas','See all sizes','Ver todas as medidas')}</button>`);
+   if(s.g)l.push(`<a href="#/ejemplares">${L('Se consigue como ejemplar envasado','Available as a container-grown specimen')}</a>`);
+   $('#f-key').innerHTML=`<div class="es-tm">${(tm.length?tm:[[L('Tamaños','Sizes','Tamanhos'),f&&f.cl||tamTxt(s)||L('A confirmar según stock','To be confirmed','A confirmar conforme o estoque')]]).map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join('')}${PROPIA(s)?`<div><span>${L('Producción','Production','Produção')}</span><b>${L('Propia, en Lobos','Our own, in Lobos','Própria, em Lobos')}</b></div>`:''}</div>${l.length?`<p class="es-lk">${l.join('')}</p>`:''}`}
+  $('#f-stats').innerHTML=f?[['Altura adulta',rng(f.h)],[esArbol(f)?'Diámetro de copa':'Ancho adulto',rng(f.cp)],['Follaje',f.fo],['Exposición',f.ex],['Esplendor',f.es],f.tm?['Temperatura mínima',f.tm]:['Crecimiento',f.cr]].filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join(''):'';
+  $('#f-body').innerHTML=f?fichaHTML(f,s,tp):`<section class="es-s"><h2>Ficha técnica en preparación</h2><p>Todavía no publicamos la ficha de esta especie. Escribinos y nuestro equipo te pasa porte, cuidados y tamaños disponibles.</p></section>${prodHTML(s)}${relHTML(s)}`;
+  /* fotos: el árbol entero en grande y las demás en miniatura (el detalle va más abajo, en «Cómo es»); cada una se abre entera. Sin foto, el dibujo a escala */
+  {const p=s.p,nom=tp===s.sci?tp:tp+' ('+s.sci+')',fs=p?[{u:p.g[0],alt:nom,o:p.o},...(p.d||[]).map(u=>({u,alt:L('Detalle de ','Detail of ')+nom})),...p.g.slice(1).map(u=>({u,alt:nom}))].slice(0,5):[],
+    b=(x,i)=>`<button type="button" data-foto="${i}"${i?'':' class="v"'}><img ${i?'loading="lazy"':'fetchpriority="high"'} src="${x.u}"${SS(x.u,i)} alt="${esc(x.alt)}"${x.o?` style="object-position:${x.o}"`:''}></button>`,mn=fs.map((x,i)=>[x,i]).slice(f&&p&&p.d&&p.d.length?2:1).slice(0,3);
+   $('#f-fotos').innerHTML=fs.length?b(fs[0],0)+(mn.length?`<div class="es-min">${mn.map(x=>b(...x)).join('')}</div>`:''):f&&f.h?`<div class="es-dib">${plantaSVG(s,480,560)}<small>${L('Porte adulto a escala','Mature size, to scale','Porte adulto em escala')}</small></div>`:'';
+   $$('main[data-page=especie] [data-foto]').forEach(b=>b.onclick=()=>visor(fs.map(x=>({src:x.u,alt:x.alt,ar:'auto'})),+b.dataset.foto,b))}
   $('#f-crumb').textContent=CATS[s.c];$('#f-crumb').setAttribute('href','#/catalogo?c='+s.c);seoFicha(s,f,t);drawFicha();return true}
 $('#f-print').onclick=()=>print();
+$('main[data-page=especie]').addEventListener('click',e=>{const m=e.target.closest('.es-mas'),i=e.target.closest('[data-ir]');if(m){const s=m.closest('.es-faq'),d=$$('details',s)[6];s.classList.add('todo');d&&d.querySelector('summary').focus()}else if(i)$('#'+i.dataset.ir)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 function drawFicha(){$('#f-q').textContent=fq;$('#f-add').textContent=inList(cur.n)?'Quitar de mi lista':'Sumar a mi lista';$('#f-wa').href=wa('min',L('Hola! Quiero consultar por ','Hello! I would like to ask about ')+fq+' × '+cur.n+'.')}
 $('#ficha').onclick=e=>{const b=e.target.closest('[data-q]');if(b){fq=Math.max(1,fq+ +b.dataset.q);const x=inList(cur.n);if(x){x.q=fq;saveList()}drawFicha()}};
 $('#f-add').onclick=()=>{toggle(cur.n,fq);drawFicha()};

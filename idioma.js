@@ -67,7 +67,7 @@ D: {
 "Producción propia en nuestro vivero de Lobos. Consultanos tamaños, envases y disponibilidad.": "Grown at our nursery in Lobos. Ask us about sizes, containers and availability.", "Consultanos tamaños, envases y disponibilidad.": "Ask us about sizes, containers and availability.",
 "Ficha técnica en preparación": "Plant profile in preparation",
 "Todavía no publicamos la ficha de esta especie. Escribinos y nuestro equipo te pasa porte, cuidados y tamaños disponibles.": "We have not published this profile yet. Write to us and our team will send you size, care and available sizes.",
-"Referencias": "Key", "Porte adulto": "Mature size", "Comportamiento y sitio": "Behaviour and site", "Floración y follaje": "Flowering and foliage", "Follaje y porte": "Foliage and habit",
+"Referencias": "Key", "Ruta de navegación": "Breadcrumb", "Porte adulto": "Mature size", "Comportamiento y sitio": "Behaviour and site", "Floración y follaje": "Flowering and foliage", "Follaje y porte": "Foliage and habit",
 "Suelo y tolerancias": "Soil and tolerances", "Aptitud urbana y usos": "Urban suitability and uses", "Presentación comercial": "Commercial format", "Descripción": "Description",
 "Altura adulta": "Mature height", "Diámetro de copa": "Crown spread", "Ancho adulto": "Mature width", "Follaje": "Foliage", "Esplendor": "Peak season", "Crecimiento": "Growth",
 "Exposición": "Exposure", "Riego": "Watering", "Resistencia a heladas": "Frost hardiness", "Temperatura mínima": "Minimum temperature", "Zona de rusticidad": "Hardiness zone",

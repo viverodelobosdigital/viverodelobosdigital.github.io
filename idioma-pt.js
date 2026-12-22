@@ -716,6 +716,7 @@ D: {
 "lo hacemos": "fazemos isso",
 "Queremos que clientes y equipo comprendan el significado y la acción de las plantas sobre la vida de las personas y el ambiente.": "Queremos que clientes e equipe compreendam o significado e a ação das plantas sobre a vida das pessoas e o meio ambiente.",
 "Con plantas de variados portes y especies colaboramos en el embellecimiento de paisajes argentinos y del mundo.": "Com plantas de variados portes e espécies, colaboramos para o embelezamento de paisagens argentinas e do mundo.",
+"Antes, durante": "Antes, durante", "y después": "e depois",
 "Diseño de paisajes": "Projeto de paisagismo",
 "Una red de profesionales formada en más de 75 años para diseñar parques y paisajes de todo el país.": "Uma rede de profissionais formada ao longo de mais de 75 anos para projetar parques e paisagens de todo o país.",
 "Plantación": "Plantio",

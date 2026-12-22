@@ -256,7 +256,7 @@ D: {
 "Por qué": "Why", "lo hacemos": "we do it",
 "Queremos que clientes y equipo comprendan el significado y la acción de las plantas sobre la vida de las personas y el ambiente.": "We want clients and team alike to understand what plants mean and do for people's lives and the environment.",
 "Con plantas de variados portes y especies colaboramos en el embellecimiento de paisajes argentinos y del mundo.": "With plants of many sizes and species we help make landscapes more beautiful in Argentina and around the world.",
-"Diseño de paisajes": "Landscape design", "Una red de profesionales formada en más de 75 años para diseñar parques y paisajes de todo el país.": "A network of professionals built over more than 75 years to design parks and landscapes nationwide.",
+"Antes, durante": "Before, during", "y después": "and after", "Diseño de paisajes": "Landscape design", "Una red de profesionales formada en más de 75 años para diseñar parques y paisajes de todo el país.": "A network of professionals built over more than 75 years to design parks and landscapes nationwide.",
 "Plantación": "Planting", "Equipos especializados en transporte e implantación de ejemplares de todos los tamaños.": "Teams specialised in transporting and planting specimens of every size.",
 "Post venta": "After-sales", "Asesoramiento durante la compra, la plantación y el período posterior.": "Advice during purchase, planting and afterwards.",
 // contacto

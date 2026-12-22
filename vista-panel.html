@@ -378,14 +378,36 @@ dialog .com{font-size:18px;color:var(--muted);margin:8px 0 22px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .photo{border-radius:var(--r);overflow:hidden;min-height:420px;background:#27452F}
 .photo img{width:100%;height:100%;object-fit:cover}
-/* Empresa: equipo de ventas (retratos cuadrados del sitio anterior) */
-.eq{margin-top:14px;background:var(--surface);border-radius:var(--r);padding:40px}
-.eq h2{font-size:clamp(30px,3.4vw,50px)}
-.eq ul{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.eq img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--r-s);background:var(--soft)}
-.eq b{display:block;margin-top:14px;font-size:18px;letter-spacing:-.01em}
-.eq li span{display:block;margin-top:2px;font-size:14.5px;color:var(--muted)}
-@media (max-width:760px){.eq{padding:26px}.eq ul{grid-template-columns:1fr 1fr;gap:22px 12px;margin-top:22px}.eq b{margin-top:10px;font-size:16px}}
+/* Empresa: el año en contorno asoma detrás de la foto aérea; lo demás va suelto sobre el fondo, sin tarjetas, salvo la franja crema de servicios */
+.em-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,330px);gap:20px 40px;align-items:end;padding-bottom:0}
+.em-h h1{margin:0;font-size:clamp(46px,7vw,106px)}.em-h p{font-size:18px;padding-bottom:.9em;text-wrap:balance}
+.em-h+.year{font-size:clamp(150px,34vw,500px);line-height:.72;-webkit-text-stroke-color:#CDBE9F;margin:clamp(20px,2.6vw,38px) 0 -.07em}
+.em-h~.tl{position:relative;z-index:1;margin-top:0;background:none;border-radius:0;overflow:visible}
+.em-h~.tl .tl-v{aspect-ratio:2/1;border-radius:var(--r);overflow:hidden}
+.em-h~.tl .tl-b{padding:22px 4px 0}.em-h~.tl .tl-s{background:var(--surface)}
+.em-pq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(30px,4vw,60px);padding:clamp(80px,10vw,150px) 0}
+.em-pq h2,.em-dt h2,.em-st h2,.eq h2{font-size:clamp(32px,3.6vw,52px)}
+.em-g{font-family:var(--display);font-stretch:84%;font-weight:400;font-size:clamp(27px,3.5vw,52px);line-height:1.14;letter-spacing:-.01em;text-wrap:balance;word-spacing:-.06em}
+.em-g+p{margin-top:28px;max-width:46ch;font-size:18px;color:var(--muted)}
+.em-ds{padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 clamp(14px,1.6vw,24px)}
+.em-ds img{width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
+.em-ds .em-f1{grid-column:1/7;grid-row:1/3;contain:size;aspect-ratio:auto}
+.em-dt{grid-column:7/13;padding:0 0 clamp(36px,4.4vw,64px) clamp(16px,3vw,44px)}.em-dt p{margin-top:20px;max-width:46ch;font-size:18px;color:var(--muted)}
+.em-ds .em-f2{grid-column:7/13;height:auto;aspect-ratio:6/5}
+.em-sv{padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:clamp(80px,10vw,150px);background:#E0CAA3;color:#2B2118;border-radius:var(--r);overflow:hidden}
+.em-sv>img{width:100%;height:100%;object-fit:cover;min-height:0}.em-st{padding:clamp(28px,4.4vw,68px)}
+.em-st ol{list-style:none;margin:clamp(24px,3vw,44px) 0 0;padding:0}.em-st li{padding:20px 0;border-top:1px solid rgba(43,33,24,.22)}.em-st li:last-child{padding-bottom:0}
+.em-st h3{font-size:23px;letter-spacing:-.008em}.em-st li p{margin-top:6px;font-size:16px;color:#4A3B2E;max-width:46ch}
+.eq{padding:clamp(80px,10vw,150px) 0 clamp(20px,3vw,40px)}
+.em-eh{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,400px);gap:14px 40px;align-items:end}.em-eh p{font-size:18px;color:var(--muted)}
+.eq ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(12px,1.4vw,20px)}
+.eq img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-s);background:var(--soft)}
+.eq b{display:block;margin-top:16px;font-family:var(--display);font-stretch:84%;font-size:24px;line-height:1.1;word-spacing:-.1em}
+.eq li span{display:block;margin-top:4px;font-size:15px;color:var(--muted)}
+@media (max-width:900px){.em-h,.em-pq,.em-sv,.em-eh{grid-template-columns:minmax(0,1fr)}.em-h p{padding-bottom:0}.em-sv>img{aspect-ratio:4/3}}
+@media (max-width:760px){.em-h+.year{font-size:44vw;margin-top:26px}.em-h~.tl .tl-v{aspect-ratio:4/3}.em-h~.tl .tl-b{padding:18px 0 0}
+ .em-pq{padding:72px 0}.em-g+p,.em-dt p,.em-eh p{font-size:17px}.em-ds{gap:0 12px}.em-dt{grid-column:1/13;grid-row:1;padding:0 0 28px}.em-ds .em-f1{grid-column:1/8;grid-row:2;aspect-ratio:3/4;contain:none;height:auto}.em-ds .em-f2{grid-column:8/13;grid-row:2;aspect-ratio:3/4;align-self:end}
+ .em-sv{margin-top:72px}.eq{padding:72px 0 16px}.eq ul{grid-template-columns:1fr 1fr;gap:24px 12px;margin-top:26px}.eq b{margin-top:12px;font-size:21px}}
 /* Empresa: time lapse aéreo (fotos de dron desde el mismo punto, llevadas al mismo encuadre) */
 .tl{margin-top:14px;padding:0;background:var(--surface);border-radius:var(--r);overflow:hidden}
 .tl-v{position:relative;aspect-ratio:16/9;background:#27452F}
@@ -970,19 +992,11 @@ form.card .fld textarea{flex:1}
 <!-- ============ EMPRESA ============ -->
 <main data-page="empresa" hidden>
   <div class="wrap">
-    <header class="ph"><h1 data-ed="empresa.t1">El corazón <span class="it">en la tierra</span></h1><p data-ed="empresa.t2">Nos apasiona el cultivo de plantas de pequeño, mediano y gran porte desde 1947.</p></header>
+    <header class="ph em-h"><h1 data-ed="empresa.t1">El corazón <span class="it">en la tierra</span></h1><p data-ed="empresa.t2">Nos apasiona el cultivo de plantas de pequeño, mediano y gran porte desde 1947.</p></header>
     <div data-ed="empresa.t3" class="year" aria-hidden="true">1947</div>
-    <div class="two">
-      <div class="prose"><h2 data-ed="empresa.t4"><span class="it">Un equipo que</span> <span class="nb">busca desafíos</span></h2><p data-ed="empresa.t5">Contamos con profesionales de Ingeniería Agronómica y Forestal que aplican las tecnologías y técnicas más adecuadas para el cultivo de nuestras plantas.</p><p data-ed="empresa.t6">Nuestro equipo de ventas está siempre dispuesto a responder a lo que cada cliente necesita.</p></div>
-      <div class="prose" style="background:var(--lime);color:#2B2118"><h2 data-ed="empresa.t7">Por qué <span class="it">lo hacemos</span></h2><p data-ed="empresa.t8" style="color:#4A3B2E">Queremos que clientes y equipo comprendan el significado y la acción de las plantas sobre la vida de las personas y el ambiente.</p><p data-ed="empresa.t9" style="color:#4A3B2E">Con plantas de variados portes y especies colaboramos en el embellecimiento de paisajes argentinos y del mundo.</p></div>
-    </div>
-    <section class="eq" aria-label="Equipo de ventas">
-      <h2 data-ed="empresa.t10"><span class="it">Nuestro</span> equipo</h2>
-      <ul><li><img data-ed-no="empresa.f1" loading="lazy" width="600" height="600" src="img/equipo-ventas-antonio-maza.webp" alt="Antonio Maza, jefe de ventas de Vivero de Lobos"><b data-ed-no="empresa.t11">Antonio Maza</b><span data-ed-no="empresa.t12">Jefe de Ventas</span></li><li><img data-ed-no="empresa.f2" loading="lazy" width="600" height="600" src="img/equipo-ventas-emanuel-porcel.webp" alt="Emanuel Porcel, ventas de Vivero de Lobos"><b data-ed-no="empresa.t13">Emanuel Porcel</b><span data-ed-no="empresa.t14">Ventas</span></li><li><img data-ed-no="empresa.f3" loading="lazy" width="600" height="600" src="img/equipo-ventas-diego-perez.webp" alt="Diego Pérez, ventas de Vivero de Lobos"><b data-ed-no="empresa.t15">Diego Pérez</b><span data-ed-no="empresa.t16">Ventas</span></li><li><img data-ed-no="empresa.f4" loading="lazy" width="600" height="600" src="img/equipo-ventas-oscar-coccaro.webp" alt="Oscar Cóccaro, ventas de Vivero de Lobos"><b data-ed-no="empresa.t17">Oscar Cóccaro</b><span data-ed-no="empresa.t18">Ventas</span></li></ul>
-    </section>
     <section class="tl" id="tl" aria-label="El vivero desde el aire, año a año">
       <div class="tl-v">
-        <img data-ed="empresa.f5" class="on" loading="lazy" src="img/vivero-de-lobos-desde-el-aire-2024-09.webp" data-f="Septiembre 2024" alt="El vivero visto con dron desde el sur, septiembre de 2024">
+        <img data-ed="empresa.f5" class="on" fetchpriority="high" width="1600" height="900" src="img/vivero-de-lobos-desde-el-aire-2024-09.webp" data-f="Septiembre 2024" alt="El vivero visto con dron desde el sur, septiembre de 2024">
         <img data-ed="empresa.f6" data-src="img/vivero-de-lobos-desde-el-aire-2025-05.webp" data-movil-src="img/vivero-de-lobos-desde-el-aire-2025-05-celular.webp" data-f="Mayo 2025" alt="El vivero visto con dron desde el sur, mayo de 2025">
         <img data-ed="empresa.f7" data-src="img/vivero-de-lobos-desde-el-aire-2025-09.webp" data-movil-src="img/vivero-de-lobos-desde-el-aire-2025-09-celular.webp" data-f="Septiembre 2025" alt="El vivero visto con dron desde el sur, septiembre de 2025">
         <img data-ed="empresa.f8" data-src="img/vivero-de-lobos-desde-el-aire-2026-07.webp" data-movil-src="img/vivero-de-lobos-desde-el-aire-2026-07-celular.webp" data-f="Julio 2026" alt="El vivero visto con dron desde el sur, julio de 2026">
@@ -996,11 +1010,28 @@ form.card .fld textarea{flex:1}
         </div>
       </div>
     </section>
-    <div class="offer">
-      <div><h3 data-ed="empresa.t26">Diseño de paisajes</h3><p data-ed="empresa.t27">Una red de profesionales formada en más de 75 años para diseñar parques y paisajes de todo el país.</p></div>
-      <div><h3 data-ed="empresa.t28">Plantación</h3><p data-ed="empresa.t29">Equipos especializados en transporte e implantación de ejemplares de todos los tamaños.</p></div>
-      <div><h3 data-ed="empresa.t30">Post venta</h3><p data-ed="empresa.t31">Asesoramiento durante la compra, la plantación y el período posterior.</p></div>
-    </div>
+    <section class="em-pq rv">
+      <h2 data-ed="empresa.t7">Por qué <span class="it">lo hacemos</span></h2>
+      <div><p data-ed="empresa.t8" class="em-g">Queremos que clientes y equipo comprendan el significado y la acción de las plantas sobre la vida de las personas y el ambiente.</p><p data-ed="empresa.t9">Con plantas de variados portes y especies colaboramos en el embellecimiento de paisajes argentinos y del mundo.</p></div>
+    </section>
+    <section class="em-ds rv">
+      <img data-ed="empresa.f9" class="em-f1" loading="lazy" width="600" height="800" src="img/galeria-calle-de-arboles-naranjas-en-otono.webp" alt="Calle de árboles naranjas en otoño">
+      <div class="em-dt"><h2 data-ed="empresa.t4"><span class="it">Un equipo que</span> <span class="nb">busca desafíos</span></h2><p data-ed="empresa.t5">Contamos con profesionales de Ingeniería Agronómica y Forestal que aplican las tecnologías y técnicas más adecuadas para el cultivo de nuestras plantas.</p></div>
+      <img data-ed="empresa.f10" class="em-f2" loading="lazy" width="600" height="800" src="img/galeria-filas-de-arboles-en-produccion.webp" alt="Filas de árboles en el campo de producción">
+    </section>
+    <section class="em-sv rv">
+      <img data-ed="empresa.f11" loading="lazy" width="1360" height="1019" src="img/proyectos-coniferas-recien-plantadas.webp" alt="Coníferas recién plantadas junto a una vereda nueva">
+      <div class="em-st"><h2 data-ed="empresa.t32"><span class="it">Antes, durante</span> y después</h2>
+        <ol>
+          <li><h3 data-ed="empresa.t26">Diseño de paisajes</h3><p data-ed="empresa.t27">Una red de profesionales formada en más de 75 años para diseñar parques y paisajes de todo el país.</p></li>
+          <li><h3 data-ed="empresa.t28">Plantación</h3><p data-ed="empresa.t29">Equipos especializados en transporte e implantación de ejemplares de todos los tamaños.</p></li>
+          <li><h3 data-ed="empresa.t30">Post venta</h3><p data-ed="empresa.t31">Asesoramiento durante la compra, la plantación y el período posterior.</p></li>
+        </ol></div>
+    </section>
+    <section class="eq rv" aria-label="Equipo de ventas">
+      <div class="em-eh"><h2 data-ed="empresa.t10"><span class="it">Nuestro</span> equipo</h2><p data-ed="empresa.t6">Nuestro equipo de ventas está siempre dispuesto a responder a lo que cada cliente necesita.</p></div>
+      <ul><li><img data-ed-no="empresa.f1" loading="lazy" width="600" height="600" src="img/equipo-ventas-antonio-maza.webp" alt="Antonio Maza, jefe de ventas de Vivero de Lobos"><b data-ed-no="empresa.t11">Antonio Maza</b><span data-ed-no="empresa.t12">Jefe de Ventas</span></li><li><img data-ed-no="empresa.f2" loading="lazy" width="600" height="600" src="img/equipo-ventas-emanuel-porcel.webp" alt="Emanuel Porcel, ventas de Vivero de Lobos"><b data-ed-no="empresa.t13">Emanuel Porcel</b><span data-ed-no="empresa.t14">Ventas</span></li><li><img data-ed-no="empresa.f3" loading="lazy" width="600" height="600" src="img/equipo-ventas-diego-perez.webp" alt="Diego Pérez, ventas de Vivero de Lobos"><b data-ed-no="empresa.t15">Diego Pérez</b><span data-ed-no="empresa.t16">Ventas</span></li><li><img data-ed-no="empresa.f4" loading="lazy" width="600" height="600" src="img/equipo-ventas-oscar-coccaro.webp" alt="Oscar Cóccaro, ventas de Vivero de Lobos"><b data-ed-no="empresa.t17">Oscar Cóccaro</b><span data-ed-no="empresa.t18">Ventas</span></li></ul>
+    </section>
   </div>
 </main>
 

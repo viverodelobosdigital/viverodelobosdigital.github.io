@@ -112,7 +112,7 @@ D: {
 "Tratamientos preventivos certificados para un crecimiento sano y vigoroso.": "Tratamentos preventivos certificados para um crescimento saudável e vigoroso.",
 "A quién atendemos": "Quem atendemos",
 "Elegí": "Escolha",
-"Elegí por": "Escolha por",
+"También:": "Também:", "Elegí por": "Escolha por",
 "tipo de planta": "tipo de planta",
 "Ver todo el catálogo": "Ver todo o catálogo",
 "en catálogo": "no catálogo",

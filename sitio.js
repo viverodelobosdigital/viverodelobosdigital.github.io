@@ -44,7 +44,7 @@ const PSL={catalogo:['catalogo','catalogue','catalogo'],ejemplares:['ejemplares'
 const GUI={
  nat:{sl:['plantas-nativas','native-plants','plantas-nativas'],ok:s=>/\bna\b/.test(s.f.rf||''),gr:s=>s.c,
   t:['<span class="it">Plantas</span> nativas','Native <span class="it">plants</span>'],
-  p:['Árboles, arbustos, trepadoras y herbáceas originarios de la Argentina. Están adaptados al clima de la región y dan alimento y refugio a la fauna local.','Trees, shrubs, climbers and perennials native to Argentina. They are adapted to the local climate and provide food and shelter for wildlife.'],
+  p:['Árboles, arbustos y herbáceas originarios de la Argentina. Están adaptados al clima de la región y dan alimento y refugio a la fauna local.','Trees, shrubs and perennials native to Argentina. They are adapted to the local climate and provide food and shelter for wildlife.'],
   seo:[['Plantas y árboles nativos de Argentina | Vivero de Lobos','{n} especies nativas de la Argentina en un vivero productor: tala, ceibo, jacarandá, lapacho, palo borracho y más, cada una con su ficha técnica.'],['Native Argentine trees and plants | Vivero de Lobos','{n} species native to Argentina from a grower nursery: tala, ceibo, jacaranda, lapacho, silk floss tree and more, each with its plant profile.']]},
  ver:{sl:['arboles-para-vereda','street-trees','arvores-para-calcadas'],ok:s=>/^Apto/.test(s.f.ve||''),gr:s=>/angost/.test(s.f.ve)?0:/anch/.test(s.f.ve)?1:2,
   grn:[['También para calles angostas','Also for narrow streets'],['Para avenidas y calles anchas','For avenues and wide streets'],['Otras aptas para vereda','Other street trees']],
@@ -594,7 +594,7 @@ const chipHTML=(on)=>['<a class="chip'+(on==='all'?' on':'')+'" href="#/catalogo
 /* encabezado del catálogo: general o el de la categoría elegida (cada categoría es una página propia en el sitio publicado) */
 function catHead(){const e=lang==='en'?1:0,P=lang==='pt',x=CATX[st.c],k=st.c+lang;if(catHead.k===k)return;catHead.k=k;const n=SP.length;
   if(!x){$('#c-h').innerHTML=e?'Species <span class="it">catalogue</span>':P?'<span class="it">Catálogo de</span> espécies':'<span class="it">Catálogo de</span> especies';$('#c-p').textContent='Buscá por nombre científico o común, sumá especies a tu lista y pedí el presupuesto en un solo mensaje.';
-    seo(...(P?['Catálogo de árvores, arbustos e plantas | Vivero de Lobos',n+' espécies de um viveiro produtor: árvores, coníferas, arbustos, frutíferas, palmeiras e trepadeiras, cada uma com sua ficha técnica. Peça seu orçamento.']:e?['Plant catalogue: trees, shrubs and conifers | Vivero de Lobos',n+' species from a grower nursery: trees, conifers, shrubs, fruit trees, palms and climbers, each with its technical sheet. Ask for a quote.']:['Catálogo de árboles, arbustos y plantas | Vivero de Lobos',n+' especies de un vivero productor: árboles, coníferas, arbustos, frutales, palmeras y trepadoras, cada una con su ficha técnica. Pedí tu presupuesto.']));return}
+    seo(...(P?['Catálogo de árvores, arbustos e plantas | Vivero de Lobos',n+' espécies de um viveiro produtor: árvores, coníferas, arbustos, frutíferas, palmeiras e herbáceas, cada uma com sua ficha técnica. Peça seu orçamento.']:e?['Plant catalogue: trees, shrubs and conifers | Vivero de Lobos',n+' species from a grower nursery: trees, conifers, shrubs, fruit trees, palms and perennials, each with its technical sheet. Ask for a quote.']:['Catálogo de árboles, arbustos y plantas | Vivero de Lobos',n+' especies de un vivero productor: árboles, coníferas, arbustos, frutales, palmeras y herbáceas, cada una con su ficha técnica. Pedí tu presupuesto.']));return}
   if(P){const y=CATXPT[st.c],q=y[2].replace('{n}',SP.filter(s=>s.c==st.c).length);$('#c-h').innerHTML=y[0]+' <span class="it">'+y[1]+'</span>';$('#c-p').textContent=q;seo(y[0]+' '+y[1]+BR,q.length>160?q.slice(0,q.lastIndexOf('.',q.length-2)+1):q);return}
   const c=e?CATEN[st.c]:CATS[st.c],p=x[2+e].replace('{n}',SP.filter(s=>s.c==st.c).length);$('#c-h').innerHTML=c+' <span class="it">'+x[e]+'</span>';$('#c-p').textContent=p;seo(c+' '+x[e]+BR,p.length>160?p.slice(0,p.lastIndexOf('.',p.length-2)+1):p)}
 function drawCat(){$('#cat-usos').innerHTML=usosCat();$('#cat-guias').innerHTML=guiasCat();const q=norm(st.q.trim()),fs=FILT.filter(x=>st.f.has(x[0]));const r=filtrar(st.c,q,fs).sort((ORD.find(o=>o[0]===st.o)||ORD[0])[3]);
@@ -638,7 +638,7 @@ $('#grid').onclick=e=>{const a=e.target.closest('.add');if(a)toggle(SP[a.dataset
 /* ---- inicio ---- */
 /* guías en portugués: título, bajada, nota, grupos y textos para Google ({n} = cantidad) */
 const GUIPT={
- nat:{t:'<span class="it">Plantas</span> nativas',p:'Árvores, arbustos, trepadeiras e herbáceas nativas da Argentina. São adaptadas ao clima da região e oferecem alimento e abrigo à fauna local.',
+ nat:{t:'<span class="it">Plantas</span> nativas',p:'Árvores, arbustos e herbáceas nativas da Argentina. São adaptadas ao clima da região e oferecem alimento e abrigo à fauna local.',
   seo:['Plantas e árvores nativas da Argentina | Vivero de Lobos','{n} espécies nativas da Argentina em um viveiro produtor: Celtis tala, corticeira, jacarandá, ipê, paineira e mais, cada uma com sua ficha técnica.']},
  ver:{grn:['Também para ruas estreitas','Para avenidas e ruas largas','Outras aptas para calçada'],t:'<span class="it">Árvores</span> <span class="nb">para calçadas</span>',
   p:'Espécies de raiz pouco agressiva e porte adequado para plantar na calçada, organizadas pela largura da rua.',
@@ -902,7 +902,7 @@ function route(first){const [path,qs]=here().split('?');const [pg,slug]=path.spl
   if(page==='especie'&&!showFicha(slug)||page==='guia'&&!GUI[slug]){go('#/catalogo',1);return}if(page==='blog'&&slug&&!POSTS.some(x=>x.sl===slug)){go('#/blog',1);return}const p=new URLSearchParams(qs||'');
   const vis=page==='blog'&&slug?'nota':page; /* la nota del blog tiene su propio <main> */
   const run=()=>{$$('[data-page]').forEach(e=>e.hidden=e.dataset.page!==vis);$$('[data-page]:not([hidden]) video[data-poster]').forEach(v=>{v.poster=v.dataset.poster;delete v.dataset.poster});$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===(page==='especie'||page==='guia'?'catalogo':page)));
-    if(page==='catalogo'){st.c=p.get('c')??'all';st.q=p.get('q')||'';st.vis=48;$('#q').value=st.q;drawCat()}
+    if(page==='catalogo'){st.c=p.get('c')??'all';if(CATS[st.c]&&!SP.some(s=>s.c==st.c))st.c='all'; /* una categoría sin especies muestra todo */st.q=p.get('q')||'';st.vis=48;$('#q').value=st.q;drawCat()}
     if(SEOT[page]&&!(page==='blog'&&slug))seo(...SEOT[page][lang==='en'?1:0]);
     if(page==='clientes')setClient(p.get('s'));
     if(page==='blog')drawBlog(slug);

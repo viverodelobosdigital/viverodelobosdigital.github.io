@@ -28,7 +28,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fuentes/instrument-sans.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fuentes/rawengulk-bold.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fuentes/rawengulk-light.woff2" crossorigin>
-<link rel="stylesheet" href="/sitio.css?v=1b8edc57">
+<link rel="stylesheet" href="/sitio.css?v=64a2dd86">
 <script>document.documentElement.classList.add('js');try{var x=JSON.parse(sessionStorage.getItem('vdl-lx')||'0');if(x&&Date.now()-x.t<8e3){document.documentElement.classList.add('lx');document.documentElement.dataset.lx=x.w}}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://viverodelobos.com/#sitio","url":"https://viverodelobos.com/","name":"Vivero de Lobos","inLanguage":["es","en","pt-BR"],"publisher":{"@id":"https://viverodelobos.com/#vivero"}},{"@type":"GardenStore","@id":"https://viverodelobos.com/#vivero","name":"Vivero de Lobos","legalName":"CULTIVA S.A.","url":"https://viverodelobos.com/","logo":"https://viverodelobos.com/img/vivero-de-lobos-logo-blanco.svg","image":"https://viverodelobos.com/img/vivero-de-lobos.jpg","description":"Vivero productor de árboles, palmeras, coníferas y arbustos desde 1947. Ejemplares y semiejemplares envasados.","foundingDate":"1947","telephone":"+5492227520020","email":"info@viverodelobos.com","address":{"@type":"PostalAddress","streetAddress":"Ruta 205 y Turdó","addressLocality":"Lobos","postalCode":"7240","addressRegion":"Buenos Aires","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-35.1747072,"longitude":-59.061706},"hasMap":"https://www.google.com/maps/place/Vivero+de+Lobos/@-35.1747072,-59.061706,15z","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"15:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"13:00"}],"areaServed":{"@type":"Country","name":"Argentina"},"sameAs":["https://www.instagram.com/viverolobos/","https://www.facebook.com/viverolobos","https://www.linkedin.com/company/vivero-de-lobos/"]},{"@type":"WebPage","@id":"https://viverodelobos.com/pt/orgaos-publicos/","url":"https://viverodelobos.com/pt/orgaos-publicos/","name":"Florestamento e arborização pública para órgãos oficiais","description":"Fornecimento e plantio para órgãos nacionais, províncias e municípios: arborização urbana, praças e obras públicas, do edital à execução.","inLanguage":"pt-BR","isPartOf":{"@id":"https://viverodelobos.com/#sitio"},"about":{"@id":"https://viverodelobos.com/#vivero"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://viverodelobos.com/pt/"},{"@type":"ListItem","position":2,"name":"Clientes","item":"https://viverodelobos.com/pt/clientes/"},{"@type":"ListItem","position":3,"name":"Órgãos públicos","item":"https://viverodelobos.com/pt/orgaos-publicos/"}]}]}</script>
 </head>
@@ -57,25 +57,25 @@
 
 <!-- ============ INICIO ============ -->
 <main data-page="clientes">
+  <!-- #/clientes: los cuatro tipos de cliente, abiertos, uno debajo del otro. #/clientes?s=min (pro, ofi, exp): uno solo, y abajo las otras tres tarjetas.
+       Los bloques (#seg-x) los dibuja setClient con SEG; el nombre y el resumen de cada uno salen de estas tarjetas. -->
   <div class="wrap">
-    <header class="ph"><h1 id="seg-title"><span class="it">Órgãos públicos</span> oficiais</h1><p id="seg-lead">Orientamos no projeto, fornecemos e plantamos para qualquer órgão nacional, provincial ou municipal.</p></header>
-    <div class="cli ab" id="seg-tabs">
-      <div class="cli-c s1" data-k="min"><a class="cli-a" href="/pt/clientes-particulares/" aria-expanded="false" aria-controls="seg-x"><span class="cli-n">Clientes de varejo</span><p>Esperamos você no viveiro para orientá-lo e mostrar as plantas mais adequadas ao seu clima, solo e orçamento.</p><span class="cli-m"><b>Ver mais</b><i aria-hidden="true">+</i></span></a></div>
-      <div class="cli-c s2" data-k="pro"><a class="cli-a" href="/pt/projetos-e-empreendimentos/" aria-expanded="false" aria-controls="seg-x"><span class="cli-n">Projetos e empreendimentos</span><p>Orientamos no projeto, fornecemos e plantamos todas as plantas para projetos de grandes áreas. Serviço completo, chave na mão.</p><span class="cli-m"><b>Ver mais</b><i aria-hidden="true">+</i></span></a></div>
-      <div class="cli-c s3 on" data-k="ofi"><a class="cli-a" href="/pt/orgaos-publicos/" aria-expanded="true" aria-controls="seg-x"><span class="cli-n">Órgãos oficiais</span><p>Arborização e paisagismo para órgãos nacionais, provinciais e municipais, desde a elaboração dos editais até a execução.</p><span class="cli-m"><b>Ver mais</b><i aria-hidden="true">+</i></span></a></div>
-      <div class="cli-c s4" data-k="exp"><a class="cli-a" href="/pt/exportacao/" aria-expanded="false" aria-controls="seg-x"><span class="cli-n">Comércio exterior</span><p>Preparamos, acondicionamos e carregamos cada pedido em nossas instalações, com controles fitossanitários do SENASA para o país de destino.</p><span class="cli-m"><b>Ver mais</b><i aria-hidden="true">+</i></span></a></div>
-    </div>
-    <!-- la información de cada tipo de cliente: el panel de la carpeta, con el color de la solapa elegida -->
-    <div id="seg-x" class="s3" style="">
-      <div class="cli-x2">
-        <div class="cli-t"><h2 id="seg-h">Fornecimento para obra pública</h2><p id="seg-p1">Trabalhamos diretamente com municípios e províncias, e junto com construtoras contratadas para obras públicas em todo o país.</p><p id="seg-p2">Acompanhamos você desde o planejamento inicial, colaborando na elaboração de editais e especificações técnicas antes da licitação, até a execução final.</p><a class="btn b-lime" id="seg-cta" href="/pt/contato/?s=ofi"><span id="seg-cta-t">Consultar sobre uma licitação</span> <span class="ar"></span></a></div>
-        <div class="cli-f"><img id="seg-img" alt="Fornecimento para obra pública" src="/img/organismos-forestacion-de-parque.webp" srcset="/img/organismos-forestacion-de-parque.w640.webp 640w, /img/organismos-forestacion-de-parque.w960.webp 960w, /img/organismos-forestacion-de-parque.webp 1360w" sizes="(max-width:900px) 100vw, 50vw"></div>
-      </div>
-      <div class="offer" id="seg-offer"><div><h3>Órgãos nacionais</h3><p>Ministérios, rodovias, parques nacionais e obras de infraestrutura.</p></div><div><h3>Governos provinciais</h3><p>Logística e volume para planos de arborização e paisagismo.</p></div><div><h3>Arborização pública municipal</h3><p>Ruas, praças, bulevares e espaços comuns.</p></div><div><h3>Construtoras</h3><p>Trabalho conjunto com as contratadas de obras públicas.</p></div></div>
-    </div>
+    <header class="ph em-h"><h1 id="seg-title"><span class="it">Órgãos públicos</span> oficiais</h1><p id="seg-lead">Orientamos no projeto, fornecemos e plantamos para qualquer órgão nacional, provincial ou municipal.</p></header>
+    <nav class="ej-nav cl-nav" id="seg-nav" aria-label="Nesta página" hidden=""><button type="button" data-ir="cl-min">Varejo</button><button type="button" data-ir="cl-pro">Projetos</button><button type="button" data-ir="cl-ofi">Órgãos públicos</button><button type="button" data-ir="cl-exp">Comércio exterior</button></nav>
+    <div id="seg-x"><section class="cl s3" id="cl-ofi"><div class="cl-t"><h2 class="cl-h">Fornecimento para obra pública</h2><p>Trabalhamos diretamente com municípios e províncias, e junto com construtoras contratadas para obras públicas em todo o país.</p><p>Acompanhamos você desde o planejamento inicial, colaborando na elaboração de editais e especificações técnicas antes da licitação, até a execução final.</p><a class="btn b-lime" href="/pt/contato/?s=ofi"><span>Consultar sobre uma licitação</span> <span class="ar"></span></a></div>
+<div class="cl-f"><img src="/img/organismos-forestacion-de-parque.webp" alt="Árvores jovens plantadas em um parque, ao amanhecer" srcset="/img/organismos-forestacion-de-parque.w640.webp 640w, /img/organismos-forestacion-de-parque.w960.webp 960w, /img/organismos-forestacion-de-parque.webp 1360w" sizes="(max-width:900px) 100vw, 50vw"></div>
+<ul class="cl-o" style="--n:4"><li><h4>Órgãos nacionais</h4><p>Ministérios, rodovias, parques nacionais e obras de infraestrutura.</p></li><li><h4>Governos provinciais</h4><p>Logística e volume para planos de arborização e paisagismo.</p></li><li><h4>Arborização pública municipal</h4><p>Ruas, praças, bulevares e espaços comuns.</p></li><li><h4>Construtoras</h4><p>Trabalho conjunto com as contratadas de obras públicas.</p></li></ul></section></div>
     <div id="seg-det">
     <div class="obras" id="seg-obras" hidden=""><h2>Projetos <span class="it">realizados</span></h2><div class="obras-g" id="obras-g"></div></div>
     <div class="hist" id="seg-hist" hidden=""><div class="hist-t"><h2><span class="it">Compartilhado por</span> nossos clientes</h2><a class="btn b-ghost" target="_blank" rel="noopener" href="https://www.instagram.com/stories/highlights/17887100895538934/">Ver no Instagram <span class="ar"></span></a></div><div class="car"><button type="button" class="car-b" data-g="-1" aria-label="Histórias anteriores" disabled="">←</button><button type="button" class="car-b" data-g="1" aria-label="Mais histórias">→</button><div class="hist-f" id="hist-f"></div></div></div>
+    </div>
+    <div class="cl-ot" id="seg-ot"><h2><span class="it">Outras formas de</span> trabalharmos juntos</h2>
+    <div class="cli" id="seg-tabs">
+      <div class="cli-c s1" data-k="min"><a class="cli-a" href="/pt/clientes-particulares/"><span class="cli-n">Clientes de varejo</span><p>Esperamos você no viveiro para orientá-lo e mostrar as plantas mais adequadas ao seu clima, solo e orçamento.</p><span class="cli-m"><b>Ver mais</b><i aria-hidden="true">→</i></span></a></div>
+      <div class="cli-c s2" data-k="pro"><a class="cli-a" href="/pt/projetos-e-empreendimentos/"><span class="cli-n">Projetos e empreendimentos</span><p>Orientamos no projeto, fornecemos e plantamos todas as plantas para projetos de grandes áreas. Serviço completo, chave na mão.</p><span class="cli-m"><b>Ver mais</b><i aria-hidden="true">→</i></span></a></div>
+      <div class="cli-c s3" data-k="ofi" hidden=""><a class="cli-a" href="/pt/orgaos-publicos/"><span class="cli-n">Órgãos oficiais</span><p>Arborização e paisagismo para órgãos nacionais, provinciais e municipais, desde a elaboração dos editais até a execução.</p><span class="cli-m"><b>Ver mais</b><i aria-hidden="true">→</i></span></a></div>
+      <div class="cli-c s4" data-k="exp"><a class="cli-a" href="/pt/exportacao/"><span class="cli-n">Comércio exterior</span><p>Preparamos, acondicionamos e carregamos cada pedido em nossas instalações, com controles fitossanitários do SENASA para o país de destino.</p><span class="cli-m"><b>Ver mais</b><i aria-hidden="true">→</i></span></a></div>
+    </div>
     </div>
   </div>
 </main>
@@ -158,12 +158,12 @@
 
 <meta name="vdl-fichas" content="/fichas-auto.js?v=6b05b27a|/fichas-pt.js?v=a7d941c6">
 <script>window.VDL_PUB={origen:"https://viverodelobos.com",ga4:""}</script>
-<script src="/mains-pt.js?v=3677efa4"></script>
+<script src="/mains-pt.js?v=25cbadff"></script>
 <script src="/data.js?v=891a4a94"></script>
 <script src="/fichas.js?v=05d5557c"></script>
 <script src="/fotos.js?v=ae8d4844"></script>
-<script src="/idioma-pt.js?v=472eca53"></script>
+<script src="/idioma-pt.js?v=fe04e6bf"></script>
 <script src="/blog.js?v=ef7c77f2"></script>
-<script src="/sitio.js?v=9979c721"></script>
+<script src="/sitio.js?v=1c1cf222"></script>
 </body>
 </html>

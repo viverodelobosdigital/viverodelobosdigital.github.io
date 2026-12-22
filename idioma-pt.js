@@ -116,7 +116,7 @@ D: {
 "tipo de planta": "tipo de planta",
 "Ver todo el catálogo": "Ver todo o catálogo",
 "en catálogo": "no catálogo",
-"Cuatro formas de": "Quatro formas de",
+"Otras formas de": "Outras formas de", "Cuatro formas de": "Quatro formas de",
 "trabajar juntos": "trabalharmos juntos",
 "Del jardín de casa a la obra pública y la exportación. Cada caso tiene su equipo y su forma de presupuestar.": "Do jardim de casa à obra pública e à exportação. Cada caso tem sua equipe e sua forma de orçar.",
 "Clientes minoristas": "Clientes de varejo",

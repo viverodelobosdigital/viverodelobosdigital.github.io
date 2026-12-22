@@ -28,7 +28,7 @@
 <link rel="preload" as="font" type="font/woff2" href="/fuentes/instrument-sans.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fuentes/rawengulk-bold.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fuentes/rawengulk-light.woff2" crossorigin>
-<link rel="stylesheet" href="/sitio.css?v=1b8edc57">
+<link rel="stylesheet" href="/sitio.css?v=64a2dd86">
 <script>document.documentElement.classList.add('js');try{var x=JSON.parse(sessionStorage.getItem('vdl-lx')||'0');if(x&&Date.now()-x.t<8e3){document.documentElement.classList.add('lx');document.documentElement.dataset.lx=x.w}}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://viverodelobos.com/#sitio","url":"https://viverodelobos.com/","name":"Vivero de Lobos","inLanguage":["es","en","pt-BR"],"publisher":{"@id":"https://viverodelobos.com/#vivero"}},{"@type":"GardenStore","@id":"https://viverodelobos.com/#vivero","name":"Vivero de Lobos","legalName":"CULTIVA S.A.","url":"https://viverodelobos.com/","logo":"https://viverodelobos.com/img/vivero-de-lobos-logo-blanco.svg","image":"https://viverodelobos.com/img/vivero-de-lobos.jpg","description":"Vivero productor de árboles, palmeras, coníferas y arbustos desde 1947. Ejemplares y semiejemplares envasados.","foundingDate":"1947","telephone":"+5492227520020","email":"info@viverodelobos.com","address":{"@type":"PostalAddress","streetAddress":"Ruta 205 y Turdó","addressLocality":"Lobos","postalCode":"7240","addressRegion":"Buenos Aires","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-35.1747072,"longitude":-59.061706},"hasMap":"https://www.google.com/maps/place/Vivero+de+Lobos/@-35.1747072,-59.061706,15z","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"15:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"13:00"}],"areaServed":{"@type":"Country","name":"Argentina"},"sameAs":["https://www.instagram.com/viverolobos/","https://www.facebook.com/viverolobos","https://www.linkedin.com/company/vivero-de-lobos/"]},{"@type":"WebPage","@id":"https://viverodelobos.com/en/export/","url":"https://viverodelobos.com/en/export/","name":"Plant export from Argentina since 1992 | Vivero de Lobos","description":"Argentine nursery exporting trees and palms to Asia, Europe and South America since 1992, with SENASA phytosanitary controls and loading at our own facilities.","inLanguage":"en","isPartOf":{"@id":"https://viverodelobos.com/#sitio"},"about":{"@id":"https://viverodelobos.com/#vivero"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://viverodelobos.com/en/"},{"@type":"ListItem","position":2,"name":"Clients","item":"https://viverodelobos.com/en/clients/"},{"@type":"ListItem","position":3,"name":"Export","item":"https://viverodelobos.com/en/export/"}]}]}</script>
 </head>
@@ -57,25 +57,25 @@
 
 <!-- ============ INICIO ============ -->
 <main data-page="clientes">
+  <!-- #/clientes: los cuatro tipos de cliente, abiertos, uno debajo del otro. #/clientes?s=min (pro, ofi, exp): uno solo, y abajo las otras tres tarjetas.
+       Los bloques (#seg-x) los dibuja setClient con SEG; el nombre y el resumen de cada uno salen de estas tarjetas. -->
   <div class="wrap">
-    <header class="ph"><h1 id="seg-title">International <span class="it">sales</span></h1><p id="seg-lead">We are a nursery in Argentina, dedicated to the cultivation of small, medium and large plants since 1947.</p></header>
-    <div class="cli ab" id="seg-tabs">
-      <div class="cli-c s1" data-k="min"><a class="cli-a" href="/en/retail/" aria-expanded="false" aria-controls="seg-x"><span class="cli-n">Retail clients</span><p>Visit us at the nursery: we will advise you and show you the best plants for your climate, soil and budget.</p><span class="cli-m"><b>Learn more</b><i aria-hidden="true">+</i></span></a></div>
-      <div class="cli-c s2" data-k="pro"><a class="cli-a" href="/en/projects/" aria-expanded="false" aria-controls="seg-x"><span class="cli-n">Projects and developments</span><p>We advise on design, supply and plant everything for large-scale projects. Turnkey service.</p><span class="cli-m"><b>Learn more</b><i aria-hidden="true">+</i></span></a></div>
-      <div class="cli-c s3" data-k="ofi"><a class="cli-a" href="/en/public-sector/" aria-expanded="false" aria-controls="seg-x"><span class="cli-n">Public sector</span><p>Tree planting and landscaping for national, provincial and municipal agencies, from tender documents to execution.</p><span class="cli-m"><b>Learn more</b><i aria-hidden="true">+</i></span></a></div>
-      <div class="cli-c s4 on" data-k="exp"><a class="cli-a" href="/en/export/" aria-expanded="true" aria-controls="seg-x"><span class="cli-n">Export</span><p>We prepare, condition and load every order at our facilities, with SENASA phytosanitary controls for the destination country.</p><span class="cli-m"><b>Learn more</b><i aria-hidden="true">+</i></span></a></div>
-    </div>
-    <!-- la información de cada tipo de cliente: el panel de la carpeta, con el color de la solapa elegida -->
-    <div id="seg-x" class="s4" style="">
-      <div class="cli-x2">
-        <div class="cli-t"><h2 id="seg-h">Let’s start growing together</h2><p id="seg-p1">We are pioneers, and the only nursery in Argentina, to offer packaged tree and palm specimens and semi-specimens, ready to implant on site.</p><p id="seg-p2">SENASA carries out exhaustive phytosanitary controls of our export production. Each order is conditioned, prepared and loaded in our facilities. We have been exporting since 1992 to Asia, Europe and South America.</p><a class="btn b-lime" id="seg-cta" href="/en/contact/?s=exp"><span id="seg-cta-t">Contact our export team</span> <span class="ar"></span></a></div>
-        <div class="cli-f"><img id="seg-img" alt="Let’s start growing together" src="/img/comercio-exterior-palo-borracho-singapur.webp" srcset="/img/comercio-exterior-palo-borracho-singapur.w640.webp 640w, /img/comercio-exterior-palo-borracho-singapur.webp 960w" sizes="(max-width:900px) 100vw, 50vw"></div>
-      </div>
-      <div class="offer" id="seg-offer"><div><h3>Since 1992</h3><p>Exporting plants to several countries.</p></div><div><h3>Phytosanitary control</h3><p>SENASA-supervised treatments for each destination.</p></div><div><h3>Prepared on site</h3><p>Conditioned and loaded by our own trained team.</p></div></div>
-    </div>
+    <header class="ph em-h"><h1 id="seg-title">International <span class="it">sales</span></h1><p id="seg-lead">We are a nursery in Argentina, dedicated to the cultivation of small, medium and large plants since 1947.</p></header>
+    <nav class="ej-nav cl-nav" id="seg-nav" aria-label="On this page" hidden=""><button type="button" data-ir="cl-min">Retail</button><button type="button" data-ir="cl-pro">Projects</button><button type="button" data-ir="cl-ofi">Public sector</button><button type="button" data-ir="cl-exp">Export</button></nav>
+    <div id="seg-x"><section class="cl s4" id="cl-exp"><div class="cl-t"><h2 class="cl-h">Let’s start growing together</h2><p>We are pioneers, and the only nursery in Argentina, to offer packaged tree and palm specimens and semi-specimens, ready to implant on site.</p><p>SENASA carries out exhaustive phytosanitary controls of our export production. Each order is conditioned, prepared and loaded in our facilities. We have been exporting since 1992 to Asia, Europe and South America.</p><a class="btn b-lime" href="/en/contact/?s=exp"><span>Contact our export team</span> <span class="ar"></span></a></div>
+<div class="cl-f"><img src="/img/comercio-exterior-palo-borracho-singapur.webp" alt="Silk floss tree at Gardens by the Bay, Singapore" srcset="/img/comercio-exterior-palo-borracho-singapur.w640.webp 640w, /img/comercio-exterior-palo-borracho-singapur.webp 960w" sizes="(max-width:900px) 100vw, 50vw"></div>
+<ul class="cl-o" style="--n:3"><li><h4>Since 1992</h4><p>Exporting plants to several countries.</p></li><li><h4>Phytosanitary control</h4><p>SENASA-supervised treatments for each destination.</p></li><li><h4>Prepared on site</h4><p>Conditioned and loaded by our own trained team.</p></li></ul></section></div>
     <div id="seg-det">
     <div class="obras" id="seg-obras" hidden=""><h2>Projects <span class="it">completed</span></h2><div class="obras-g" id="obras-g"></div></div>
     <div class="hist" id="seg-hist" hidden=""><div class="hist-t"><h2><span class="it">Shared by</span> our clients</h2><a class="btn b-ghost" target="_blank" rel="noopener" href="https://www.instagram.com/stories/highlights/17887100895538934/">See on Instagram <span class="ar"></span></a></div><div class="car"><button type="button" class="car-b" data-g="-1" aria-label="Previous stories" disabled="">←</button><button type="button" class="car-b" data-g="1" aria-label="More stories">→</button><div class="hist-f" id="hist-f"></div></div></div>
+    </div>
+    <div class="cl-ot" id="seg-ot"><h2><span class="it">Other ways to</span> work together</h2>
+    <div class="cli" id="seg-tabs">
+      <div class="cli-c s1" data-k="min"><a class="cli-a" href="/en/retail/"><span class="cli-n">Retail clients</span><p>Visit us at the nursery: we will advise you and show you the best plants for your climate, soil and budget.</p><span class="cli-m"><b>Learn more</b><i aria-hidden="true">→</i></span></a></div>
+      <div class="cli-c s2" data-k="pro"><a class="cli-a" href="/en/projects/"><span class="cli-n">Projects and developments</span><p>We advise on design, supply and plant everything for large-scale projects. Turnkey service.</p><span class="cli-m"><b>Learn more</b><i aria-hidden="true">→</i></span></a></div>
+      <div class="cli-c s3" data-k="ofi"><a class="cli-a" href="/en/public-sector/"><span class="cli-n">Public sector</span><p>Tree planting and landscaping for national, provincial and municipal agencies, from tender documents to execution.</p><span class="cli-m"><b>Learn more</b><i aria-hidden="true">→</i></span></a></div>
+      <div class="cli-c s4" data-k="exp" hidden=""><a class="cli-a" href="/en/export/"><span class="cli-n">Export</span><p>We prepare, condition and load every order at our facilities, with SENASA phytosanitary controls for the destination country.</p><span class="cli-m"><b>Learn more</b><i aria-hidden="true">→</i></span></a></div>
+    </div>
     </div>
   </div>
 </main>
@@ -158,12 +158,12 @@
 
 <meta name="vdl-fichas" content="/fichas-auto.js?v=6b05b27a|/fichas-en.js?v=c8391a8f">
 <script>window.VDL_PUB={origen:"https://viverodelobos.com",ga4:""}</script>
-<script src="/mains-en.js?v=f876613b"></script>
+<script src="/mains-en.js?v=7cb325d3"></script>
 <script src="/data.js?v=891a4a94"></script>
 <script src="/fichas.js?v=05d5557c"></script>
 <script src="/fotos.js?v=ae8d4844"></script>
-<script src="/idioma.js?v=814b828c"></script>
+<script src="/idioma.js?v=53ac6372"></script>
 <script src="/blog.js?v=ef7c77f2"></script>
-<script src="/sitio.js?v=9979c721"></script>
+<script src="/sitio.js?v=1c1cf222"></script>
 </body>
 </html>

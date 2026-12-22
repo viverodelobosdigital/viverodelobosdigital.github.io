@@ -378,6 +378,30 @@ dialog .com{font-size:18px;color:var(--muted);margin:8px 0 22px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .photo{border-radius:var(--r);overflow:hidden;min-height:420px;background:#27452F}
 .photo img{width:100%;height:100%;object-fit:cover}
+/* Ejemplares: foto, índice y seis partes en orden (qué te da, la raíz, cómo se ve, la prueba, el proceso y las especies) */
+.ej-ft{margin-top:clamp(24px,3vw,44px);aspect-ratio:21/9;border-radius:var(--r);overflow:hidden;background:#27452F}.ej-ft img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.ej-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(12px,1.6vw,24px);margin-top:14px}
+.ej-nav button{display:flex;justify-content:space-between;align-items:center;padding:16px 2px;border-bottom:1px solid #CDBE9F;font-family:var(--display);font-stretch:84%;font-weight:700;font-size:clamp(17px,1.6vw,23px);text-align:left;word-spacing:-.1em;transition:border-color .25s}
+.ej-nav button::after{content:"↓";font-family:var(--sans);font-size:17px;font-weight:400;color:var(--muted);transition:translate .25s var(--ease)}.ej-nav button:hover{border-color:var(--ink)}.ej-nav button:hover::after{translate:0 4px}
+main[data-page=ejemplares] .em-pq .btn{margin-top:30px}main[data-page=ejemplares] .em-pq{padding-bottom:clamp(50px,6vw,90px)}main[data-page=ejemplares] .rz{padding-top:clamp(30px,4vw,60px)}
+.ej-ds{margin-top:clamp(70px,9vw,130px)}.ej-ds .em-f1{object-position:50% 80%}.em-dt p+p{margin-top:12px}
+.ej-pr{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,33vw,440px);margin-top:clamp(70px,9vw,130px);background:#E0CAA3;color:#2B2118;border-radius:var(--r);overflow:hidden}
+.ej-prt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px;padding:clamp(28px,4.4vw,68px)}.ej-prt h2,.ej-ps h2,.ej-es h2{font-size:clamp(32px,3.6vw,52px)}
+.ej-prt p,.rz-tl li{color:#4A3B2E}.ej-prt p,.rz-tl{width:100%;max-width:620px}.ej-prt p{font-size:17px}.ej-prt .btn{border-color:rgba(43,33,24,.35);color:#2B2118}.ej-pr .rz-reel{border-radius:0;height:auto;width:auto;max-width:none;justify-self:stretch;min-height:100%}
+.ej-ps{margin-top:clamp(70px,9vw,130px);padding:clamp(56px,7vw,100px) 0}
+.ej-psg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4.4vw,68px);align-items:center;margin-top:clamp(28px,3.4vw,50px)}
+.ej-psg .yt{margin:0;aspect-ratio:4/3}.ej-psg .yt.on{aspect-ratio:16/9}.ej-psg .yt h2{font-size:clamp(24px,2.8vw,42px)}
+.ej-psg ol{list-style:none;margin:0;padding:0}.ej-psg li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:18px 0;border-top:1px solid var(--line)}.ej-psg li:first-child{border-top:0;padding-top:0}.ej-psg li:last-child{padding-bottom:0}
+.ej-psg li b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:34px;line-height:.9;color:var(--lime)}.ej-psg h3{font-size:23px}.ej-psg li p{margin-top:5px;font-size:15.5px;line-height:1.45;color:var(--muted)}
+.ej-es{padding:clamp(80px,10vw,150px) 0 clamp(20px,3vw,40px)}
+.ej-tb{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 18px}.ej-tb button{display:flex;align-items:center;gap:9px;height:46px;padding:0 20px;border-radius:99px;background:var(--surface);font-weight:600;font-size:15px;transition:background .25s,color .25s}.ej-tb small{font-size:13px;font-weight:500;color:var(--muted)}.ej-tb button.on{background:var(--ink);color:var(--bg)}.ej-tb button.on small{color:inherit;opacity:.7}
+.ej-ct h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ej-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(14px,1.8vw,28px)}.ej-l a{padding:15px 0;border-bottom:1px solid #D6C9AE;transition:border-color .25s}.ej-l a:hover{border-color:var(--ink)}
+.ej-l i{display:block;font-family:var(--serif);font-size:20px;line-height:1.12}.ej-l span{display:block;margin-top:2px;font-size:13.5px;color:var(--muted)}
+.ej-ct:not(.todo) a:nth-child(n+25){display:none}.ej-ct .btn{margin-top:28px}.ej-ct.todo .btn,.ej-ct .btn.mv{display:none}
+@media (max-width:1040px){.ej-psg{grid-template-columns:minmax(0,1fr)}.ej-prt .rz-tl li{grid-template-columns:minmax(0,1fr)}.ej-psg .yt{aspect-ratio:16/9}.ej-l{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.ej-ft{aspect-ratio:4/3}.ej-nav{grid-template-columns:1fr 1fr}.ej-nav button{padding:13px 2px}.ej-pr{grid-template-columns:minmax(0,1fr)}.ej-pr .rz-reel{min-height:0}.ej-prt{padding:30px 22px 34px;gap:18px}
+ .ej-l{grid-template-columns:1fr 1fr;gap:0 14px}.ej-l i{font-size:18px}.ej-ct:not(.todo) a:nth-child(n+17){display:none}.ej-ct:not(.todo) .btn.mv{display:inline-flex}.ej-tb{gap:6px}.ej-tb button{height:42px;padding:0 15px;font-size:14px}}
 /* Empresa: el año en contorno asoma detrás de la foto aérea; lo demás va suelto sobre el fondo, sin tarjetas, salvo la franja crema de servicios */
 .em-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,330px);gap:20px 40px;align-items:end;padding-bottom:0}
 .em-h h1{margin:0;font-size:clamp(46px,7vw,106px)}.em-h p{font-size:18px;padding-bottom:.9em;text-wrap:balance}
@@ -652,48 +676,39 @@ main.enter{animation:vn .5s var(--ease) both}
 .rz{padding:90px 0 0}
 .rz .sh h2{max-width:16ch}
 .rz-cmp{display:grid;gap:14px}
-.rz-et,.rz-row ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px}
-.rz-et{padding:0 34px 4px;counter-reset:e}
-.rz-et button{counter-increment:e;display:flex;align-items:baseline;gap:10px;text-align:left;color:var(--muted);transition:color .25s;font-family:var(--display);font-stretch:84%;font-weight:700;font-size:clamp(18px,1.7vw,25px);letter-spacing:-.01em;line-height:1.05}
-.rz-et button::before{content:counter(e);font-family:var(--serif);font-style:italic;font-weight:400;font-stretch:100%;letter-spacing:0;font-size:1.15em;color:var(--muted)}
-.rz-et button.on{color:var(--ink)}
+.rz-et{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;border-radius:99px;background:var(--surface);counter-reset:e}
+.rz-et button{counter-increment:e;display:flex;align-items:center;justify-content:center;gap:9px;height:46px;border-radius:99px;font-size:15px;font-weight:600;color:var(--muted);transition:color .25s,background .25s}
+.rz-et button::before{content:counter(e);font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.3em}
+.rz-et button.on{background:var(--ink);color:var(--bg)}
 .rz-sim{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .rz-sc{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:#5C4330;height:clamp(460px,50vw,720px)}
 .rz-sc canvas{display:block;width:100%;height:100%}
 .rz-sc figcaption{position:absolute;left:14px;top:14px;height:30px;padding:0 13px;display:grid;place-items:center;border-radius:99px;font-size:13px;font-weight:600;color:#F5EFE4;background:rgba(27,22,17,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .rz-sim .tl-pp{position:absolute;z-index:2;left:50%;bottom:16px;translate:-50% 0;background:var(--surface);border-color:transparent;box-shadow:0 8px 20px -8px rgba(27,22,17,.6)}
-.rz-row li{transition:color .25s}.rz-row li.on{color:var(--ink)}.rz-row.a li.on{color:#F5EFE4}
-.rz-row{border-radius:var(--r);padding:30px 34px 36px;background:var(--surface);color:var(--muted);overflow:hidden;--c:#B5AA96}
+.rz-2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);gap:0 14px}
+.rz-row{display:grid;grid-row:span 5;grid-template-rows:subgrid;border-radius:var(--r);padding:clamp(24px,3vw,44px);background:var(--surface);color:var(--muted);--c:#B5AA96;overflow:hidden}
 .rz-row.a{background:var(--deep);color:#D8CFBC;--c:var(--lime)}
-.rz-row h3{font-size:clamp(28px,2.8vw,42px);color:var(--ink)}.rz-row.a h3{color:#F5EFE4}
-.rz-row ol{margin-top:30px}
-.rz-row li{position:relative;padding-top:36px;font-size:15.5px;line-height:1.45;--t:2px}
+.rz-row h3{font-size:clamp(28px,2.8vw,42px);color:var(--ink);margin-bottom:clamp(20px,2.2vw,32px)}.rz-row.a h3{color:#F5EFE4}
+.rz-row ol{list-style:none;display:grid;grid-row:span 4;grid-template-rows:subgrid}
+.rz-row li{position:relative;padding:0 0 26px 34px;font-size:16px;line-height:1.45;max-width:54ch;transition:color .25s;--t:2px}.rz-row li:last-child{padding-bottom:0}
+.rz-row li.on{color:var(--ink)}.rz-row.a li.on{color:#F5EFE4}
 .rz-row li:nth-child(2){--i:1}.rz-row li:nth-child(3){--i:2}.rz-row li:nth-child(4){--i:3}
-.rz-row li b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.rz-row li::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--c)}
-.rz-row li::after{content:"";position:absolute;left:22px;right:-20px;top:calc(7px - var(--t)/2);height:var(--t);border-radius:9px;background:var(--c)}
-.rz-row li:last-child::after{right:-34px;border-radius:9px 0 0 9px}
-/* envasado: una sola línea, sin cortes, que engrosa */
-.rz-row.a li:nth-child(2){--t:3px}.rz-row.a li:nth-child(3){--t:4px}.rz-row.a li:nth-child(4){--t:6px}
-/* en terrón: la línea se corta en el traslado, sigue en puntos y recién retoma al año */
+.rz-row li b{display:block;font-size:14px;color:var(--ink);margin-bottom:2px}.rz-row.a li b{color:#F5EFE4}
+.rz-row li::before{content:"";position:absolute;left:0;top:3px;width:14px;height:14px;border-radius:50%;background:var(--c)}
+.rz-row li::after{content:"";position:absolute;left:calc(7px - var(--t)/2);top:25px;bottom:5px;width:var(--t);border-radius:9px;background:var(--c)}
+/* envasado: una sola línea, sin cortes, que engrosa y sigue de largo */
+.rz-row.a li:nth-child(2){--t:3px}.rz-row.a li:nth-child(3){--t:4px}.rz-row.a li:nth-child(4){--t:6px}.rz-row.a li:last-child::after{bottom:-60px;border-radius:9px 9px 0 0}
+/* en terrón: se corta al arrancarlo y arranca de nuevo, finita, al año */
 .rz-row.b li:nth-child(2)::before{border-radius:0;background:linear-gradient(45deg,transparent 43%,var(--ink) 43% 57%,transparent 57%),linear-gradient(-45deg,transparent 43%,var(--ink) 43% 57%,transparent 57%)}
 .rz-row.b li:nth-child(n+3)::before{background:none;box-shadow:inset 0 0 0 2px var(--c)}
-.rz-row.b li:nth-child(2)::after,.rz-row.b li:nth-child(3)::after{border-radius:0;background:repeating-linear-gradient(90deg,var(--c) 0 3px,transparent 3px 11px)}
-.rz-row.b li:last-child::after{right:62%;border-radius:9px}
+.rz-row.b li:nth-child(2)::after,.rz-row.b li:nth-child(3)::after{border-radius:0;background:repeating-linear-gradient(180deg,var(--c) 0 3px,transparent 3px 11px)}
+.rz-row.b li:last-child::after{bottom:auto;height:14px}
 .rz-cmp.v li::before{animation:rz-d .45s var(--ease) calc(.25s + var(--i,0)*.32s) backwards}
-.rz-cmp.v li::after{animation:rz-l .6s var(--ease) calc(.4s + var(--i,0)*.32s) backwards}
+.rz-cmp.v li::after{animation:rz-lv .6s var(--ease) calc(.4s + var(--i,0)*.32s) backwards}
 @keyframes rz-d{from{scale:0}}
-@keyframes rz-l{from{clip-path:inset(0 100% 0 0)}}
 @keyframes rz-lv{from{clip-path:inset(0 0 100% 0)}}
-.rz-ph{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.rz-ph .photo{position:relative;margin:0;min-height:0}
-.rz-ph .photo img{position:absolute;inset:0}
-.rz-ph>.photo{aspect-ratio:9/10}.rz-ph>.photo img{object-position:50% 80%}
-.rz-side{display:grid;grid-template-rows:auto 1fr;gap:14px}
-.rz-vid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;margin-top:14px}
-.rz-vid .prose{justify-content:center;padding:clamp(28px,4vw,56px)}.rz-vid .prose>*{max-width:58ch}.rz-vid .btn{align-self:flex-start;margin-top:6px}
-.rz-tl{list-style:none;margin:0;padding:0}.rz-tl li{font-size:15.5px;color:var(--muted);padding:13px 0;border-top:1px solid var(--line)}.rz-tl li:last-child{border-bottom:1px solid var(--line)}
-.rz-tl b{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}
+.rz-tl{list-style:none;margin:0;padding:0}.rz-tl li{display:grid;grid-template-columns:148px minmax(0,1fr);gap:4px 20px;font-size:16px;line-height:1.45;padding:16px 0;border-top:1px solid rgba(43,33,24,.22)}.rz-tl li:last-child{border-bottom:1px solid rgba(43,33,24,.22)}
+.rz-tl b{color:#2B2118}
 .rz-reel{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:#1F3F27;aspect-ratio:9/16;height:min(80vh,720px)}
 .rz-reel video{display:block;width:100%;height:100%;object-fit:cover}
 .rz-reel figcaption{position:absolute;left:14px;top:14px;height:28px;padding:0 12px;display:grid;place-items:center;border-radius:99px;font-size:12.5px;font-weight:600;color:#F5EFE4;background:rgba(27,22,17,.55);backdrop-filter:blur(8px);pointer-events:none;transition:opacity .3s}
@@ -728,26 +743,11 @@ main.enter{animation:vn .5s var(--ease) both}
 .tipos .card{aspect-ratio:3/4;min-height:0}.tipos span{font-size:14px;color:#EFE7D9;margin-top:4px}
 @media (max-width:1040px){.env{margin-top:48px}.env-g{grid-template-columns:1fr}.tipos{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.tipos{gap:8px}.tipos .card{padding:16px}.tipos h3{font-size:22px}.tipos span{font-size:13px}.st p{display:none}.st ul{margin:2px 0 22px}}
-.rz-side .photo{min-height:260px}
-@media (max-width:1040px){
-  .rz-ph{grid-template-columns:1fr}.rz-side .photo{aspect-ratio:5/4}
-  .rz-vid{grid-template-columns:1fr}.rz-reel{height:auto;width:100%;max-width:420px;justify-self:center}
-}
 @media (max-width:900px){
   .rz-sim{gap:8px}.rz-sc{height:440px}.rz-sc figcaption{left:10px;top:10px;height:26px;padding:0 10px;font-size:12px}
-  .rz-et{display:flex;gap:6px;padding:0}
+  .rz-et{display:flex;gap:6px;padding:0;background:none}.rz-2{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px}.rz-row{grid-row:auto;grid-template-rows:none}.rz-row ol{grid-row:auto;grid-template-rows:none}.rz-row li{font-size:15px;padding-bottom:22px}
   .rz-et button{height:42px;min-width:42px;padding:0 15px;justify-content:center;align-items:center;gap:8px;border-radius:99px;background:var(--surface);font-size:15px;white-space:nowrap}
   .rz-et button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.rz-et button.on{flex:1;background:var(--ink);color:var(--bg)}.rz-et button.on span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}.rz-et button.on::before{color:inherit}
-  .rz-row{padding:24px 22px 28px}
-  .rz-row ol{grid-template-columns:minmax(0,1fr);margin-top:24px}
-  .rz-row li{padding:0 0 24px 32px;font-size:15px}.rz-row li:last-child{padding-bottom:0}
-  .rz-row li b{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;display:block;font-size:13px;color:var(--ink);margin-bottom:2px}.rz-row.a li b{color:#F5EFE4}
-  .rz-row li::before{top:3px}
-  .rz-row li::after,.rz-row li:last-child::after{left:calc(7px - var(--t)/2);right:auto;top:25px;bottom:5px;width:var(--t);height:auto;border-radius:9px}
-  .rz-row.a li:last-child::after{bottom:-28px;border-radius:9px 9px 0 0}
-  .rz-row.b li:nth-child(2)::after,.rz-row.b li:nth-child(3)::after{background:repeating-linear-gradient(180deg,var(--c) 0 3px,transparent 3px 11px)}
-  .rz-row.b li:last-child::after{bottom:auto;height:14px}
-  .rz-cmp.v li::after{animation-name:rz-lv}
 }
 @media (max-width:640px){
   .rz{padding-top:64px}
@@ -907,13 +907,15 @@ form.card .fld textarea{flex:1}
 
 <!-- ============ EJEMPLARES ============ -->
 <main data-page="ejemplares" hidden>
+  <!-- orden: qué es y qué te da · por qué (la raíz) · cómo se ve · la prueba · cómo se hace · qué especies -->
   <div class="wrap">
-    <header class="ph"><h1 data-ed="ejemplares.t1" data-en="Container-grown <span class=&quot;it&quot;>specimen trees</span>"><span class="it">Ejemplares</span> envasados</h1><p data-ed="ejemplares.t2">Somos pioneros, y el único vivero del país, en ofrecer ejemplares y semiejemplares envasados, con un sistema radicular bien desarrollado.</p></header>
-    <div class="two">
-      <div class="photo"><img data-ed="ejemplares.f1" fetchpriority="high" width="1600" height="900" src="img/ejemplares-adultos-envasados.webp" alt="Ejemplares adultos envasados"></div>
-      <div class="prose"><h2 data-ed="ejemplares.t3">Años de crecimiento, <span class="it">ya resueltos</span></h2><p data-ed="ejemplares.t4">Ofrecemos árboles y palmeras en tamaño adulto. Ahorrás años de crecimiento y lográs un impacto visual inmediato en tu obra.</p><p data-ed="ejemplares.t5">El crecimiento de las plantas envasadas se nota de manera inmediata, a diferencia de las plantas en terrón, que suelen mostrarlo después de al menos un año de plantadas.</p><a data-ed="ejemplares.t6" class="btn b-ink" style="align-self:flex-start;margin-top:auto" href="#/contacto">Consultar por ejemplares <span class="ar"></span></a></div>
-    </div>
-    <figure class="yt" data-yt="s0Ef1rONN8g"><img data-ed="ejemplares.f2" loading="lazy" src="img/envasado-de-ejemplares-video.webp" alt="Árboles recién envasados en macetas de cultivo con sustrato, junto a la máquina que los traslada" width="1280" height="720"><figcaption data-ed="ejemplares.t7">Video del vivero · 1 min 25 s</figcaption><h2 data-ed="ejemplares.t8"><span class="it">Así</span> se envasa <span class="it">un ejemplar</span></h2><a class="yt-play" href="https://www.youtube.com/watch?v=s0Ef1rONN8g" target="_blank" rel="noopener" aria-label="Reproducir el video: así se envasa un ejemplar"></a></figure>
+    <header class="ph em-h"><h1 data-ed="ejemplares.t1" data-en="Container-grown <span class=&quot;it&quot;>specimen trees</span>"><span class="it">Ejemplares</span> envasados</h1><p data-ed="ejemplares.t2">Somos pioneros, y el único vivero del país, en ofrecer ejemplares y semiejemplares envasados, con un sistema radicular bien desarrollado.</p></header>
+    <div class="ej-ft"><img data-ed="ejemplares.f1" fetchpriority="high" width="1600" height="900" src="img/ejemplares-adultos-envasados.webp" alt="Ejemplares adultos envasados"></div>
+    <nav class="ej-nav" aria-label="En esta página"><button type="button" data-ir="raices" data-ed="ejemplares.t54">La raíz</button><button type="button" data-ir="prueba" data-ed="ejemplares.t55">La prueba</button><button type="button" data-ir="proceso" data-ed="ejemplares.t56">El proceso</button><button type="button" data-ir="ej-especies" data-ed="ejemplares.t57">Las especies</button></nav>
+    <section class="em-pq rv">
+      <h2 data-ed="ejemplares.t3">Años de crecimiento, <span class="it">ya resueltos</span></h2>
+      <div><p data-ed="ejemplares.t4" class="em-g">Ofrecemos árboles y palmeras en tamaño adulto. Ahorrás años de crecimiento y lográs un impacto visual inmediato en tu obra.</p><p data-ed="ejemplares.t5">El crecimiento de las plantas envasadas se nota de manera inmediata, a diferencia de las plantas en terrón, que suelen mostrarlo después de al menos un año de plantadas.</p><a data-ed="ejemplares.t6" class="btn b-ink" href="#/contacto">Consultar por ejemplares <span class="ar"></span></a></div>
+    </section>
   </div>
   <section class="rz" id="raices"><div class="wrap">
     <div class="sh"><div><h2 data-ed="ejemplares.t9"><span class="it">La diferencia está en</span> la raíz</h2></div><p data-ed="ejemplares.t10">Qué pasa con las raíces de un mismo árbol según cómo se produce: envasado o en terrón.</p></div>
@@ -924,18 +926,18 @@ form.card .fld textarea{flex:1}
         <button class="tl-pp" type="button" aria-label="Pausar la secuencia"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pa" d="M9 6v12M15 6v12"/><path class="i-pl" d="M9 6l9 6-9 6z"/></svg></button>
       </div>
       <div class="rz-et" role="group" aria-label="Etapa del recorrido"><button data-ed="ejemplares.t13" type="button" aria-pressed="false"><span>En el vivero</span></button><button data-ed="ejemplares.t14" type="button" aria-pressed="false"><span>Del vivero a tu suelo</span></button><button data-ed="ejemplares.t15" type="button" aria-pressed="false"><span>Los primeros meses</span></button><button data-ed="ejemplares.t16" type="button" aria-pressed="false"><span>Al año</span></button></div>
+      <div class="rz-2">
       <article class="rz-row a"><h3 data-ed="ejemplares.t17">Envasado</h3><ol><li data-ed="ejemplares.t18"><b>En el vivero</b>Se cría en maceta de cultivo. Todo su sistema de raíces se forma adentro del envase.</li><li data-ed="ejemplares.t19"><b>Del vivero a tu suelo</b>Viaja y se planta con las raíces completas. No hay nada que cortar.</li><li data-ed="ejemplares.t20"><b>Los primeros meses</b>Las raíces siguen creciendo hacia el suelo nuevo y la copa no se frena.</li><li data-ed="ejemplares.t21"><b>Al año</b>Ya está enraizado y viene creciendo desde el primer día.</li></ol></article>
       <article class="rz-row b"><h3 data-ed="ejemplares.t22">En terrón</h3><ol><li data-ed="ejemplares.t23"><b>En el vivero</b>Se cría en el suelo. Sus raíces se extienden lejos del tronco.</li><li data-ed="ejemplares.t24"><b>Del vivero a tu suelo</b>Para sacarlo del suelo hay que cortar. Buena parte de las raíces queda en el campo.</li><li data-ed="ejemplares.t25"><b>Los primeros meses</b>Primero tiene que reponer las raíces que perdió. Mientras tanto, la copa espera.</li><li data-ed="ejemplares.t26"><b>Al año</b>Recién ahora suele empezar a mostrar crecimiento.</li></ol></article>
-    </div>
-    <div class="rz-ph">
-      <figure class="photo"><img data-ed="ejemplares.f3" loading="lazy" src="img/enraizado-ejemplar-envasado.webp" alt="Ejemplar levantado fuera del envase: las raíces cubren todo el sustrato y conservan la forma de la maceta"></figure>
-      <div class="rz-side">
-        <div class="prose"><h2 data-ed="ejemplares.t27"><span class="it">Así se ve</span> el enraizado</h2><p data-ed="ejemplares.t28">Un ejemplar recién sacado del envase. Las raíces claras, nuevas, ocupan todo el sustrato.</p><p data-ed="ejemplares.t29">Ese sistema de raíces completo es el que llega a tu obra y sigue creciendo en el suelo definitivo.</p></div>
-        <figure class="photo"><img data-ed="ejemplares.f4" loading="lazy" src="img/raiz-detalle.webp" alt="Detalle de raíces nuevas creciendo en el sustrato"></figure>
       </div>
     </div>
-    <div class="rz-vid">
-      <div class="prose"><h2 data-ed="ejemplares.t30">La prueba, <span class="it">en nuestro predio</span></h2><p data-ed="ejemplares.t31">El 30 de junio plantamos dos olivos de Bohemia frente a nuestras oficinas: uno envasado y otro en terrón, recién arrancado del cultivo.</p>
+    <div class="em-ds ej-ds rv">
+      <img class="em-f1" width="852" height="1200" data-ed="ejemplares.f3" loading="lazy" src="img/enraizado-ejemplar-envasado.webp" alt="Ejemplar levantado fuera del envase: las raíces cubren todo el sustrato y conservan la forma de la maceta">
+      <div class="em-dt"><h2 data-ed="ejemplares.t27"><span class="it">Así se ve</span> el enraizado</h2><p data-ed="ejemplares.t28">Un ejemplar recién sacado del envase. Las raíces claras, nuevas, ocupan todo el sustrato.</p><p data-ed="ejemplares.t29">Ese sistema de raíces completo es el que llega a tu obra y sigue creciendo en el suelo definitivo.</p></div>
+      <img class="em-f2" width="900" height="720" data-ed="ejemplares.f4" loading="lazy" src="img/raiz-detalle.webp" alt="Detalle de raíces nuevas creciendo en el sustrato">
+    </div>
+    <div class="ej-pr rv" id="prueba">
+      <div class="ej-prt"><h2 data-ed="ejemplares.t30">La prueba, <span class="it">en nuestro predio</span></h2><p data-ed="ejemplares.t31">El 30 de junio plantamos dos olivos de Bohemia frente a nuestras oficinas: uno envasado y otro en terrón, recién arrancado del cultivo.</p>
         <ul class="rz-tl">
           <li data-ed="ejemplares.t32"><b>28 de agosto</b>Brotó primero el de terrón, con la reserva de savia que tenía en el tronco. El envasado brotó unos días después.</li>
           <li data-ed="ejemplares.t33"><b>22 de septiembre</b>El de terrón se estancó.</li>
@@ -946,20 +948,22 @@ form.card .fld textarea{flex:1}
       <figure class="rz-reel"><video controls playsinline preload="none" poster="img/envasado-vs-terron-olivo-de-bohemia.webp" src="img/envasado-vs-terron-olivo-de-bohemia.mp4" aria-label="Video: árbol envasado y árbol en terrón, la prueba con dos olivos de Bohemia"></video><figcaption data-ed="ejemplares.t37">Video del vivero · 1 min 49 s</figcaption></figure>
     </div>
   </div></section>
-  <section class="deep" style="margin-top:60px"><div class="wrap">
-    <div class="sh"><div><h2 data-ed="ejemplares.t38">Cinco pasos <span class="it">antes de llegar a tu suelo</span></h2></div></div>
-    <div class="rail">
-      <div class="step"><b data-ed="ejemplares.t39">1</b><h3 data-ed="ejemplares.t40">Envasado</h3><p data-ed="ejemplares.t41">Trasplantamos del suelo a macetas de cultivo con sustrato orgánico y poroso, enriquecido con fertilizantes de liberación controlada.</p></div>
-      <div class="step"><b data-ed="ejemplares.t42">2</b><h3 data-ed="ejemplares.t43">Riego</h3><p data-ed="ejemplares.t44">Programas de riego controlados y monitoreados de forma continua, ajustados a cada especie.</p></div>
-      <div class="step"><b data-ed="ejemplares.t45">3</b><h3 data-ed="ejemplares.t46">Trasplante</h3><p data-ed="ejemplares.t47">Al pasar al suelo definitivo, las raíces continúan desarrollándose sin problemas.</p></div>
-      <div class="step"><b data-ed="ejemplares.t48">4</b><h3 data-ed="ejemplares.t49">Crecimiento</h3><p data-ed="ejemplares.t50">El desarrollo se nota de inmediato, sin el año de espera típico de las plantas en terrón.</p></div>
-      <div class="step"><b data-ed="ejemplares.t51">5</b><h3 data-ed="ejemplares.t52">SENASA</h3><p data-ed="ejemplares.t53">Tratamientos preventivos certificados, también para envíos internacionales.</p></div>
+  <section class="deep ej-ps" id="proceso"><div class="wrap">
+    <h2 data-ed="ejemplares.t38">Cinco pasos <span class="it">antes de llegar a tu suelo</span></h2>
+    <div class="ej-psg">
+      <figure class="yt" data-yt="s0Ef1rONN8g"><img data-ed="ejemplares.f2" loading="lazy" src="img/envasado-de-ejemplares-video.webp" alt="Árboles recién envasados en macetas de cultivo con sustrato, junto a la máquina que los traslada" width="1280" height="720"><figcaption data-ed="ejemplares.t7">Video del vivero · 1 min 25 s</figcaption><h2 data-ed="ejemplares.t8"><span class="it">Así</span> se envasa <span class="it">un ejemplar</span></h2><a class="yt-play" href="https://www.youtube.com/watch?v=s0Ef1rONN8g" target="_blank" rel="noopener" aria-label="Reproducir el video: así se envasa un ejemplar"></a></figure>
+      <ol>
+          <li><b data-ed="ejemplares.t39">1</b><div><h3 data-ed="ejemplares.t40">Envasado</h3><p data-ed="ejemplares.t41">Trasplantamos del suelo a macetas de cultivo con sustrato orgánico y poroso, enriquecido con fertilizantes de liberación controlada.</p></div></li>
+          <li><b data-ed="ejemplares.t42">2</b><div><h3 data-ed="ejemplares.t43">Riego</h3><p data-ed="ejemplares.t44">Programas de riego controlados y monitoreados de forma continua, ajustados a cada especie.</p></div></li>
+          <li><b data-ed="ejemplares.t45">3</b><div><h3 data-ed="ejemplares.t52">SENASA</h3><p data-ed="ejemplares.t53">Tratamientos preventivos certificados, también para envíos internacionales.</p></div></li>
+          <li><b data-ed="ejemplares.t48">4</b><div><h3 data-ed="ejemplares.t46">Trasplante</h3><p data-ed="ejemplares.t47">Al pasar al suelo definitivo, las raíces continúan desarrollándose sin problemas.</p></div></li>
+          <li><b data-ed="ejemplares.t51">5</b><div><h3 data-ed="ejemplares.t49">Crecimiento</h3><p data-ed="ejemplares.t50">El desarrollo se nota de inmediato, sin el año de espera típico de las plantas en terrón.</p></div></li>
+      </ol>
     </div>
   </div></section>
   <!-- las especies que la lista de precios tiene en semiejemplar o ejemplar (data.js, cuarto dato), con enlace a su ficha -->
-  <section style="margin-top:60px"><div class="wrap">
-    <div class="sh"><div><h2><span class="it">Especies que cultivamos</span> como ejemplar</h2></div></div>
-    <p class="ej-esp-p">Cada una lleva a su ficha. La disponibilidad y los tamaños se confirman en el presupuesto.</p>
+  <section class="ej-es" id="ej-especies"><div class="wrap">
+    <div class="em-eh"><h2><span class="it">Especies que cultivamos</span> como ejemplar</h2><p>Cada una lleva a su ficha. La disponibilidad y los tamaños se confirman en el presupuesto.</p></div>
     <div id="ej-esp"></div>
   </div></section>
 </main>
@@ -1956,7 +1960,13 @@ function drawGuia(k){const g=GUI[k],e=lang==='en'?1:0,r=g.cmp?g.cmp.map(n=>SP.fi
   $('#g-otras').innerHTML=Object.keys(GUI).filter(x=>x!==k).map(x=>`<a href="#/guia/${x}"><span class="g-o">${gx(x,'t').replace(/<[^>]+>/g,'')}</span></a>`).join('');
   const so=gx(k,'seo');seo(so[0],so[1].replace('{n}',r.length))}
 function contarSP(){$('#n-sp').textContent=SP.length;$$('.tipos [data-n]').forEach(e=>e.textContent=SP.filter(s=>s.c==e.dataset.n).length);drawEjEsp()}
-function drawEjEsp(){$('#ej-esp').innerHTML=CATS.map((c,i)=>{const r=SP.filter(s=>s.g&&s.c===i);return r.length?`<h3 class="ej-esp-h">${c}</h3><div class="fx-rel">${r.map(x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||c)}</span></a>`).join('')}</div>`:''}).join('')}
+function drawEjEsp(){const g=CATS.map((c,i)=>[c,SP.filter(s=>s.g&&s.c===i)]).filter(x=>x[1].length);   // por categoría, una a la vez; en la página están todas (los buscadores las leen igual)
+  $('#ej-esp').innerHTML=`<div class="ej-tb" role="group" aria-label="Elegir categoría">${g.map(([c,r],i)=>`<button type="button" aria-pressed="${!i}"${i?'':' class="on"'}><span>${c}</span><small>${r.length}</small></button>`).join('')}</div>`
+  +g.map(([c,r],i)=>`<div class="ej-ct"${i?' hidden':''}><h3>${c}</h3><div class="ej-l">${r.map(x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||'')}</span></a>`).join('')}</div>${r.length>16?`<button type="button" class="btn b-ink${r.length>24?'':' mv'}">Ver todas las especies</button>`:''}</div>`).join('')}
+$('main[data-page=ejemplares]').addEventListener('click',e=>{const i=e.target.closest('[data-ir]'),t=e.target.closest('.ej-tb button'),m=e.target.closest('.ej-ct .btn');
+  if(i)$('#'+i.dataset.ir).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  else if(t){const k=$$('.ej-tb button').indexOf(t);$$('.ej-tb button').forEach((b,j)=>{b.classList.toggle('on',j===k);b.setAttribute('aria-pressed',j===k)});$$('.ej-ct').forEach((c,j)=>c.hidden=j!==k)}
+  else if(m){const c=m.closest('.ej-ct'),v=$$('a',c).find(a=>!a.offsetWidth);c.classList.add('todo');v&&v.focus({preventScroll:true})}});
 contarSP();
 /* visor de fotos en grande: recibe la lista ({src, alt, ar = proporción}), la posición y desde dónde se abrió */
 const visor=(()=>{const v=$('#vis'),vi=v.querySelector('img');let L=[],n=0,antes=null;

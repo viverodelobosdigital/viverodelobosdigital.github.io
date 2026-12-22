@@ -728,7 +728,13 @@ function drawGuia(k){const g=GUI[k],e=lang==='en'?1:0,r=g.cmp?g.cmp.map(n=>SP.fi
   $('#g-otras').innerHTML=Object.keys(GUI).filter(x=>x!==k).map(x=>`<a href="#/guia/${x}"><span class="g-o">${gx(x,'t').replace(/<[^>]+>/g,'')}</span></a>`).join('');
   const so=gx(k,'seo');seo(so[0],so[1].replace('{n}',r.length))}
 function contarSP(){$('#n-sp').textContent=SP.length;$$('.tipos [data-n]').forEach(e=>e.textContent=SP.filter(s=>s.c==e.dataset.n).length);drawEjEsp()}
-function drawEjEsp(){$('#ej-esp').innerHTML=CATS.map((c,i)=>{const r=SP.filter(s=>s.g&&s.c===i);return r.length?`<h3 class="ej-esp-h">${c}</h3><div class="fx-rel">${r.map(x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||c)}</span></a>`).join('')}</div>`:''}).join('')}
+function drawEjEsp(){const g=CATS.map((c,i)=>[c,SP.filter(s=>s.g&&s.c===i)]).filter(x=>x[1].length);   // por categoría, una a la vez; en la página están todas (los buscadores las leen igual)
+  $('#ej-esp').innerHTML=`<div class="ej-tb" role="group" aria-label="Elegir categoría">${g.map(([c,r],i)=>`<button type="button" aria-pressed="${!i}"${i?'':' class="on"'}><span>${c}</span><small>${r.length}</small></button>`).join('')}</div>`
+  +g.map(([c,r],i)=>`<div class="ej-ct"${i?' hidden':''}><h3>${c}</h3><div class="ej-l">${r.map(x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||'')}</span></a>`).join('')}</div>${r.length>16?`<button type="button" class="btn b-ink${r.length>24?'':' mv'}">Ver todas las especies</button>`:''}</div>`).join('')}
+$('main[data-page=ejemplares]').addEventListener('click',e=>{const i=e.target.closest('[data-ir]'),t=e.target.closest('.ej-tb button'),m=e.target.closest('.ej-ct .btn');
+  if(i)$('#'+i.dataset.ir).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  else if(t){const k=$$('.ej-tb button').indexOf(t);$$('.ej-tb button').forEach((b,j)=>{b.classList.toggle('on',j===k);b.setAttribute('aria-pressed',j===k)});$$('.ej-ct').forEach((c,j)=>c.hidden=j!==k)}
+  else if(m){const c=m.closest('.ej-ct'),v=$$('a',c).find(a=>!a.offsetWidth);c.classList.add('todo');v&&v.focus({preventScroll:true})}});
 contarSP();
 /* visor de fotos en grande: recibe la lista ({src, alt, ar = proporción}), la posición y desde dónde se abrió */
 const visor=(()=>{const v=$('#vis'),vi=v.querySelector('img');let L=[],n=0,antes=null;

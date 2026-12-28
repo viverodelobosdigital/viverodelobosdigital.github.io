@@ -220,7 +220,7 @@ D: {
 "Buscar": "Buscar",
 "Ejemplar movido con grúa": "Exemplar movido com guindaste",
 "Sector de venta del vivero": "Área de vendas do viveiro",
-"Topiarios y arbustos en el sector de venta del vivero": "Topiárias e arbustos na área de vendas do viveiro",
+"Arbustos con forma en el sector de venta del vivero": "Arbustos com forma na área de vendas do viveiro",
 "Coníferas recién plantadas junto a una vereda nueva": "Coníferas recém-plantadas ao lado de uma calçada nova",
 "Árboles jóvenes plantados en un parque, al amanecer": "Árvores jovens plantadas em um parque, ao amanhecer",
 "Vista aérea de la producción": "Vista aérea da produção",

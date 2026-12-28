@@ -656,7 +656,9 @@ main.enter{animation:vn .5s var(--ease) both}
 .rz-et button.on{background:var(--ink);color:var(--bg)}
 .rz-sim{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .rz-sc{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:#5C4330;height:clamp(460px,50vw,720px)}
-.rz-sc canvas{display:block;width:100%;height:100%}
+.rz-sc canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .5s}.ya .rz-sc canvas{opacity:1}
+.rz-pa{position:absolute;left:14px;right:14px;bottom:18px;margin:0 auto;width:fit-content;max-width:calc(100% - 28px);padding:8px 15px;border-radius:99px;font-size:15px;font-weight:600;line-height:1.25;text-align:center;text-wrap:balance;color:#F5EFE4;background:rgba(27,22,17,.72)}.rz-pa:empty{display:none}
+.rz-mes{position:absolute;z-index:2;left:50%;top:54px;translate:-50% 0;height:34px;padding:0 16px;display:grid;place-items:center;border-radius:99px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--surface);box-shadow:0 8px 20px -8px rgba(27,22,17,.6);opacity:0;transition:opacity .3s}.rz-mes.on{opacity:1}
 .rz-sc figcaption{position:absolute;left:14px;top:14px;height:30px;padding:0 13px;display:grid;place-items:center;border-radius:99px;font-size:13px;font-weight:600;color:#F5EFE4;background:rgba(27,22,17,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .rz-sim .tl-pp{position:absolute;z-index:2;left:50%;bottom:16px;translate:-50% 0;background:var(--surface);border-color:transparent;box-shadow:0 8px 20px -8px rgba(27,22,17,.6)}
 .rz-2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);gap:0 14px}
@@ -720,7 +722,7 @@ main.enter{animation:vn .5s var(--ease) both}
 @media (max-width:640px){.tipos{gap:8px}.tipos .card{padding:16px}.tipos h3{font-size:22px}.tipos span{font-size:13px}.tipos-m{margin-top:18px;gap:8px 14px;font-size:15.5px}
   .fm{grid-template-columns:minmax(0,1fr);gap:8px}.fm-c{grid-template-columns:112px 1fr auto;grid-template-rows:auto}.fm-c img{grid-column:auto;height:100%;aspect-ratio:auto;min-height:118px}.fm-t{padding:18px 0 18px 16px;align-self:center}.fm-c>.ar{margin:0 14px 0 10px;align-self:center}.fm-l{font-size:13.5px}}
 @media (max-width:900px){
-  .rz-sim{gap:8px}.rz-sc{height:440px}.rz-sc figcaption{left:10px;top:10px;height:26px;padding:0 10px;font-size:12px}
+  .rz-sim{gap:8px}.rz-sc{height:440px}.rz-sc figcaption{left:10px;top:10px;height:26px;padding:0 10px;font-size:12px}.rz-pa{left:8px;right:28px;bottom:10px;max-width:none;font-size:12.5px;padding:6px 9px;border-radius:14px}.rz-sc+.rz-sc .rz-pa{left:28px;right:8px}.rz-mes{top:44px;height:28px;padding:0 12px;font-size:13px}
   .rz-et{display:flex;gap:6px;padding:0;background:none}.rz-2{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px}.rz-row{grid-row:auto;grid-template-rows:none}.rz-row ol{grid-row:auto;grid-template-rows:none}.rz-row li{font-size:15px;padding-bottom:22px}
   .rz-et button{height:42px;min-width:42px;padding:0 15px;justify-content:center;align-items:center;gap:8px;border-radius:99px;background:var(--surface);font-size:15px;white-space:nowrap}
   .rz-et button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.rz-et button.on{flex:1;background:var(--ink);color:var(--bg)}.rz-et button.on span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}.rz-et button.on::before{color:inherit}
@@ -898,14 +900,15 @@ form.card .fld textarea{flex:1}
     <div class="sh"><div><h2 data-ed="ejemplares.t9"><span class="it">La diferencia está en</span> la raíz</h2></div><p data-ed="ejemplares.t10">Qué pasa con las raíces de un mismo árbol según cómo se produce: envasado o en terrón.</p></div>
     <div class="rz-cmp rv">
       <div class="rz-sim">
-        <figure class="rz-sc"><canvas role="img" aria-label="Ilustración: árbol envasado, del vivero al año de plantado. Sale del envase con las raíces completas y siguen creciendo en el suelo nuevo."></canvas><figcaption data-ed="ejemplares.t11">Envasado</figcaption></figure>
-        <figure class="rz-sc"><canvas role="img" aria-label="Ilustración: árbol en terrón, del vivero al año de plantado. Al sacarlo del suelo se cortan las raíces y tarda en reponerlas."></canvas><figcaption data-ed="ejemplares.t12">En terrón</figcaption></figure>
+        <figure class="rz-sc"><canvas role="img" aria-label="Ilustración: árbol envasado, del vivero al año de plantado. Sale del envase con las raíces completas y siguen creciendo en el suelo nuevo."></canvas><figcaption data-ed="ejemplares.t11">Envasado</figcaption><p class="rz-pa" aria-hidden="true"></p></figure>
+        <figure class="rz-sc"><canvas role="img" aria-label="Ilustración: árbol en terrón, del vivero al año de plantado. Al sacarlo del suelo se cortan las raíces y tarda en reponerlas."></canvas><figcaption data-ed="ejemplares.t12">En terrón</figcaption><p class="rz-pa" aria-hidden="true"></p></figure>
+        <span class="rz-mes" aria-hidden="true"></span>
         <button class="tl-pp" type="button" aria-label="Pausar la secuencia"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pa" d="M9 6v12M15 6v12"/><path class="i-pl" d="M9 6l9 6-9 6z"/></svg></button>
       </div>
       <div class="rz-et" role="group" aria-label="Etapa del recorrido"><button data-ed="ejemplares.t13" type="button" aria-pressed="false"><span>En el vivero</span></button><button data-ed="ejemplares.t14" type="button" aria-pressed="false"><span>Del vivero a tu suelo</span></button><button data-ed="ejemplares.t15" type="button" aria-pressed="false"><span>Los primeros meses</span></button><button data-ed="ejemplares.t16" type="button" aria-pressed="false"><span>Al año</span></button></div>
       <div class="rz-2">
-      <article class="rz-row a"><h3 data-ed="ejemplares.t17">Envasado</h3><ol><li data-ed="ejemplares.t18"><b>En el vivero</b>Se cría en maceta de cultivo. Todo su sistema de raíces se forma adentro del envase.</li><li data-ed="ejemplares.t19"><b>Del vivero a tu suelo</b>Viaja y se planta con las raíces completas. No hay nada que cortar.</li><li data-ed="ejemplares.t20"><b>Los primeros meses</b>Las raíces siguen creciendo hacia el suelo nuevo y la copa no se frena.</li><li data-ed="ejemplares.t21"><b>Al año</b>Ya está enraizado y viene creciendo desde el primer día.</li></ol></article>
-      <article class="rz-row b"><h3 data-ed="ejemplares.t22">En terrón</h3><ol><li data-ed="ejemplares.t23"><b>En el vivero</b>Se cría en el suelo. Sus raíces se extienden lejos del tronco.</li><li data-ed="ejemplares.t24"><b>Del vivero a tu suelo</b>Para sacarlo del suelo hay que cortar. Buena parte de las raíces queda en el campo.</li><li data-ed="ejemplares.t25"><b>Los primeros meses</b>Primero tiene que reponer las raíces que perdió. Mientras tanto, la copa espera.</li><li data-ed="ejemplares.t26"><b>Al año</b>Recién ahora suele empezar a mostrar crecimiento.</li></ol></article>
+      <article class="rz-row a"><h3 data-ed="ejemplares.t17">Envasado</h3><ol><li data-ed="ejemplares.t18"><b>En el vivero</b>Se cría en maceta de cultivo. Todo su sistema de raíces se forma adentro del envase.</li><li data-ed="ejemplares.t19"><b>Del vivero a tu suelo</b>Se le saca el envase, se envuelve en film y viaja con las raíces completas. El film se retira antes de plantarlo.</li><li data-ed="ejemplares.t20"><b>Los primeros meses</b>Las raíces siguen creciendo hacia el suelo nuevo y la copa no se frena.</li><li data-ed="ejemplares.t21"><b>Al año</b>Ya está enraizado y viene creciendo desde el primer día.</li></ol></article>
+      <article class="rz-row b"><h3 data-ed="ejemplares.t22">En terrón</h3><ol><li data-ed="ejemplares.t23"><b>En el vivero</b>Se cría en el suelo. Sus raíces se extienden lejos del tronco.</li><li data-ed="ejemplares.t24"><b>Del vivero a tu suelo</b>Al sacarlo del suelo se cortan raíces, y buena parte queda en el campo. El pan de tierra viaja envuelto en film, que se retira antes de plantarlo.</li><li data-ed="ejemplares.t25"><b>Los primeros meses</b>Primero tiene que reponer las raíces que perdió. Mientras tanto, la copa espera.</li><li data-ed="ejemplares.t26"><b>Al año</b>Recién ahora suele empezar a mostrar crecimiento.</li></ol></article>
       </div>
     </div>
     <div class="em-ds ej-ds rv">
@@ -2158,38 +2161,39 @@ $$('.yt').forEach(y=>{const a=$('.yt-play',y),c=navigator.connection||{},O='http
   addEventListener('vdl-ruta',act);document.addEventListener('visibilitychange',act);if(!listo)addEventListener('load',()=>{listo=true;act()});
   b.onclick=()=>{manual=!manual;b.classList.toggle('p',manual);b.setAttribute('aria-label',manual?'Reproducir el video':'Pausar el video');act()}}}
 
-/* ---- Ejemplares: time lapse de raíces. Es una ilustración: dos escenas dibujadas en canvas con el mismo árbol,
-   envasado y en terrón, del vivero al año de plantado. T va de 0 a 3 (una unidad por etapa de .rz-et).
-   Avanza sola mientras se ve; se frena al elegir una etapa, al salir de pantalla o con movimiento reducido ---- */
+/* ---- Ejemplares: del vivero al año de plantado, envasado y en terrón, lado a lado. Dos escenas en canvas armadas con recortes de fotos
+   del vivero (follaje, corteza, maceta, pan de raíces, film, tierra y fondos: img/animacion-*.webp).
+   T va de 0 a 3: de 0 a 1 es el recorrido previo (hilera, sacarlo, film, viaje, pozo) y de 1 a 3 los doce meses de crecimiento.
+   Avanza sola mientras se ve; los botones saltan a cada etapa; se frena al salir de pantalla o con movimiento reducido ---- */
 {const sim=$('.rz-sim');if(sim&&$('canvas',sim).getContext){
- const cmp=sim.closest('.rz-cmp'),bs=$$('.rz-et button',cmp),pp=$('.tl-pp',sim),filas=$$('.rz-row ol',cmp),red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const cmp=sim.closest('.rz-cmp'),bs=$$('.rz-et button',cmp),pp=$('.tl-pp',sim),filas=$$('.rz-row ol',cmp),paso_=$$('.rz-pa',sim),mes=$('.rz-mes',sim),red=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const RN=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
  const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,rg=(T,a,b)=>{const v=cl((T-a)/(b-a));return v*v*(3-2*v)},PI=Math.PI;
- const G0=.68,MH=96,MA=58,MB=46,PX=62,PY=88;   // copa al plantar · maceta: alto, medio ancho arriba y abajo · pan de terrón: medio ancho y hondo
+ const G0=.68,MH=96,MA=58,MB=46,PX=60,PY=88;   // copa al plantar · pan del envase: alto, medio ancho arriba y abajo · pan de terrón: medio ancho y hondo
  const enPan=(px,py)=>py>=0&&(px/PX)**2+(py/PY)**2<1;
 
- /* el árbol, igual en las dos escenas: tramos [x1,y1,x2,y2,grosor,g,nivel] y hojas [x,y,radio,giro,tono,g,tanda de color]; g = momento de crecimiento (0 a 1) en que aparece */
- const COL=[];for(let b=0;b<24;b++){const t=((b/3|0)+.5)/8,lz=(b%3-1)*.7;COL.push(`hsl(${86+t*16-lz*5},${27+t*9}%,${15+t*19+lz*7}%)`)}
- /* a escala: la maceta mide MH = 96 unidades (unos 55 cm de alto), así que 1 unidad ≈ 0,57 cm. El ejemplar llega con unos 2,9 m (H0) y fuste limpio
-    hasta 1,4 m (HF); al año el envasado suma medio metro de altura (H) y llena la copa */
- const H0=495,H=580,HF=245,CY=(HF+H)/2+10,RV=(H-HF)/2+28,RW=135;   // CY, RV, RW: centro, medio alto y medio ancho de la copa adulta; cada rama llega hasta ese óvalo
+ /* el árbol, igual en las dos escenas: tramos [x1,y1,x2,y2,grosor,g,nivel] y matas de follaje [x,y,tamaño,giro,azar,g,recorte,luz,espejo]; g = momento de crecimiento (0 a 1).
+    A escala: 1 unidad ≈ 0,57 cm. El ejemplar llega con unos 2,9 m (H0) y fuste limpio hasta 1,4 m (HF) */
+ const H0=495,H=580,HF=245,CY=(HF+H)/2+10,RV=(H-HF)/2+28,RW=135;
  const AR=(()=>{const r=RN(11),sg=[],hj=[],cy=-(HF+H)/2;
-   const hoja=(px,py,g)=>{const t=r(),lz=cl((-px*.5-(py-cy))/300,-1,1);hj.push([px,py,5.6+r()*3.8,r()*PI,t,g,(t*8|0)*3+(lz<-.33?0:lz<.33?1:2)])};
+   const mata=(px,py,g,k=1)=>{if((px/128)**2+((py-cy+6)/178)**2>.86+r()*.16)return;const lz=cl(-px/210+(r()-.5)*1.7+(py<cy?.12:-.12),-1,1);hj.push([px,py,(46+r()*22)*k,(r()-.5)*1.5,r(),g,r()*6|0,lz<-.25?0:lz<.4?1:2,r()<.5?-1:1])};
    const rama=(px,py,a,len,w,g,dg,d)=>{const n=Math.max(3,Math.round(len/15)),p=len/n;
      for(let i=0;i<n;i++){a+=(r()-.5)*.3+(-PI/2-a)*.02;const nx=px+Math.cos(a)*p,ny=py+Math.sin(a)*p,gi=g+dg*i/n,wi=w*(1-.72*i/n);
        sg.push([px,py,nx,ny,wi,gi,d]);
        if(d<2&&i>0&&r()<.4)rama(nx,ny,a+(r()<.5?-1:1)*(.45+r()*.5),len*(1-i/n)*.58+18,wi*.6,gi+.02,dg*.6,d+1);
-       for(let j=0;j<(d>1?5:4);j++)hoja(nx+(r()-.5)*34,ny+(r()-.5)*34,gi+r()*.06);
+       if(i&&(i%2||i===n-1)&&r()<.8)mata(nx+(r()-.5)*16,ny+(r()-.5)*16,gi+r()*.05);
        px=nx;py=ny}};
    const N=46;let px=0,py=0;
-   for(let i=0;i<N;i++){const h=(i+1)/N*H,gi=h<=H0?h/H0*G0:G0+(h-H0)/(H-H0)*(1-G0),a=-PI/2+(r()-.5)*.06,nx=px+Math.cos(a)*H/N,ny=py+Math.sin(a)*H/N,w=13*(1-.85*i/N)+1;
+   for(let i=0;i<N;i++){const h=(i+1)/N*H,gi=h<=H0?h/H0*G0:G0+(h-H0)/(H-H0)*(1-G0),a=-PI/2+(r()-.5)*.06,nx=px+Math.cos(a)*H/N,ny=py+Math.sin(a)*H/N,w=13*(1-.85*i/N)+1.6;
      sg.push([px,py,nx,ny,w,gi-.02,0]);
      if(h>HF)for(const s of[-1,1])if(r()<.8){const k=cl((h-HF)/(H-HF)),th=.75+.4*(1-k)+r()*.3,c=Math.cos(th),sn=Math.sin(th),u=h-CY,A=c*c/RV/RV+sn*sn/RW/RW,B=2*u*c/RV/RV,C=u*u/RV/RV-1;
-       rama(nx,ny,-PI/2+s*th,Math.max(30,(-B+Math.sqrt(B*B-4*A*C))/(2*A))*(.82+r()*.22),w*.55,gi+.02,.18,1)}
-     if(h>HF+40)for(let j=0;j<6;j++)hoja(nx+(r()-.5)*34,ny+(r()-.5)*22,gi+.03+r()*.05);
+       rama(nx,ny,-PI/2+s*th,Math.max(30,(-B+Math.sqrt(B*B-4*A*C))/(2*A))*(.8+r()*.2),w*.5,gi+.02,.18,1)}
+     if(h>HF+30&&r()<.75)mata(nx+(r()-.5)*24,ny+(r()-.5)*16,gi+.03);
      px=nx;py=ny}
-   for(let j=0;j<12;j++)hoja((r()-.5)*20,-H-r()*12,.97);
-   hj.sort((p,q)=>p[6]-q[6]);return{sg,hj}})();
+   mata(0,-H+8,.9,.8);
+   /* cierra la punta redonda, la del día de plantación y la del año */
+   for(let i=-4;i<=4;i++){mata(i*20+(r()-.5)*10,-H+22+i*i*3.6+r()*8,.82+r()*.04);mata(i*16+(r()-.5)*10,-H0+30+i*i*2.6+r()*8,G0-.13+r()*.03)}
+   hj.sort((p,q)=>p[7]-q[7]||p[4]-q[4]);return{sg,hj}})();
 
  /* raíces: tramos [x1,y1,x2,y2,grosor,nace,termina], con los tiempos en unidades de T */
  const raiz=(out,r,px,py,a,len,w,t0,vel,d,gr,ram=.4,lejos=0)=>{const n=Math.max(2,Math.round(len/8)),p=len/n;let t=t0;
@@ -2197,19 +2201,13 @@ $$('.yt').forEach(y=>{const a=$('.yt-play',y),c=navigator.connection||{},O='http
      out.push([px,py,nx,ny,wi,t,t+p*vel]);t+=p*vel;
      if(d<2&&r()<ram*(lejos&&!d?cl(i/n*3.2-.5):1))raiz(out,r,nx,ny,a+(r()<.5?-1:1)*(.5+r()*.7),len*(.3+r()*.3),wi*.5,t,vel,d+1,gr,ram);
      px=nx;py=ny}};
- /* envasado: el pan de la maceta, tomado por las raíces, y las que salen al suelo nuevo desde el día de plantación */
- const EN=(()=>{const r=RN(23),pan=[],sal=[],per=[];
-   for(let i=0;i<330;i++){let px=(r()-.5)*104,py=2+r()*92,a=r()*7;const w=.35+r()*.75;
-     for(let j=0;j<8+r()*8;j++){a+=(r()-.5)*.8;const nx=px+Math.cos(a)*4.5,ny=py+Math.sin(a)*4.5;pan.push([px,py,nx,ny,w,-1,-1]);px=nx;py=ny}}
-   for(let i=0;i<22;i++){const s=i%2?1:-1,k=1+r()*7;let py=4+r()*40,px=s*(MA-(MA-MB)*py/MH-k);const w=1+r()*1.6,fin=-s*(8+r()*34);
-     while(py<MH-k-3){const ny=py+7,nx=s*(MA-(MA-MB)*ny/MH-k)+(r()-.5)*2.4;pan.push([px,py,nx,ny,w,-1,-1]);px=nx;py=ny}
-     while(s*(px-fin)>0){const nx=px-s*7,ny=MH-k-1+(r()-.5)*2.4;pan.push([px,py,nx,ny,w,-1,-1]);px=nx;py=ny}}
-   for(let i=0;i<70;i++)per.push([(r()-.5)*112,r()*MH,.5+r()*.8]);
-   for(let i=0;i<30;i++){const t0=1.03+r()*.75,len=50+r()*105,v=(3-t0)/len*(.55+r()*.45);
-     if(i<20){const s=i%2?1:-1,py=8+r()*84;raiz(sal,r,s*(MA-(MA-MB)*py/MH),py,(s>0?.3:PI-.3)+(r()-.5)*.9,len,2.2+r(),t0,v,0,.07)}
-     else raiz(sal,r,(r()-.5)*84,MH,PI/2+(r()-.5)*1.2,len*.75,2.2+r(),t0,v,0,.07)}
-   return{pan,sal,per}})();
- /* terrón: las raíces del campo, los cortes en el borde del pan y lo poco que rebrota de cada corte */
+ /* envasado: las raíces que salen del pan al suelo nuevo desde el día de plantación */
+ const EN=(()=>{const r=RN(23),sal=[];
+   for(let i=0;i<34;i++){const t0=1.02+r()*.7,len=55+r()*110,v=(3-t0)/len*(.55+r()*.45);
+     if(i<23){const s=i%2?1:-1,py=8+r()*82;raiz(sal,r,s*(MA-3-(MA-MB)*py/MH),py,(s>0?.3:PI-.3)+(r()-.5)*.9,len,2.2+r(),t0,v,0,.07)}
+     else raiz(sal,r,(r()-.5)*80,MH-3,PI/2+(r()-.5)*1.2,len*.75,2.2+r(),t0,v,0,.07)}
+   return sal})();
+ /* terrón: las raíces del cultivo, los cortes en el borde del pan y lo poco que rebrota de cada corte */
  const TE=(()=>{const r=RN(41),cam=[],reb=[],cor=[];
    [.1,.34,.7,1.2,PI-.1,PI-.34,PI-.7,PI-1.2,1.62].forEach(a=>raiz(cam,r,(r()-.5)*8,4,a,108+r()*44,6.5+r()*2.5,-1,0,0,.02,.42,1));
    cam.forEach(q=>{if(q[4]>1.5&&enPan(q[0],q[1])&&!enPan(q[2],q[3]))cor.push([(q[0]+q[2])/2,(q[1]+q[3])/2,q[4],Math.atan2(q[3]-q[1],q[2]-q[0])])});
@@ -2217,104 +2215,179 @@ $$('.yt').forEach(y=>{const a=$('.yt-play',y),c=navigator.connection||{},O='http
    return{cam,reb,cor}})();
 
  const tramos=(x,l,T,s)=>{x.lineCap='round';
-   for(let pasada=0;pasada<3;pasada++)for(const q of l){if(T<=q[5])continue;const w=q[4];if(pasada===2&&w<3||pasada===0&&w<1.3)continue;
-     const f=q[6]>q[5]?cl((T-q[5])/(q[6]-q[5])):1,ex=q[0]+(q[2]-q[0])*f,ey=q[1]+(q[3]-q[1])*f,o=pasada===2?-w*.2:0;
-     x.strokeStyle=pasada===0?'rgba(26,15,7,.55)':pasada===2?'rgba(246,226,186,.3)':q[5]>0&&T-q[6]<.1?'#F1E8D2':w>4?'#8F6B45':w>1.6?'#B8935F':w>.8?'#D3BB8E':'#E2D2AE';
-     x.lineWidth=pasada===0?w+1/s:pasada===2?w*.3:Math.max(w,.5/s);x.beginPath();x.moveTo(q[0]+o,q[1]+o);x.lineTo(ex+o,ey+o);x.stroke()}};
- /* G: crecimiento de la copa · den: parte de las hojas que conserva · tam: tamaño de las hojas. Las hojas van por tandas de un mismo color */
- const arbol=(x,G,den,tam)=>{x.lineCap='round';
-   for(let pasada=0;pasada<2;pasada++)for(const q of AR.sg){if(q[5]>=G)continue;const f=cl((G-q[5])/.03),w=q[4]*cl(.5+(G-q[5])*1.1,0,1.15);if(pasada&&w<1.6)continue;
-     x.strokeStyle=pasada?'rgba(160,134,104,.55)':q[6]?'#43362B':'#4A3B2E';x.lineWidth=pasada?w*.32:w;const o=pasada?-w*.2:0;
+   for(let pasada=0;pasada<3;pasada++)for(const q of l){if(T<=q[5])continue;const w=q[4];if(pasada===2&&w<1.6||pasada===0&&w<1.5)continue;
+     const f=q[6]>q[5]?cl((T-q[5])/(q[6]-q[5])):1,ex=q[0]+(q[2]-q[0])*f,ey=q[1]+(q[3]-q[1])*f,o=pasada===2?-w*.22:pasada?0:w*.18+.4;
+     x.strokeStyle=pasada===0?'rgba(18,10,4,.6)':pasada===2?'rgba(255,236,200,.42)':q[5]>0&&T-q[6]<.1?'#F1E8D2':w>4?'#7E5C3B':w>1.6?'#A9804F':w>.8?'#C6A772':'#D6BF94';
+     x.lineWidth=pasada===0?w+1.4/s:pasada===2?w*.28:Math.max(w,.6/s);x.beginPath();x.moveTo(q[0]+o,q[1]+o);x.lineTo(ex+o,ey+o);x.stroke()}};
+
+ /* recortes de foto. piezas: [x,y,ancho,alto] dentro de img/animacion-piezas.webp */
+ const F={},Z={mac:[210,205,330,315],pan:[560,205,400,340],cor:[965,205,35,360],rue:[0,410,150,150],fi1:[0,570,200,170],fi2:[205,570,200,170]};
+ const pz=(x,z,...a)=>x.drawImage(F.piezas,...Z[z],...a);
+ let LUZ=null;   // las matas en tres luces: a la sombra, media y al sol
+ const luces=()=>LUZ=[['#4f5c4c',.62],['#93a083',.45],['#fff6da',.12]].map(([c,a])=>{const k=document.createElement('canvas');k.width=1000;k.height=400;const x=k.getContext('2d');x.drawImage(F.piezas,0,0,1000,200,0,0,1000,200);x.drawImage(F.piezas,0,200,200,200,0,200,200,200);
+   x.globalCompositeOperation='source-atop';x.globalAlpha=a;x.fillStyle=c==='#fff6da'?'#e9d98a':'#0d1f10';x.fillRect(0,0,1000,400);return k});
+
+ /* G: crecimiento de la copa · den: parte del follaje que conserva · tam: tamaño de las hojas · sed: follaje apagado */
+ const arbol=(x,G,den,tam,sed)=>{x.lineCap='round';
+   const hojas=(a,b)=>{for(const h of AR.hj){if(h[7]<a||h[7]>b||h[5]>=G)continue;const e=h[2]*rg(G,h[5]-.01,h[5]+.12)*tam*cl((den-h[4])/.08+.5)*1.25;if(e<4)continue;
+     x.save();x.translate(h[0],h[1]);x.rotate(h[3]);x.scale(h[8],1);x.drawImage(LUZ[h[7]],h[6]%5*200,(h[6]/5|0)*200,200,200,-e,-e,e*2,e*2);x.restore()}};
+   hojas(0,0);
+   for(let pasada=0;pasada<2;pasada++)for(const q of AR.sg){if(q[5]>=G||!q[6])continue;const f=cl((G-q[5])/.03),w=q[4]*cl(.5+(G-q[5])*1.1,0,1.15);if(pasada&&w<1.4)continue;
+     x.strokeStyle=pasada?'rgba(150,134,110,.3)':'#3d352c';x.lineWidth=pasada?w*.35:w;const o=pasada?-w*.2:0;
      x.beginPath();x.moveTo(q[0]+o,q[1]);x.lineTo(q[0]+(q[2]-q[0])*f+o,q[1]+(q[3]-q[1])*f);x.stroke()}
-   x.fillStyle='rgba(26,44,22,.3)';x.beginPath();AR.sg.forEach(q=>{if(q[6]&&q[5]<G-.13){const cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2;x.moveTo(cx+13*den,cy);x.arc(cx,cy,13*den,0,7)}});x.fill();
-   let b=-1;for(const h of AR.hj){if(h[5]>=G||h[3]/PI>den)continue;if(h[6]!==b){if(b>=0)x.fill();b=h[6];x.fillStyle=COL[b];x.beginPath()}
-     const e=h[2]*cl((G-h[5])/.05)*tam;x.moveTo(h[0]+Math.cos(h[3])*e,h[1]+Math.sin(h[3])*e);x.ellipse(h[0],h[1],e,e*.52,h[3],0,7)}
-   if(b>=0)x.fill()};
- const maceta=x=>{x.beginPath();x.moveTo(-MA,0);x.lineTo(MA,0);x.lineTo(MB,MH-5);x.quadraticCurveTo(MB-1,MH,MB-7,MH);x.lineTo(7-MB,MH);x.quadraticCurveTo(1-MB,MH,-MB,MH-5);x.closePath()};
- const pan=x=>{x.beginPath();x.moveTo(-PX,0);x.ellipse(0,0,PX,PY,0,PI,0,true);x.closePath()};
- /* lo que no cambia (pan de la maceta, raíces del campo) y el árbol se guardan en capas del tamaño de la escena; por cuadro solo se dibuja lo que crece */
- const capa=(e,f,m=1)=>{const c=document.createElement('canvas');c.width=e.c.width*m;c.height=e.c.height;const x=c.getContext('2d');x.setTransform(e.d*e.s,0,0,e.d*e.s,c.width/2,e.d*e.gy);f(x);return c};
- const pone=(e,c,dy=0,a=1,dx=0)=>{const x=e.x;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=a;x.drawImage(c,Math.round((e.c.width-c.width)/2+dx*e.s*e.d),Math.round(dy*e.s*e.d));x.restore()};
- const copa=(e,G,den,tam)=>{const k=(G*300|0)+'|'+(den*60|0)+'|'+(tam*60|0);
-   if(k!==e.lk){e.lk=k;const x=e.la.getContext('2d');x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,e.la.width,e.la.height);x.restore();arbol(x,G,den,tam)}return e.la};
- const sombra=(x,a)=>{x.fillStyle=`rgba(10,6,3,${a})`;x.beginPath();x.ellipse(0,.5,120,4,0,0,7);x.fill()};
+   let i=0;for(const q of AR.sg){if(q[6])continue;i++;if(q[5]>=G-.045)continue;const w=q[4]*cl(.5+(G-q[5])*1.1,0,1.18)*(i<3?1.22-.09*i:1),hh=H/46+.8,sx=q[0]-w/2;
+     x.drawImage(F.piezas,965,205+(i*37)%300,35,36,sx,q[3],w,hh);
+     x.fillStyle='rgba(20,13,8,.42)';x.fillRect(sx+w*.66,q[3],w*.34,hh);x.fillStyle='rgba(20,13,8,.2)';x.fillRect(sx+w*.45,q[3],w*.55,hh);x.fillStyle='rgba(255,238,205,.16)';x.fillRect(sx+w*.12,q[3],w*.26,hh)}
+   hojas(1,2);
+   /* luz del sol sobre la copa, de arriba a la izquierda, y sombra abajo */
+   {const top=G<=G0?H0*G/G0:H0+(H-H0)*(G-G0)/(1-G0);x.globalCompositeOperation='source-atop';let g=x.createRadialGradient(-52,-top+26,6,-30,-top+90,190);g.addColorStop(0,'rgba(255,236,150,.4)');g.addColorStop(.45,'rgba(214,214,110,.13)');g.addColorStop(1,'rgba(214,214,110,0)');x.fillStyle=g;x.fillRect(-215,-H-70,430,H+70-HF+30);
+    g=x.createLinearGradient(-60,-top+40,70,-HF+30);g.addColorStop(.35,'rgba(6,18,10,0)');g.addColorStop(1,'rgba(6,18,10,.5)');x.fillStyle=g;x.fillRect(-215,-H-70,430,H+70-HF+14);x.globalCompositeOperation='source-over'}
+   if(sed>0){x.globalCompositeOperation='source-atop';x.fillStyle=`rgba(158,128,52,${sed})`;x.fillRect(-200,-H-60,400,H+60-HF+24);x.globalCompositeOperation='source-over'}};
 
- /* etapa 1 (T de 0 a 1), cómo llega cada uno. Los dos viajan del vivero a un lugar vacío: el suelo se corre (via) y entra el hoyo de destino.
-    El envasado viaja en su maceta y baja entero; al de terrón antes lo cortan y lo izan con el pan envuelto en arpillera, y las raíces de afuera
-    se quedan en el campo del vivero. El fondo de destino es el mismo, espejado, para que el empalme no se note */
- const via=T=>rg(T,.42,.66);
- const hoyo=(x,forma,a)=>{if(a>0){forma(x);x.fillStyle=`rgba(16,9,4,${.58*a})`;x.fill()}};
- const envasado=(e,T,v)=>{const x=e.x,W=e.w/e.s,alza=rg(T,.3,.4),baja=rg(T,.82,1),saca=rg(T,.68,.8),dy=-(MH+13*alza)*(1-baja),G=G0+(1-G0)*(.36*rg(T,1.05,2)+.64*rg(T,2,3));
-   if(v>0){x.save();x.translate((1-v)*W,0);hoyo(x,maceta,1-rg(T,.9,1));x.restore()}
-   if(baja<1){x.fillStyle=`rgba(15,9,4,${.3*(1-baja)*(1-.45*alza)*(1-rg(T,.5,.62))})`;x.beginPath();x.ellipse(0,1,70,5,0,0,7);x.fill()}
-   pone(e,e.l1,dy);
-   if(saca<1){x.save();x.translate(0,dy);x.globalAlpha=1-saca;x.lineJoin='round';x.strokeStyle='#191715';x.lineWidth=4;x.beginPath();x.moveTo(-MA-3,-7);x.lineTo(-MB-2,MH+2);x.lineTo(MB+2,MH+2);x.lineTo(MA+3,-7);x.stroke();
-     x.strokeStyle='rgba(120,116,108,.6)';x.lineWidth=1;x.beginPath();x.moveTo(-MA-4.6,-7);x.lineTo(-MB-3.6,MH+2);x.stroke();
-     x.fillStyle='#191715';x.fillRect(-MA-7,-10,10,4.5);x.fillRect(MA-3,-10,10,4.5);x.restore()}
-   if(T>1)tramos(x,EN.sal,T,e.s);if(baja>.9)sombra(x,2*(baja-.9));pone(e,copa(e,G,1,1),dy)};
- const terron=(e,T,v)=>{const x=e.x,W=e.w/e.s,c=rg(T,.07,.18),sube=rg(T,.2,.36)-rg(T,.82,1),dy=-(PY+6)*sube,tela=rg(T,.24,.34)-rg(T,.68,.8),
-     G=G0+.04*rg(T,2.5,3),den=1-.36*rg(T,1.05,1.9)+.14*rg(T,2.3,3),tam=1-.16*rg(T,1.05,1.9)+.06*rg(T,2.3,3);
-   if(v<1){pone(e,e.l2,0,1,-v*W);x.save();x.translate(-v*W,0);hoyo(x,pan,Math.min(1,sube*2.5));x.restore()}
-   if(v>0){x.save();x.translate((1-v)*W,0);hoyo(x,pan,Math.min(1,sube*2.5));x.restore()}
-   if(c>0)pone(e,e.l3,dy,c);
-   pone(e,e.l1,dy);
-   if(c>0&&tela<1){x.save();x.translate(0,dy);x.globalAlpha=c*(1-tela);pan(x);x.strokeStyle='rgba(12,7,3,.75)';x.lineWidth=1.5;x.stroke();
-     TE.cor.forEach(q=>{x.fillStyle='#EFE2C4';x.strokeStyle='#7A5C3A';x.lineWidth=.8;x.beginPath();x.ellipse(q[0],q[1],q[2]*.62,q[2]*.5,q[3]+PI/2,0,7);x.fill();x.stroke()});x.restore()}
-   if(tela>0)pone(e,e.l4,dy,tela);
-   tramos(x,TE.reb,T,e.s);sombra(x,.2*(1-.6*sube));pone(e,copa(e,G,den,tam),dy)};
- /* el cuerpo de tierra del pan de terrón y la arpillera que lo envuelve en el viaje (capas fijas) */
- const cuerpo=x=>{const r=RN(77);pan(x);x.fillStyle='#35261A';x.fill();x.save();x.clip();
-   for(let i=0;i<520;i++){x.fillStyle=r()<.5?`rgba(14,8,4,${.15+r()*.3})`:`rgba(176,138,96,${.08+r()*.2})`;x.fillRect((r()-.5)*2*PX,r()*PY,.5+r()*1.5,.5+r()*1.5)}x.restore()};
- const arpillera=x=>{pan(x);x.fillStyle='#B49668';x.fill();x.save();x.clip();
-   x.lineWidth=.55;x.strokeStyle='rgba(78,56,30,.4)';x.beginPath();for(let k=-PX-PY;k<PX+PY;k+=3.1){x.moveTo(k,0);x.lineTo(k+PY,PY);x.moveTo(k,0);x.lineTo(k-PY,PY)}x.stroke();
-   let g=x.createLinearGradient(-PX,0,PX,0);g.addColorStop(0,'rgba(40,26,12,.5)');g.addColorStop(.3,'rgba(255,240,210,.12)');g.addColorStop(.62,'rgba(40,26,12,0)');g.addColorStop(1,'rgba(40,26,12,.55)');x.fillStyle=g;x.fillRect(-PX,0,PX*2,PY);
-   g=x.createLinearGradient(0,PY*.45,0,PY);g.addColorStop(0,'rgba(30,18,8,0)');g.addColorStop(1,'rgba(30,18,8,.45)');x.fillStyle=g;x.fillRect(-PX,0,PX*2,PY);
-   x.lineCap='round';for(const[y0,ca]of[[14,10],[38,13],[62,10]]){for(let p=0;p<2;p++){x.strokeStyle=p?'#C9AD7C':'#5E4526';x.lineWidth=p?1.1:2.3;x.beginPath();x.moveTo(-PX,y0);x.quadraticCurveTo(0,y0+ca,PX,y0);x.stroke()}}
-   for(const sx of[-1,1])for(let p=0;p<2;p++){x.strokeStyle=p?'#C9AD7C':'#5E4526';x.lineWidth=p?1.1:2.3;x.beginPath();x.moveTo(sx*5,0);x.quadraticCurveTo(sx*34,PY*.45,sx*10,PY);x.stroke()}
-   x.restore();x.fillStyle='#A88A5C';x.strokeStyle='#5E4526';x.lineWidth=.8;x.beginPath();x.moveTo(-17,.5);x.quadraticCurveTo(-8,-3,-6.5,-11);x.lineTo(6.5,-11);x.quadraticCurveTo(8,-3,17,.5);x.closePath();x.fill();x.stroke();
-   x.strokeStyle='#5E4526';x.lineWidth=2.2;x.beginPath();x.moveTo(-7,-7.5);x.lineTo(7,-7.5);x.stroke();x.strokeStyle='#C9AD7C';x.lineWidth=1;x.beginPath();x.moveTo(-7,-7.5);x.lineTo(7,-7.5);x.stroke()};
+ const fMac=(x,m=0)=>{x.beginPath();x.moveTo(-MA-m,-m*.5);x.quadraticCurveTo(0,-7-m*1.4,MA+m,-m*.5);x.lineTo(MB+m,MH-6);x.quadraticCurveTo(MB+m-1,MH+m,MB-8,MH+m);x.lineTo(8-MB,MH+m);x.quadraticCurveTo(1-MB-m,MH+m,-MB-m,MH-6);x.closePath()};
+ const fPan=(x,m=0)=>{x.beginPath();x.moveTo(-PX-m,0);x.quadraticCurveTo(-PX*.7,-7-m,0,-7-m);x.quadraticCurveTo(PX*.7,-7-m,PX+m,0);x.ellipse(0,0,PX+m,PY+m,0,0,PI);x.closePath()};
+ const tierra=(x,a,b,w,h,k=.5)=>{x.save();x.beginPath();x.rect(a,b,w,h);x.clip();for(let i=a;i<a+w;i+=360*k)for(let j=b;j<b+h;j+=360*k)x.drawImage(F.tierra,i,j,360*k+.6,360*k+.6);x.restore()};
+ const panEnv=x=>{pz(x,'pan',-60.4,-4.4,120.8,102.7);const g=x.createLinearGradient(-MA,0,MA,0);g.addColorStop(0,'rgba(20,10,4,.45)');g.addColorStop(.25,'rgba(20,10,4,0)');g.addColorStop(.7,'rgba(20,10,4,0)');g.addColorStop(1,'rgba(20,10,4,.5)');
+   x.globalCompositeOperation='source-atop';x.fillStyle=g;x.fillRect(-70,-20,140,130);x.globalCompositeOperation='source-over'};
+ const panTer=(x,s)=>{x.save();fPan(x);x.clip();tierra(x,-PX,-10,PX*2,PY+12,.34);const g=x.createRadialGradient(-20,18,8,0,20,92);g.addColorStop(0,'rgba(255,220,170,.16)');g.addColorStop(.5,'rgba(20,10,4,.05)');g.addColorStop(1,'rgba(14,7,2,.72)');x.fillStyle=g;x.fillRect(-PX,-10,PX*2,PY+12);
+   x.globalAlpha=.9;tramos(x,TE.cam,9,s);x.restore();
+   TE.cor.forEach(q=>{x.fillStyle='#EFE2C4';x.strokeStyle='#6E5133';x.lineWidth=.9;x.beginPath();x.ellipse(q[0],q[1],q[2]*.66,q[2]*.54,q[3]+PI/2,0,7);x.fill();x.stroke()})};
+ /* film transparente: los brillos y las arrugas salen de la foto de un pan envuelto */
+ const film=(x,forma,an,al)=>{x.save();forma(x,2);x.clip();x.fillStyle='rgba(222,231,236,.26)';x.fillRect(-90,-20,180,140);
+   pz(x,'fi2',-an,-10,an*2,al);x.globalAlpha=.9;pz(x,'fi1',-an,al*.28,an*2,al*.75);x.save();x.scale(-1,1);x.globalAlpha=.75;pz(x,'fi2',-an*.9,al*.1,an*1.9,al*.95);x.restore();x.globalAlpha=1;
+   x.lineCap='round';const r=RN(9);for(let i=0;i<26;i++){const y=-6+r()*al,c=(r()-.5)*26;x.strokeStyle=r()<.65?`rgba(255,255,255,${.12+r()*.3})`:`rgba(30,36,40,${.08+r()*.14})`;x.lineWidth=.4+r()*1.1;x.beginPath();x.moveTo(-an,y);x.quadraticCurveTo((r()-.5)*40,y+8+c,an,y+c*.6);x.stroke()}
+   let g=x.createLinearGradient(-an,0,an,0);g.addColorStop(0,'rgba(20,26,30,.4)');g.addColorStop(.14,'rgba(255,255,255,.12)');g.addColorStop(.24,'rgba(255,255,255,.5)');g.addColorStop(.34,'rgba(255,255,255,.05)');g.addColorStop(.72,'rgba(20,26,30,0)');g.addColorStop(.9,'rgba(255,255,255,.22)');g.addColorStop(1,'rgba(20,26,30,.45)');x.fillStyle=g;x.fillRect(-90,-20,180,140);x.restore();
+   forma(x,2);x.strokeStyle='rgba(245,250,252,.55)';x.lineWidth=.9;x.stroke();
+   /* el film cerrado contra el tronco */
+   x.fillStyle='rgba(226,234,238,.5)';x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=.7;x.beginPath();x.moveTo(-30,-5);x.quadraticCurveTo(-11,-9,-9,-24);x.lineTo(9,-24);x.quadraticCurveTo(11,-9,30,-5);x.closePath();x.fill();
+   for(const k of[-20,-9,2,12,21]){x.beginPath();x.moveTo(k,-5);x.quadraticCurveTo(k*.45,-11,k*.36,-24);x.stroke()}};
 
- /* fondo fijo de cada escena (cielo, arboleda lejana, corte del suelo y pasto): se dibuja una vez por tamaño */
- const fondo=e=>{const c=document.createElement('canvas'),d=e.d,w=e.w,h=e.h,gy=e.gy,s=e.s,r=RN(5+e.k*9);c.width=e.c.width;c.height=e.c.height;const x=c.getContext('2d');x.scale(d,d);
-   let g=x.createLinearGradient(0,0,0,gy);g.addColorStop(0,'#D5E3E1');g.addColorStop(1,'#F3EEE2');x.fillStyle=g;x.fillRect(0,0,w,gy);
-   for(let k=0;k<2;k++){x.fillStyle=k?'rgba(150,170,146,.34)':'rgba(176,193,178,.4)';x.beginPath();x.moveTo(0,gy);let py=gy-(k?13:22)*s;x.lineTo(0,py);for(let px=0;px<w+40;px+=40){const ny=gy-((k?9:17)+r()*9)*s;x.quadraticCurveTo(px+20,py-(3+r()*5)*s,px+40,ny);py=ny}x.lineTo(w+40,gy);x.fill()}
-   g=x.createLinearGradient(0,gy,0,h);g.addColorStop(0,'#2E2017');g.addColorStop(.1,'#463224');g.addColorStop(.55,'#5C4330');g.addColorStop(1,'#6B4F39');x.fillStyle=g;x.fillRect(0,gy,w,h-gy);
-   const ar=w*(h-gy);
-   for(let i=0;i<ar/900;i++){x.fillStyle=`rgba(${r()<.5?'22,13,7':'150,112,76'},.05)`;x.beginPath();x.ellipse(r()*w,gy+r()*(h-gy),5+r()*16,3+r()*7,r()*3,0,7);x.fill()}
-   for(let i=0;i<ar/11;i++){x.fillStyle=r()<.55?`rgba(20,12,6,${.06+r()*.2})`:`rgba(205,165,118,${.05+r()*.16})`;x.fillRect(r()*w,gy+r()*(h-gy),.5+r()*1.4,.5+r()*1.4)}
-   for(let i=0;i<ar/7000;i++){const px=r()*w,py=gy+14+r()*(h-gy-18),a=2+r()*4,b=a*(.55+r()*.3),t=r()*3;
-     x.fillStyle='rgba(12,7,3,.4)';x.beginPath();x.ellipse(px+.8,py+1,a,b,t,0,7);x.fill();x.fillStyle=r()<.5?'#8E8375':'#A39480';x.beginPath();x.ellipse(px,py,a,b,t,0,7);x.fill();
-     x.fillStyle='rgba(235,225,205,.35)';x.beginPath();x.ellipse(px-a*.25,py-b*.3,a*.45,b*.35,t,0,7);x.fill()}
-   g=x.createLinearGradient(0,h-(h-gy)*.5,0,h);g.addColorStop(0,'rgba(14,8,4,0)');g.addColorStop(1,'rgba(14,8,4,.38)');x.fillStyle=g;x.fillRect(0,gy,w,h-gy);
-   x.fillStyle='#231810';x.beginPath();x.moveTo(0,gy+4);for(let px=0;px<=w+6;px+=6)x.lineTo(px,gy-1.5+r()*2.4);x.lineTo(w,gy+4);x.fill();
-   x.lineCap='round';for(let px=0;px<w;px+=1.3+r()){if(Math.abs(px-w/2)<(78+r()*14)*s)continue;
-     x.strokeStyle=['#4E7A3A','#6C9748','#3C6230','#82A856'][r()*4|0];x.lineWidth=.9+r()*.7;const a=4+r()*9;x.beginPath();x.moveTo(px,gy+1.5);x.quadraticCurveTo(px+(r()-.5)*3,gy-a*.6,px+(r()-.5)*7,gy-a);x.stroke()}
-   return c};
+ const lienzo=(e,w,h,ox,oy,f,q=1)=>{const k=e.d*e.s*q,c=document.createElement('canvas');c.width=Math.ceil(w*k);c.height=Math.ceil(h*k);const x=c.getContext('2d');x.setTransform(k,0,0,k,ox*k,oy*k);f(x);return{c,x,w,h,ox,oy,k}};
+ const pon=(x,l,a=1)=>{x.globalAlpha=a;x.drawImage(l.c,-l.ox,-l.oy,l.c.width/l.k,l.c.height/l.k);x.globalAlpha=1};
+
+ /* suelo en corte, en baldosas que se repiten: tipo 0 = playa de grava del vivero, 1 = tierra de cultivo, 2 = césped del jardín */
+ const LS=720,suelo=(e,tipo)=>lienzo(e,LS,420,0,30,x=>{const r=RN(31+tipo);
+   tierra(x,0,0,LS,390,.5);for(let i=0;i<70;i++){const px=20+r()*(LS-40),py=16+r()*360,a=1.6+r()*3.8,b=a*(.55+r()*.3),t=r()*3,c=120+r()*50;
+     x.fillStyle='rgba(12,7,3,.5)';x.beginPath();x.ellipse(px+.8,py+1.1,a,b,t,0,7);x.fill();const g=x.createLinearGradient(px-a,py-b,px+a,py+b);g.addColorStop(0,`rgb(${c+40},${c+30},${c+12})`);g.addColorStop(1,`rgb(${c-40},${c-46},${c-56})`);x.fillStyle=g;x.beginPath();x.ellipse(px,py,a,b,t,0,7);x.fill()}
+   let g=x.createLinearGradient(0,0,0,250);g.addColorStop(0,'rgba(16,9,4,.62)');g.addColorStop(.16,'rgba(16,9,4,.28)');g.addColorStop(.5,'rgba(16,9,4,0)');g.addColorStop(1,'rgba(16,9,4,.42)');x.fillStyle=g;x.fillRect(0,0,LS,390);
+   if(tipo===0)for(let i=0;i<2600;i++){const px=r()*LS,py=-3+r()*r()*13,a=.8+r()*2,c=128+r()*90;x.fillStyle=`rgb(${c},${c-7},${c-20})`;x.beginPath();x.ellipse(px,py,a,a*.65,r()*3,0,7);x.fill()}
+   else{x.fillStyle=tipo===1?'#4a3423':'#2c3a1c';x.beginPath();x.moveTo(0,5);for(let px=0;px<=LS;px+=5)x.lineTo(px,-1.5+r()*3);x.lineTo(LS,5);x.fill();x.lineCap='round';
+     const n=tipo===1?420:3000;for(let i=0;i<n;i++){const px=tipo===1?((r()*9|0)+.2+r()*.5)*LS/9:r()*LS,a=(tipo===1?5+r()*9:6+r()*9),c=r();x.strokeStyle=`hsl(${78+c*26},${34+r()*18}%,${17+(i/n)*24+r()*8}%)`;x.lineWidth=.6+r()*.7;x.beginPath();x.moveTo(px,3);x.quadraticCurveTo(px+(r()-.5)*3,-a*.5,px+(r()-.5)*8,-a);x.stroke()}}});
+
+ /* recorrido de la cámara, en unidades: de la hilera a la playa de carga (XA) y de ahí al jardín (XB) */
+ const XA=620,XB=3300,cam=T=>XA*rg(T,.17,.29)+(XB-XA)*rg(T,.67,.8);
+ const zoom=T=>1-.15*rg(T,.31,.42)-.15*rg(T,.5,.6)+.3*rg(T,.86,.94),inc=T=>rg(T,.63,.675)-rg(T,.795,.835),DK=116;   // DK: altura del piso del acoplado
+ /* valor por puntos [T,v], con arranque y freno suaves entre uno y otro */
+ const tramo=(T,p)=>{for(let i=1;i<p.length;i++)if(T<p[i][0])return p[i-1][1]+(p[i][1]-p[i-1][1])*rg(T,p[i-1][0],p[i][0]);return p[p.length-1][1]};
+ const film_=T=>rg(T,.42,.53),sinFilm=T=>rg(T,.915,.955);
+
+ const acoplado=(x,rel,giro,atras,ext)=>{const x0=rel-262,x1=rel+ext;
+   if(atras){x.fillStyle='#22332a';x.fillRect(x0,-DK-26,x1-x0,30);x.fillStyle='rgba(0,0,0,.35)';x.fillRect(x0,-DK-6,x1-x0,8);return}
+   x.fillStyle='rgba(8,6,4,.34)';x.beginPath();x.ellipse((x0+x1)/2,3,(x1-x0)/2+20,7,0,0,7);x.fill();
+   x.fillStyle='#17191a';x.fillRect(x0+18,-DK+10,x1-x0,17);x.fillStyle='rgba(255,255,255,.08)';x.fillRect(x0+18,-DK+10,x1-x0,2);
+   for(const wx of[-196,-84,420,532]){const c=rel+wx;x.fillStyle='#101112';x.fillRect(c-5,-DK+20,10,DK-60);x.save();x.translate(c,-49);x.rotate(giro);pz(x,'rue',-50,-50,100,100);x.restore()}
+   const g=x.createLinearGradient(0,-DK-22,0,-DK+14);g.addColorStop(0,'#4d6a59');g.addColorStop(.08,'#33503f');g.addColorStop(.75,'#273f32');g.addColorStop(1,'#16241c');x.fillStyle=g;x.fillRect(x0,-DK-22,x1-x0,36);
+   x.fillStyle='rgba(0,0,0,.3)';for(const y of[-DK-11,-DK+1])x.fillRect(x0,y,x1-x0,1.1);x.fillStyle='rgba(255,255,255,.09)';for(const y of[-DK-9.6,-DK+2.4])x.fillRect(x0,y,x1-x0,.8);
+   for(let i=x0+4;i<x1;i+=96){x.fillStyle='#1a2a21';x.fillRect(i,-DK-24,7,40);x.fillStyle='rgba(255,255,255,.14)';x.fillRect(i,-DK-24,1.2,40)}
+   x.fillStyle='#b3402e';x.fillRect(x0+2,-DK+4,6,6)};
+
+ const cable=(x,dy,a)=>{if(a<=0)return;x.globalAlpha=a;x.strokeStyle='#2b2b2b';x.lineWidth=1.8;x.beginPath();x.moveTo(1,-212+dy);x.lineTo(1,-1100);x.stroke();x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=.5;x.beginPath();x.moveTo(.5,-212+dy);x.lineTo(.5,-1100);x.stroke();x.globalAlpha=1};
+ const faja=(x,a)=>{if(a<=0)return;x.globalAlpha=a;x.fillStyle='#C77A2A';x.fillRect(-6.5,-216,14,7);x.fillStyle='rgba(0,0,0,.28)';x.fillRect(2.5,-216,5,7);x.fillStyle='rgba(255,255,255,.3)';x.fillRect(-6.5,-216,14,1.2);x.globalAlpha=1};
+ const pozo=(x,forma,a)=>{if(a<=0)return;x.save();forma(x,3);x.globalAlpha=a;const g=x.createLinearGradient(0,-4,0,100);g.addColorStop(0,'#1a1009');g.addColorStop(1,'#2b1c11');x.fillStyle=g;x.fill();x.strokeStyle='rgba(150,112,76,.35)';x.lineWidth=1.2;x.stroke();x.restore()};
+ const sombra=(x,a,w=74)=>{if(a<=0)return;x.fillStyle=`rgba(12,8,4,${a})`;x.beginPath();x.ellipse(8,1,w,5,0,0,7);x.fill()};
+
+ const copa=(e,G,den,tam,sed)=>{const k=[G*260|0,den*60|0,tam*60|0,sed*60|0].join();
+   if(k!==e.lk){e.lk=k;const x=e.la.x;x.save();x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,e.la.c.width,e.la.c.height);x.restore();arbol(x,G,den,tam,sed)}return e.la};
+
+ const dib=(e,T)=>{const x=e.x,ter=e.k,u=e.s*e.d,z=zoom(T),C=cam(T),i=inc(T),cx=C-74*i,W=e.w/e.s,hw=W/2/z,W0=e.c.width,GY=e.gy*e.d,ca=rg(T,1,3);
+   x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;
+   /* cielo: las nubes corren mientras pasan los meses */
+   const ch=GY*1.02,cw=Math.round(ch*1.4);for(let px=-Math.round((cx*.05*u+ca*cw*1.6+T*40*e.d)%cw);px<W0;px+=cw)x.drawImage(F.cielo,px,0,cw,ch);
+   /* fondos: hileras del vivero, cultivo o parque */
+   const tira=(f,alto,a,par)=>{if(a<=0)return;const hh=alto*u*(.5+.5*z),ww=Math.round(hh*f.width/f.height);x.globalAlpha=a;let px=W0/2-ww*.42-cx*par*u*z;px=Math.round(px%ww);if(px>0)px-=ww;for(;px<W0;px+=ww)x.drawImage(f,px,GY-hh+u,ww,hh);x.globalAlpha=1};
+   const lle=rg(T,.71,.77);tira(ter?F.cultivo:F.hileras,ter?300:345,1-lle,.45);tira(F.parque,250,lle,.45);
+   let g=x.createLinearGradient(0,0,0,GY);g.addColorStop(0,'rgba(244,240,229,.1)');g.addColorStop(1,'rgba(244,240,229,.34)');x.fillStyle=g;x.fillRect(0,0,W0,GY);
+   x.setTransform(u*z,0,0,u*z,W0/2-cx*u*z,GY);
+   const X0=cx-hw,X1=cx+hw,cambio=(XA+XB)/2;
+   /* plantas vecinas de la hilera */
+   if(T<.8)for(let n=-6;n<=2;n++){if(!n)continue;const vx=n*(ter?205:215);if(vx<X0-170||vx>X1+170)continue;x.save();x.translate(vx,-3);x.scale(n%2?.93:-.98,n%2?.93:.98);sombra(x,.3);pon(x,e.lv);x.restore()}
+   /* suelo */
+   const h0=(930/z)+40;x.fillStyle='#3a291c';x.fillRect(X0,2,hw*2,h0);
+   for(let q=Math.floor(X0/LS);q*LS<X1;q++){const l=(q+.5)*LS<cambio?e.s0:e.s2;x.save();x.translate(q*LS,0);x.drawImage(l.c,0,-l.oy,LS+.8,l.c.height/l.k);x.restore()}
+   if(z<1){const y=388;x.fillStyle='#2f2015';x.fillRect(X0,y,hw*2,h0)}
+
+   /* dónde está el árbol: dy = altura, giro = inclinación en el viaje */
+   const PH=ter?PY:MH,arr=-(DK+PH+30),car=-(DK+PH-6),lib=-(PH+18),
+     dy=tramo(T,(ter?[[0,0],[.09,0],[.17,lib],[.53,lib]]:[[0,-97],[.1,-97],[.15,-111],[.29,-111],[.318,-97],[.335,-97],[.42,-211],[.53,-211]]).concat([[.57,arr],[.62,arr],[.65,car],[.8,car],[.835,arr],[.875,arr],[.93,lib],[.955,lib],[1,0]])),
+     cab=rg(T,.05,.09)-rg(T,.65,.665)+rg(T,.8,.815)-rg(T,.985,1.02),c=ter?rg(T,.04,.1):1;
+   if(ter&&T<.8){x.save();if(T>.09){pozo(x,fPan,Math.min(1,rg(T,.09,.13)))}pon(x,e.lr);x.restore()}
+   if(T>.6){x.save();x.translate(XB,0);pozo(x,ter?fPan:fMac,1-rg(T,.99,1.03));x.restore()}
+   /* maceta que queda en la playa del vivero */
+   const suelta=!ter&&T>=.318,corre=180*rg(T,.43,.51);
+   const maceta=(px,py,vacia)=>{x.save();x.translate(px,py);sombra(x,.35*(py>-5?1:.5));pz(x,'mac',-67,-29.2,134,127.6);if(vacia){x.fillStyle='#120c08';x.beginPath();x.ellipse(0,-1,54,20,0,0,7);x.fill()}x.restore()};
+   if(suelta&&T<.8)maceta(XA-corre,-MH-1,true);
+   const giro=(C-XA)/50,ext=hw*2+500,rel=C+(hw+300)*(1-rg(T,.545,.615)+rg(T,.835,.9)),hay=T>.54&&T<.905;
+   if(hay)acoplado(x,rel,giro,1,ext);
+   x.save();x.translate(C,0);if(T>.09&&T<1)sombra(x,.28*cl(1+dy/260)*(hay?0:1)*(T<.955?1:1-rg(T,.955,.99)));
+   cable(x,dy,cab);
+   const G=ter?G0+.045*rg(T,2.45,3):G0+(1-G0)*(.4*rg(T,1.04,2)+.6*rg(T,1.9,3)),den=ter?1.1-.4*rg(T,1.04,1.7)+.16*rg(T,2.35,3):1.1,tam=ter?1-.2*rg(T,1.04,1.8)+.08*rg(T,2.4,3):1+.06*rg(T,1.1,2.4),sed=ter?.2*rg(T,1.04,1.7)-.14*rg(T,2.4,3):0;
+   if(!ter&&T<.335){x.translate(0,dy);maceta(0,0,false);pon(x,copa(e,G,den,tam,sed));faja(x,cab)}
+   else{x.save();
+     /* el envasado sale de la maceta: lo que todavía está adentro no se ve */
+     if(!ter&&T<.43){x.beginPath();x.rect(-300,-1200,600,1200-MH-1);x.ellipse(0,-MH-1,55,20,0,0,PI);x.clip()}
+     x.translate(0,dy);
+     if(i>0){x.translate(0,PH*.8);x.rotate(-.42*i);x.translate(0,-PH*.8)}
+     if(!ter||c>0)pon(x,e.lp,ter?c:1);
+     if(T>1){(ter?fPan:fMac)(x,1);x.strokeStyle='rgba(12,7,3,.55)';x.lineWidth=2;x.stroke()}
+     const f=film_(T),s=sinFilm(T);
+     if(f>0&&s<1){x.save();const y1=PH+8-(PH+46)*f,y0=-40+(PH+52)*s;x.beginPath();x.moveTo(-90,PH+12);for(let k=-90;k<=90;k+=15)x.lineTo(k,(s>0?y0:y1)+k*.14+Math.sin(k*.09+T*90)*2.2);x.lineTo(90,PH+12);x.closePath();x.clip();pon(x,e.lf);x.restore();
+       /* el borde del film que se va poniendo o sacando */
+       if(f<1||s>0){x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=1.6;x.beginPath();const y=s>0?y0:y1;for(let k=-56;k<=56;k+=8)x.lineTo(k,Math.min(PH,y+k*.14+Math.sin(k*.09+T*90)*2.2));if(y>-8&&y<PH-4)x.stroke()}}
+     pon(x,copa(e,G,den,tam,sed));faja(x,cab);x.restore()}
+   x.restore();
+   if(hay)acoplado(x,rel,giro,0,ext);
+   /* suelo nuevo: raíces y tierra que tapa el pan */
+   if(T>1){x.save();x.translate(XB,0);tramos(x,ter?TE.reb:EN,T,e.s);x.restore()}
+   if(T>.97){x.save();x.translate(XB,0);x.globalAlpha=rg(T,.97,1.03);x.drawImage(e.lt.c,-e.lt.ox,-e.lt.oy,e.lt.w,e.lt.h);x.globalAlpha=1;
+     /* altura al plantar: la referencia para comparar */
+     const m=rg(T,1.04,1.2);if(m>0){x.globalAlpha=m;x.strokeStyle='rgba(43,33,24,.75)';x.lineWidth=1.1/e.s;x.setLineDash([5/e.s,5/e.s]);x.beginPath();x.moveTo(-hw,-H0+24);x.lineTo(hw,-H0+24);x.stroke();x.setLineDash([]);x.setTransform(e.d,0,0,e.d,0,0);x.font='600 12.5px '+getComputedStyle(document.body).fontFamily;x.fillStyle='#2B2118';x.textAlign='right';if(e.k||e.w>300)x.fillText(L('Altura al plantar','Height at planting','Altura ao plantar'),e.w-14,e.gy-(H0-24)*e.s-6);x.globalAlpha=1}x.restore()}};
+
  const esc=$$('canvas',sim).map((c,k)=>({c,k,x:c.getContext('2d'),w:0}));
- const medir=e=>{const b=e.c.getBoundingClientRect();if(!b.width||!b.height){e.w=0;return}
+ const medir=e=>{const b=e.c.getBoundingClientRect();if(!LUZ||!b.width||!b.height){e.w=0;return}
    e.d=Math.min(devicePixelRatio||1,2);e.w=b.width;e.h=b.height;e.c.width=Math.round(b.width*e.d);e.c.height=Math.round(b.height*e.d);
-   e.s=Math.min(e.h/930,e.w/340);e.gy=Math.round(e.h-245*e.s);e.f=fondo(e);e.la=capa(e,()=>{});e.lk='';
-   if(e.k){e.l3=capa(e,cuerpo);e.l4=capa(e,arpillera);e.l1=capa(e,x=>{pan(x);x.clip();tramos(x,TE.cam,9,e.s)});e.l2=capa(e,x=>{x.beginPath();x.rect(-900,-10,1800,900);x.moveTo(-PX,0);x.ellipse(0,0,PX,PY,0,PI,0,true);x.closePath();x.clip('evenodd');tramos(x,TE.cam,9,e.s)},3)}
-   else e.l1=capa(e,x=>{maceta(x);x.fillStyle='#4E3826';x.fill();x.clip();EN.per.forEach((p,i)=>{x.fillStyle=i%3?'rgba(120,88,58,.5)':'rgba(232,226,212,.75)';x.beginPath();x.arc(p[0],p[1],p[2],0,7);x.fill()});tramos(x,EN.pan,9,e.s)})};
- const dib=(e,T)=>{const x=e.x,v=via(T),cw=e.c.width,r=Math.round(v*cw);x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;if(v<1)x.drawImage(e.f,-r,0);if(v>0){x.setTransform(-1,0,0,1,2*cw-r,0);x.drawImage(e.f,0,0)}
-   x.setTransform(e.d*e.s,0,0,e.d*e.s,cw/2,e.d*e.gy);(e.k?terron:envasado)(e,T,v)};
+   e.s=Math.min(e.h/930,e.w/340);e.gy=Math.round(e.h-245*e.s);e.lk='';
+   e.la=lienzo(e,430,680,215,664,()=>{});
+   e.lp=lienzo(e,150,130,75,20,e.k?x=>panTer(x,e.s):panEnv);
+   e.lf=lienzo(e,170,150,85,34,x=>film(x,e.k?fPan:fMac,e.k?PX+2:MA+2,e.k?PY+12:MH+12));
+   if(e.k)e.lr=lienzo(e,520,280,260,6,x=>tramos(x,TE.cam,9,e.s));
+   e.lt=lienzo(e,170,24,85,18,x=>{const r=RN(8);for(let i=0;i<900;i++){const px=(r()+r()-1)*78,a=.7+r()*1.6;x.fillStyle=['#5a3f29','#7a5638','#3d2a1b','#94704a'][r()*4|0];x.beginPath();x.ellipse(px,-1-r()*5*(1-Math.abs(px)/84),a,a*.7,r()*3,0,7);x.fill()}});
+   e.lv=lienzo(e,430,780,215,665,x=>{if(!e.k){x.translate(0,-MH-1);pz(x,'mac',-67,-29.2,134,127.6)}arbol(x,G0,1.1,1,0);x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(232,232,218,.2)';x.fillRect(0,0,9999,9999)},.7);
+   e.s0=suelo(e,e.k);e.s2=suelo(e,2)};
 
- let T=red?3:0,dest=null,vel=1,auto=!red,visto=false,raf=0,ult=0,esp=0,et=-1,up=0;
- const marca=()=>{const n=Math.min(3,Math.round(T));if(n===et)return;et=n;bs.forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-pressed',i===n)});
+ const PA=[[[0,'En las hileras del vivero','In the nursery rows','Nas fileiras do viveiro'],[.1,'Se retira de la hilera','Taken out of the row','É retirada da fileira'],[.325,'Se le saca el envase','The container comes off','Retira-se o vaso'],[.42,'Se envuelve en film','Wrapped in film','É envolvida em filme'],[.54,'Se envía','On its way','É enviada'],[.905,'Se retira el film','The film comes off','Retira-se o filme'],[.955,'Se coloca en el pozo','Set into the hole','É colocada na cova'],[1.03,'Crece desde el primer día','Growing from day one','Cresce desde o primeiro dia'],[2.35,'Más alto y con la copa llena','Taller, with a full canopy','Mais alta e com a copa cheia']],
+  [[0,'En el cultivo, en el suelo','In the field, in the ground','No cultivo, no solo'],[.04,'Se saca y se cortan raíces','Dug out, roots are cut','É tirada do solo e cortam-se raízes'],[.42,'Se envuelve el pan de tierra','The root ball is wrapped','Envolve-se o torrão'],[.54,'Se envía','On its way','É enviada'],[.905,'Se retira el film','The film comes off','Retira-se o filme'],[.955,'Se coloca en el pozo','Set into the hole','É colocada na cova'],[1.03,'Repone las raíces que perdió','Replacing the roots it lost','Repõe as raízes que perdeu'],[2.45,'Recién empieza a crecer','Only now starting to grow','Só agora começa a crescer']]];
+ const ET=[0,.1,1,2.2];   // dónde empieza cada etapa de los botones
+ let T=red?3:0,auto=!red,visto=false,raf=0,ult=0,esp=0,et=-1,up=0,tx=['',''],pid=false;
+ const pon_=(el,t)=>{if(el&&el.textContent!==t)el.textContent=t};
+ const marca=()=>{esc.forEach((e,k)=>{let q=PA[k][0];for(const p of PA[k])if(T>=p[0])q=p;pon_(paso_[k],L(q[1],q[2],q[3]))});
+   if(mes){const m=cl(Math.ceil((T-1)*6),0,12);mes.classList.toggle('on',T>1.02);if(m)pon_(mes,L('Mes ','Month ','Mês ')+m)}
+   let n=0;ET.forEach((v,i)=>{if(T>=v-.001)n=i});if(n===et)return;et=n;bs.forEach((b,i)=>{b.classList.toggle('on',i===n);b.setAttribute('aria-pressed',i===n)});
    filas.forEach(o=>[...o.children].forEach((li,i)=>li.classList.toggle('on',i===n)))};
- const pinta=()=>{esc.forEach(e=>{if(e.w)dib(e,T)});marca()};
- const anda=()=>visto&&!document.hidden&&!sim.closest('main').hidden&&(auto||dest!=null);
+ const pinta=()=>{if(LUZ)esc.forEach(e=>{if(e.w)dib(e,T)});marca()};
+ const anda=()=>LUZ&&visto&&!document.hidden&&!sim.closest('main').hidden&&auto;
  const sig=()=>{if(!raf&&anda()){ult=0;raf=requestAnimationFrame(paso)}};
- const paso=t=>{raf=0;const dt=ult?Math.min(.08,(t-ult)/1000):0;ult=t;
-   if(dest!=null){const d=dest-T;if(Math.abs(d)<.012){T=dest;dest=null}else T+=Math.sign(d)*Math.min(Math.abs(d),dt*vel)}
-   else if(t>=esp){if(T>=3)T=0;const a=T;T=Math.min(3,T+dt*(T<1?.17:.27));if(T>=3)esp=t+3000;else if((T|0)>(a|0)){T=T|0;esp=t+1300}}
+ const paso=t=>{raf=0;if(!anda())return pinta();const dt=ult?Math.min(.08,(t-ult)/1000):0;ult=t;
+   if(t>=esp){const a=T;if(T>=3){T=0;esp=t+700}else T=Math.min(3,T+dt*(T<1?.085:.14));if(T>=3)esp=t+4000;else if(a<1&&T>=1)esp=t+500}
    const sigue=anda();if(t-up>30||!sigue){up=t;pinta()}if(sigue)raf=requestAnimationFrame(paso)};
  const est=()=>{pp.classList.toggle('p',!auto);pp.setAttribute('aria-label',auto?'Pausar la secuencia':'Reproducir la secuencia')};
- bs.forEach((b,i)=>b.onclick=()=>{auto=false;est();dest=i;vel=i===1&&T<1?.3:Math.max(.6,Math.abs(i-T)*.7);sig()});
- pp.onclick=()=>{auto=!auto;est();dest=null;esp=0;sig()};
+ bs.forEach((b,i)=>b.onclick=()=>{T=auto||!red?ET[i]:[0,.55,2,3][i];esp=0;if(!red){auto=true;est()}pinta();sig()});
+ pp.onclick=()=>{auto=!auto;est();esp=0;sig()};
+ const cargar=()=>{if(pid)return;pid=true;Promise.all(['piezas','tierra','cielo','hileras','cultivo','parque'].map(n=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{F[n]=i;ok()};i.onerror=no;i.src=IMG('img/animacion-'+n+'.webp')}))).then(()=>{luces();esc.forEach(medir);sim.classList.add('ya');pinta();sig()}).catch(()=>{pid=false})};
  new ResizeObserver(()=>{esc.forEach(medir);pinta()}).observe(sim);
+ new IntersectionObserver(e=>{if(e[0].isIntersecting)cargar()},{rootMargin:'900px 0px'}).observe(sim);
  new IntersectionObserver(e=>{visto=e[0].isIntersecting;sig()},{threshold:.2}).observe(sim);
- addEventListener('vdl-ruta',sig);document.addEventListener('visibilitychange',sig);est()}}
+ addEventListener('vdl-ruta',sig);document.addEventListener('visibilitychange',sig);est();
+}}
 
 /* ---- Empresa: time lapse aéreo. Las demás fotos se cargan al acercarse; avanza sola mientras se ve
    y se frena al elegir una fecha, al salir de pantalla o con movimiento reducido ---- */

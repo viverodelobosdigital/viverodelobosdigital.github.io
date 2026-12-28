@@ -1095,7 +1095,7 @@ $$('.yt').forEach(y=>{const a=$('.yt-play',y),c=navigator.connection||{},O='http
    const ch=GY*1.02,cw=Math.round(ch*1.4);for(let px=-Math.round((cx*.05*u+ca*cw*1.6+T*40*e.d)%cw);px<W0;px+=cw)x.drawImage(F.cielo,px,0,cw,ch);
    /* fondos: hileras del vivero, cultivo o parque */
    const tira=(f,alto,a,par)=>{if(a<=0)return;const hh=alto*u*(.5+.5*z),ww=Math.round(hh*f.width/f.height);x.globalAlpha=a;let px=W0/2-ww*.42-cx*par*u*z;px=Math.round(px%ww);if(px>0)px-=ww;for(;px<W0;px+=ww)x.drawImage(f,px,GY-hh+u,ww,hh);x.globalAlpha=1};
-   const lle=rg(T,.71,.77);tira(ter?F.cultivo:F.hileras,ter?300:345,1-lle,.45);tira(F.parque,250,lle,.45);
+   const lle=rg(T,.71,.77);tira(ter?F.cultivo:F.hileras,ter?236:345,1-lle,.45);tira(F.parque,250,lle,.45);
    let g=x.createLinearGradient(0,0,0,GY);g.addColorStop(0,'rgba(244,240,229,.1)');g.addColorStop(1,'rgba(244,240,229,.34)');x.fillStyle=g;x.fillRect(0,0,W0,GY);
    x.setTransform(u*z,0,0,u*z,W0/2-cx*u*z,GY);
    const X0=cx-hw,X1=cx+hw,cambio=(XA+XB)/2;

@@ -20,7 +20,7 @@ D: {
 "Principal": "Principal",
 "Vivero de Lobos, inicio": "Vivero de Lobos, início",
 "Abrir mi lista de presupuesto": "Abrir minha lista de orçamento",
-"Abrir menú": "Abrir menu",
+"Abrir menú": "Abrir menu", "Categorías": "Categorias",
 "Cerrar": "Fechar",
 "Cambiar idioma": "Mudar idioma",
 "Vivero productor · Lobos, Buenos Aires": "Viveiro produtor · Lobos, Buenos Aires",

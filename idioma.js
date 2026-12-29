@@ -10,7 +10,7 @@ D: {
 "Vivero productor desde 1947.": "Growers since 1947.", "Sitio": "Site", "Redes": "Social",
 "Minoristas": "Retail", "Proyectos": "Projects", "Organismos": "Public sector",
 "Principal": "Main", "Vivero de Lobos, inicio": "Vivero de Lobos, home", "Abrir mi lista de presupuesto": "Open my quote list",
-"Abrir menú": "Open menu", "Cerrar": "Close", "Cambiar idioma": "Change language",
+"Abrir menú": "Open menu", "Categorías": "Categories", "Cerrar": "Close", "Cambiar idioma": "Change language",
 // inicio
 "Vivero productor · Lobos, Buenos Aires": "Grower nursery · Lobos, Buenos Aires", "Cultivamos paisajes": "Growing landscapes", "Cultivamos": "Growing", "paisajes": "landscapes", "desde": "since",
 "Árboles, palmeras, coníferas y arbustos de pequeño, mediano y gran porte. Somos": "Trees, palms, conifers and shrubs, small, medium and large. We are",

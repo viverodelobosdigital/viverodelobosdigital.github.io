@@ -135,7 +135,7 @@ function fromPath(){const s=location.pathname.split('/').filter(Boolean),e=LX(s[
     if(i>=0){h='catalogo';p.set('c',i)}else if(g){h='clientes';p.set('s',g)}else if(gu)h='guia/'+gu;else if(pg)h=pg+(s[1]?'/'+s[1]:'')}
   const q=p.toString();return h+(q?'?'+q:'')}
 const here=()=>window.VDL_RUTA||(PUB?fromPath():location.hash.slice(2)||'inicio'); /* VDL_RUTA: la fija armar-sitio.py al recorrer las rutas */
-function go(h,rep,quiet){if(PUB){history[rep?'replaceState':'pushState'](null,'',toPath(h));quiet||route()}else if(quiet)history.replaceState(null,'',h);else if(rep)location.replace(location.href.split('#')[0]+h);else location.hash=h}   /* dirección completa: si la llama el panel, «#/…» solo se leería contra la dirección del panel */
+function go(h,rep,quiet){if(PUB){history[rep?'replaceState':'pushState'](null,'',toPath(h));quiet||route()}else if(quiet)history.replaceState(null,'',h);else if(rep)location.replace(location.href.split('#')[0]+h);else if(location.hash===h)route();else location.hash=h}   /* dirección completa: si la llama el panel, «#/…» solo se leería contra la dirección del panel */
 const IMG=u=>PUB?'/'+u:u;
 /* fotos con versiones chicas (las arma armar-sitio.py en el sitio publicado): srcset para que el celular baje la que alcanza
    (lo mismo que con_srcset() en armar-sitio.py, así una foto que se vuelve a dibujar elige el mismo archivo y no se baja dos veces) */
@@ -566,8 +566,8 @@ const EST=['primavera','verano','otoño','invierno'],estHoy=()=>[1,1,2,2,2,3,3,3
 const enEst=(f,e)=>{const t=norm(f.es||''),ix=EST.map((x,i)=>[t.indexOf(norm(x)),i]).filter(a=>a[0]>=0).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
   if(ix.length===2&&/ a /.test(t)){for(let i=ix[0];;i=(i+1)%4){if(i===e)return true;if(i===ix[1])return false}}return ix.includes(e)};
 /* filtros del catálogo: clave, etiqueta (es, en), condición (ficha, especie), grupo y color de la muestra.
-   Dentro de «Características» tienen que cumplirse todos; en los otros grupos alcanza con uno (ej.: flor blanca o rosada) */
-const GRP=[['tam','Tamaño','Size'],['uso','Uso','Use'],['amb','Características','Features'],['col','Color','Colour']];
+   Dentro de «Características» y de «Zona» tienen que cumplirse todos; en los otros grupos alcanza con uno (ej.: flor blanca o rosada) */
+const GRP=[['tam','Tamaño','Size'],['col','Color','Colour'],['uso','Uso','Use'],['zon','Zona','Region','Região'],['amb','Características','Features']];
 const usa=(f,...u)=>(f.us||[]).some(x=>u.includes(x)),flor=c=>f=>(f.cf||[]).includes(c),otono=re=>f=>!!f.co&&!/poco/i.test(f.co)&&re.test(f.co);
 const FILT=[['p15','Planta chica (hasta 15 L)','Small plant (up to 15 L)',(f,s)=>!!s.tz&&s.tz[0]>0&&s.tz[0]<=15,'tam'],
  ['sej','Semiejemplar','Semi-specimen',(f,s)=>!!(s.gm&1),'tam'],['eje','Ejemplar','Specimen',(f,s)=>!!(s.gm&2),'tam'],['sup','Súper ejemplar','Extra-large specimen',(f,s)=>!!(s.gm&4),'tam'],
@@ -579,38 +579,51 @@ const FILT=[['p15','Planta chica (hasta 15 L)','Small plant (up to 15 L)',(f,s)=
  ['hel','Resiste heladas','Frost hardy',f=>f.he==='Alta','amb'],['ver','Apta para vereda','Street tree',f=>/^Apto/.test(f.ve||''),'amb'],
  ['per','Hoja perenne','Evergreen',f=>f.fo==='Perenne','amb'],['cad','Hoja caduca','Deciduous',f=>f.fo==='Caducifolio','amb'],
  ['esp','En esplendor ahora','At its best now',f=>enEst(f,estHoy()),'amb'],['rap','Crecimiento rápido','Fast growing',f=>/ápido/.test(f.cr||''),'amb'],['chi','Hasta 6 m de alto','Up to 6 m tall',f=>!!f.h&&f.h[1]<=6,'amb'],
- ['flo','Flor vistosa','Showy flowers',f=>/vistosa/i.test(f.fv||'')&&!/^poco/i.test(f.fv),'amb'],
+ ['flo','Flor vistosa','Showy flowers',f=>/vistosa/i.test(f.fv||'')&&!/^poco/i.test(f.fv),'amb'],['nat','Nativa de Argentina','Native to Argentina',f=>GUI.nat.ok({f}),'amb',,'Nativa da Argentina'],['fot','Con foto','With photo',(f,s)=>!!s.p,'amb'],
+ ...[['cos','Costa','Coast','Litoral'],['inu','Suelo inundable','Wet soil','Solo alagadiço'],['fri','Zona fría','Cold climate','Região fria'],['sec','Zona seca','Dry climate','Região seca']].map(x=>['z_'+x[0],x[1],x[2],(f,s)=>!!s.f&&GUI[x[0]].ok(s),'zon',,x[3]]),
  ['f_bla','Flor blanca','White flowers',flor('bla'),'col','#FFFFFF'],['f_ama','Flor amarilla','Yellow flowers',flor('ama'),'col','#E3B92F'],['f_nar','Flor naranja','Orange flowers',flor('nar'),'col','#E07B2E'],
  ['f_roj','Flor roja','Red flowers',flor('roj'),'col','#B8332A'],['f_ros','Flor rosada','Pink flowers',flor('ros'),'col','#E487AE'],['f_lil','Flor lila o azul','Lilac or blue flowers',flor('lil'),'col','#8D7BC6'],
  ['o_ama','Otoño amarillo','Yellow in autumn',otono(/amarill|dorad|ámbar/i),'col','#D49A1E'],['o_roj','Otoño rojo o naranja','Red or orange in autumn',otono(/roj|naranja|escarlat|púrpur|cobriz|bronce|multicolor/i),'col','#A8432A']];
-const pasa=(s,fs)=>GRP.every(([g])=>{const a=fs.filter(x=>x[4]===g);if(!a.length)return true;const t=x=>x[3](s.f||{},s);return g==='amb'?a.every(t):a.some(t)});
+const pasa=(s,fs)=>GRP.every(([g])=>{const a=fs.filter(x=>x[4]===g);if(!a.length)return true;const t=x=>x[3](s.f||{},s);return g==='amb'||g==='zon'?a.every(t):a.some(t)});
 /* orden del listado */
 const alto=s=>s.f&&s.f.h?s.f.h[1]:null,vel=s=>{const c=norm(s.f&&s.f.cr||'');return !c?9:/rapido/.test(c)?(/medio|lento/.test(c)?1:0):/medio/.test(c)?(/lento/.test(c)?3:2):/lento/.test(c)?4:9};
 const porAlto=d=>(a,b)=>{const x=alto(a),y=alto(b);return x==null?(y==null?0:1):y==null?-1:d*(x-y)};
-const ORD=[['rec','Recomendadas','Recommended',(a,b)=>!!b.p-!!a.p],['az','Nombre (A–Z)','Name (A–Z)',(a,b)=>a.sci.localeCompare(b.sci,'es')],
+/* recomendadas: primero las que tienen foto propia, después las que repiten la foto de otra (multitronco) y al final las que van con dibujo; en cada tramo se intercalan las categorías */
+function rangos(){const v=new Set(),g={};for(const s of SP){s.rt=!s.p?2:v.has(s.p.t)?1:0;if(s.p)v.add(s.p.t);(g[s.c+'-'+s.rt]=g[s.c+'-'+s.rt]||[]).push(s)}
+  for(const l of Object.values(g))l.forEach((s,i)=>s.rk=s.rt+(i+.5)/(l.length+1))}
+const ORD=[['rec','Recomendadas','Recommended',(a,b)=>a.rk-b.rk],['az','Nombre (A–Z)','Name (A–Z)',(a,b)=>a.sci.localeCompare(b.sci,'es')],
  ['ba','Más bajas primero','Smallest first',porAlto(1)],['al','Más altas primero','Tallest first',porAlto(-1)],['ra','Crecimiento más rápido','Fastest growing',(a,b)=>vel(a)-vel(b)]];
 const filtrar=(c,q,fs)=>SP.filter(s=>(c==='all'||(c==='p'?s.p:s.c==c))&&s.k.includes(q)&&pasa(s,fs));
-const chipHTML=(on)=>['<a class="chip'+(on==='all'?' on':'')+'" href="#/catalogo">Todas</a>','<a class="chip'+(on==='p'?' on':'')+'" href="#/catalogo?c=p" rel="nofollow">Con foto</a>'].concat(CATS.map((c,i)=>i>5?'':`<a class="chip${on==i?' on':''}" href="#/catalogo?c=${i}">${c}</a>`)).join(''); /* sin Trepadoras ni Bambúes: siguen en «Todas» y en el buscador */
+const catsHTML=on=>[['all','Todas','#/catalogo',SP.length],...CATS.map((c,i)=>[i,c,'#/catalogo?c='+i,SP.filter(s=>s.c===i).length]).filter(x=>x[3])].map(x=>`<a href="${x[2]}"${on==x[0]?' class="on" aria-current="page"':''}><span>${x[1]}</span><small>${x[3]}</small></a>`).join('');
 /* encabezado del catálogo: general o el de la categoría elegida (cada categoría es una página propia en el sitio publicado) */
 function catHead(){const e=lang==='en'?1:0,P=lang==='pt',x=CATX[st.c],k=st.c+lang;if(catHead.k===k)return;catHead.k=k;const n=SP.length;
   if(!x){$('#c-h').innerHTML=e?'Species <span class="it">catalogue</span>':P?'<span class="it">Catálogo de</span> espécies':'<span class="it">Catálogo de</span> especies';$('#c-p').textContent='Buscá por nombre científico o común, sumá especies a tu lista y pedí el presupuesto en un solo mensaje.';
     seo(...(P?['Catálogo de árvores, arbustos e plantas | Vivero de Lobos',n+' espécies de um viveiro produtor: árvores, coníferas, arbustos, frutíferas, palmeiras e herbáceas, cada uma com sua ficha técnica. Peça seu orçamento.']:e?['Plant catalogue: trees, shrubs and conifers | Vivero de Lobos',n+' species from a grower nursery: trees, conifers, shrubs, fruit trees, palms and perennials, each with its technical sheet. Ask for a quote.']:['Catálogo de árboles, arbustos y plantas | Vivero de Lobos',n+' especies de un vivero productor: árboles, coníferas, arbustos, frutales, palmeras y herbáceas, cada una con su ficha técnica. Pedí tu presupuesto.']));return}
   if(P){const y=CATXPT[st.c],q=y[2].replace('{n}',SP.filter(s=>s.c==st.c).length);$('#c-h').innerHTML=y[0]+' <span class="it">'+y[1]+'</span>';$('#c-p').textContent=q;seo(y[0]+' '+y[1]+BR,q.length>160?q.slice(0,q.lastIndexOf('.',q.length-2)+1):q);return}
   const c=e?CATEN[st.c]:CATS[st.c],p=x[2+e].replace('{n}',SP.filter(s=>s.c==st.c).length);$('#c-h').innerHTML=c+' <span class="it">'+x[e]+'</span>';$('#c-p').textContent=p;seo(c+' '+x[e]+BR,p.length>160?p.slice(0,p.lastIndexOf('.',p.length-2)+1):p)}
-function drawCat(){$('#cat-usos').innerHTML=usosCat();$('#cat-guias').innerHTML=guiasCat();const q=norm(st.q.trim()),fs=FILT.filter(x=>st.f.has(x[0]));const r=filtrar(st.c,q,fs).sort((ORD.find(o=>o[0]===st.o)||ORD[0])[3]);
-  catHead();$('#cats').innerHTML=chipHTML(st.c);
-  $('#fils').innerHTML=GRP.map(([g,es,en])=>`<div class="fgr"><span class="fgl">${L(es,en)}</span><div class="quick">${FILT.filter(x=>x[4]===g).map(x=>`<button type="button" class="chip${st.f.has(x[0])?' on':''}" data-f="${x[0]}" aria-pressed="${st.f.has(x[0])}">${x[5]?`<i class="dot" style="background:${x[5]}"></i>`:''}${L(x[1],x[2])}</button>`).join('')}</div></div>`).join('');
-  $('#ftog').textContent=L('Filtros','Filters')+(st.f.size?' · '+st.f.size:'');$('#ftog').classList.toggle('on',!!st.f.size);
-  $('#res').innerHTML=r.length+' '+L(r.length===1?'especie':'especies','species')+(st.f.size||q?` <button type="button" id="clr">${L('Borrar filtros','Clear filters')}</button>`:'');
+function drawCat(){$('#cat-guias').innerHTML=guiasCat();rangos();const q=norm(st.q.trim()),fs=FILT.filter(x=>st.f.has(x[0]));const r=filtrar(st.c,q,fs).sort((ORD.find(o=>o[0]===st.o)||ORD[0])[3]);
+  catHead();const cs=$('#cats');cs.innerHTML=catsHTML(st.c);const ca=$('.on',cs);if(ca&&cs.scrollWidth>cs.clientWidth)cs.scrollLeft=ca.offsetLeft-20;
+  /* los filtros que dejarían la lista vacía se ven apagados */
+  const et=x=>L(x[1],x[2],x[6]),da=x=>`data-f="${x[0]}" aria-pressed="${st.f.has(x[0])}"`,cl=x=>st.f.has(x[0])?'on':filtrar(st.c,q,fs.concat([x])).length?'':'nada',
+   col=(t,k)=>`<div class="fco"><span>${t}</span>${FILT.filter(x=>x[4]==='col'&&x[0][0]===k).map(x=>`<button type="button" class="${cl(x)}" ${da(x)} style="background:${x[5]}" title="${et(x)}" aria-label="${et(x)}"></button>`).join('')}</div>`,
+   fb=$('#fils'),fo=document.activeElement&&fb.contains(document.activeElement)&&document.activeElement.dataset.f;
+  fb.innerHTML=`<div class="fil-t"><span>${L('Filtros','Filters','Filtros')}</span><button type="button" data-x aria-label="${L('Cerrar','Close','Fechar')}">×</button></div>`+GRP.map(([g,es,en,pt])=>`<div class="fgr"><span class="fgl">${L(es,en,pt)}</span>${g==='col'?col(L('Flor','Flower','Flor'),'f')+col(L('Otoño','Autumn','Outono'),'o'):`<div class="quick">${FILT.filter(x=>x[4]===g).map(x=>`<button type="button" class="chip ${cl(x)}" ${da(x)}>${et(x)}</button>`).join('')}</div>`}</div>`).join('')+`<div class="fil-v"><button type="button" class="btn b-ink" data-x>${L('Ver','Show','Ver')} ${r.length} ${L(r.length===1?'especie':'especies','species')}</button></div>`;
+  if(fo){const x=$(`[data-f="${fo}"]`,fb);x&&x.focus({preventScroll:true})}
+  $('#ftog').textContent=L('Filtros','Filters','Filtros')+(st.f.size?' · '+st.f.size:'');$('#ftog').classList.toggle('on',!!st.f.size);
+  $('#res').textContent=r.length+' '+L(r.length===1?'especie':'especies','species');
+  $('#act').innerHTML=fs.map(x=>`<button type="button" data-f="${x[0]}" aria-label="${L('Quitar','Remove','Tirar')} ${et(x)}">${et(x)}</button>`).join('')+(fs.length||q?`<button type="button" id="clr">${L('Borrar filtros','Clear filters','Limpar filtros')}</button>`:'');
   const o=$('#ord');if(o.dataset.l!==lang){o.innerHTML=ORD.map(x=>`<option value="${x[0]}">${L(x[1],x[2])}</option>`).join('');o.dataset.l=lang;$('#ord-l').textContent=L('Ordenar','Sort by')}o.value=st.o;
   /* en el sitio publicado se escriben todas las tarjetas (para que Google vea todos los enlaces) y las que pasan de la tanda quedan ocultas */
-  icSprite();$('#grid').innerHTML=r.slice(0,LIM>48?LIM:st.vis).map((s,i)=>`<article class="sp"${i>=st.vis?' hidden':''}>${s.p?`<img class="pic" loading="lazy" width="480" height="640" src="${s.p.t}"${SS(s.p.t)} alt="${esc(s.com||(s.f&&s.f.nc)||s.sci)}">`:""}<span class="cat">${CATS[s.c]}</span><a class="sci" href="#/especie/${s.sl}">${esc(s.sci)}</a><span class="com">${esc(s.com||(s.f&&s.f.nc)||"")}</span>${cardIcs(s.f)}<button class="add" data-i="${s.i}"></button></article>`).join('');
-  $$('#grid .add').forEach(mark);$('#count').textContent=r.length+' de '+SP.length;$('#empty').hidden=!!r.length;$('#more').parentElement.hidden=r.length<=st.vis;dibAsis()}
+  icSprite();$('#grid').innerHTML=r.slice(0,LIM>48?LIM:st.vis).map((s,i)=>`<article class="sp"${i>=st.vis?' hidden':''}><div class="sp-f">${s.p?`<img loading="lazy" width="480" height="640" src="${s.p.t}"${SS(s.p.t)} alt="${esc(s.com||(s.f&&s.f.nc)||s.sci)}">`:i<st.vis?s.dib=s.dib||plantaSVG(s,200,240,0):''}</div><a class="sci" href="#/especie/${s.sl}">${esc(s.sci)}</a><span class="com">${esc(s.com||(s.f&&s.f.nc)||"")}</span>${cardIcs(s.f)}<button class="add" data-i="${s.i}"></button></article>`).join('');
+  $$('#grid .add').forEach(mark);$('#count').textContent=r.length+' de '+SP.length;$('#empty').hidden=!!r.length;$('#empty').textContent=fs.length?L('Ninguna especie cumple todo lo que elegiste. Probá sacar algún filtro.','No species match everything you chose. Try removing a filter.','Nenhuma espécie atende a tudo o que você escolheu. Tente tirar algum filtro.'):L('No encontramos esa especie. Escribinos y te confirmamos si la producimos.','We could not find that species. Write to us and we will confirm whether we grow it.');$('#more').parentElement.hidden=r.length<=st.vis;dibAsis()}
 $('#q').oninput=e=>{st.q=e.target.value;st.vis=48;drawCat()};$('#q').form.onsubmit=e=>e.preventDefault();
 $('#more').onclick=()=>{st.vis+=48;drawCat()};
-$('#ftog').onclick=e=>{const o=$('#fils').hidden;$('#fils').hidden=!o;e.currentTarget.setAttribute('aria-expanded',o)};
-$('#fils').onclick=e=>{const b=e.target.closest('[data-f]');if(b){st.f.has(b.dataset.f)?st.f.delete(b.dataset.f):st.f.add(b.dataset.f);st.vis=48;asis.fin=null;drawCat()}};
-$('#res').onclick=e=>{if(e.target.id==='clr'){st.f.clear();st.q='';$('#q').value='';st.vis=48;asis.fin=null;drawCat()}};
+/* en el celular los filtros son una hoja que tapa la página; en la computadora están siempre a la vista */
+const hojaFil=o=>{const f=$('#fils');if(f.hidden===!o)return;f.hidden=!o;$('#ftog').setAttribute('aria-expanded',o);if(o){f.scrollTop=0;$('[data-x]',f).focus()}else{$('#ftog').focus({preventScroll:true})}};
+$('#ftog').onclick=()=>hojaFil(true);addEventListener('keydown',e=>{if(e.key==='Escape')hojaFil(false)});addEventListener('vdl-ruta',()=>hojaFil(false));
+$('#fils').onclick=$('#act').onclick=e=>{if(e.target.closest('[data-x]')){hojaFil(false);const y=$('.ct-r').getBoundingClientRect().top;if(y<0)scrollBy(0,y-150);return}
+  if(e.target.id==='clr'){st.f.clear();st.q='';$('#q').value='';st.vis=48;asis.fin=null;drawCat();return}
+  const b=e.target.closest('[data-f]');if(b){st.f.has(b.dataset.f)?st.f.delete(b.dataset.f):st.f.add(b.dataset.f);st.vis=48;asis.fin=null;drawCat()}};
 $('#ord').onchange=e=>{st.o=e.target.value;st.vis=48;drawCat()};
 /* asistente «¿Qué me conviene?»: cuatro preguntas que se traducen en categoría + filtros del catálogo */
 const ASIS=[[['¿Qué querés plantar?','What do you want to plant?'],[['Un árbol','A tree',{c:'0'}],['Una conífera','A conifer',{c:'1'}],['Un arbusto','A shrub',{c:'2'}],['Una palmera','A palm',{c:'5'}],['Todavía no sé','Not sure yet',{c:'all'}]]],
@@ -714,11 +727,11 @@ function cmpLinks(s){const k=Object.keys(GUI).filter(x=>GUI[x].cmp&&GUI[x].cmp.i
   return k.length?`<p class="fx-cmpl">${L('Comparar con otras especies','Compare with other species','Comparar com outras espécies')}: ${k.map(x=>`<a href="#/guia/${x}">${gx(x,'t').replace(/<[^>]+>/g,'')}</a>`).join(' · ')}</p>`:''}
 /* renglón de guías del catálogo */
 function guiasCat(){const e=lang==='en'?1:0,a=f=>Object.keys(GUI).filter(f).map(x=>`<a href="#/guia/${x}">${gx(x,'t').replace(/<[^>]+>/g,'')}</a>`).join('');
-  return `<p class="cat-guias"><span>${L('Comparaciones:','Comparisons:','Comparações:')}</span>${a(x=>GUI[x].cmp)}</p><p class="cat-guias"><a href="#/comprar">${L('Cómo comprar','How to buy')}</a></p>`}
+  return `<h2>${L('Guías <span class="it">para elegir</span>','Guides <span class="it">to help you choose</span>','Guias <span class="it">para escolher</span>')}<a href="#/comprar">${L('Cómo comprar','How to buy')}</a></h2>`+usosCat()+`<div><h3>${L('Comparaciones','Comparisons','Comparações')}</h3>${a(x=>GUI[x].cmp)}</div>`}
 /* guías arriba del catálogo (10/12/2026): para llegar rápido a las especies según para qué se necesitan; nombre corto en el chip y el título entero al pasar el mouse */
 const USOS=[[['Por uso','By use','Por uso'],[['som','Sombra','Shade','Sombra'],['ver','Vereda','Street trees','Calçada'],['chi','Jardines chicos','Small gardens','Jardins pequenos'],['cer','Cercos y cortinas','Hedges and windbreaks','Cercas e quebra-ventos'],['rap','Crecimiento rápido','Fast-growing','Crescimento rápido'],['nat','Nativas','Native','Nativas']]],
  [['Por zona','By region','Por região'],[['cos','Costa','Coast','Litoral'],['inu','Suelos inundables','Wet soils','Solos alagadiços'],['fri','Zonas frías','Cold climates','Regiões frias'],['sec','Zonas secas','Dry climates','Regiões secas']]]];
-function usosCat(){return USOS.map(([t,g])=>`<div><b>${L(...t)}</b>${g.filter(x=>GUI[x[0]]).map(x=>`<a class="chip" href="#/guia/${x[0]}" title="${gx(x[0],'t').replace(/<[^>]+>/g,'')}">${L(x[1],x[2],x[3])}</a>`).join('')}</div>`).join('')}
+function usosCat(){return USOS.map(([t,g])=>`<div><h3>${L(...t)}</h3>${g.filter(x=>GUI[x[0]]).map(x=>`<a href="#/guia/${x[0]}" title="${gx(x[0],'t').replace(/<[^>]+>/g,'')}">${L(x[1],x[2],x[3])}</a>`).join('')}</div>`).join('')}
 function drawGuia(k){const g=GUI[k],e=lang==='en'?1:0,r=g.cmp?g.cmp.map(n=>SP.find(s=>s.n===n)).filter(s=>s&&s.f):SP.filter(s=>s.f&&g.ok(s)),gs=[],a=x=>`<a href="#/especie/${x.sl}"><i>${esc(x.sci)}</i><span>${esc(x.com||(x.f&&x.f.nc)||'')}</span></a>`;
   if(!g.cmp)r.forEach(s=>{const i=g.gr(s);(gs[i]=gs[i]||[]).push(s)});
   $('#g-h').innerHTML=gx(k,'t');$('#g-p').textContent=gx(k,'p');

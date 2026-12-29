@@ -35,7 +35,7 @@ button{cursor:pointer;border:0;background:none}
 [hidden]{display:none!important}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
 h1,h2,h3,.cli-n{font-family:var(--display);font-weight:700;letter-spacing:-.012em;word-spacing:-.12em;line-height:.98}
-h1,h2,h3,.cli-n,.menu a,.card .big,.year,.word,.info b{font-stretch:84%}
+h1,h2,h3,.cli-n,.menu a,.card .big,.year,.word{font-stretch:84%}
 .it{font-family:var(--display);font-style:normal;font-weight:300;letter-spacing:-.005em}
 .nb{white-space:nowrap} /* la parte en negrita de un título no se parte en dos renglones */
 .kicker{font-size:13px;font-weight:600;letter-spacing:.04em;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
@@ -508,16 +508,27 @@ form.card{gap:0;min-height:0;padding:34px}
 .fld input,.fld textarea{width:100%;background:var(--bg);border:1px solid transparent;border-radius:var(--r-s);padding:30px 18px 12px;outline:none;font-size:16px;transition:border .2s}
 .fld textarea{min-height:120px;resize:vertical}
 .fld input:focus,.fld textarea:focus{border-color:var(--ink)}
-.info{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.info div{background:var(--surface);border-radius:20px;padding:22px}
-.info small{color:var(--muted);display:block;margin-bottom:6px;font-weight:500}
-.info b{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-.005em;line-height:1.2}
-.llegar{margin-top:70px}.llegar h2{font-size:clamp(30px,3.4vw,50px);margin-bottom:22px}
-.ll{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.ll div{background:var(--surface);border-radius:20px;padding:22px}
-.ll small{color:var(--muted);display:block;margin-bottom:6px;font-weight:500}.ll p{font-size:16.5px;line-height:1.45}
-@media (max-width:1040px){.ll{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.ll{grid-template-columns:minmax(0,1fr)}.llegar{margin-top:50px}}
+/* Contacto: un solo bloque partido en dos (formulario y datos directos) y «Cómo llegar» con la foto aérea y la marca del estacionamiento */
+.co{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);margin-top:clamp(30px,4vw,56px);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.co form.card{border-radius:0;padding:clamp(22px,3.2vw,48px)}.co .seg{margin:0 0 18px}.co form .btn{height:58px}
+#form-list{font-size:14px;color:var(--muted);margin-bottom:14px}#form-list:empty{display:none}.co-n{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+.co-d{margin:0;background:var(--deep);color:var(--on-deep);padding:clamp(12px,2.2vw,32px) clamp(22px,3.2vw,48px);display:flex;flex-direction:column}
+.co-d>div{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,1.8vw,26px) 0;border-top:1px solid rgba(245,239,228,.2)}.co-d>div:first-child{border-top:0}
+.co-d dt{font-size:14px;color:#C3BCA6;margin-bottom:6px}
+.co-d dd{margin:0;font-family:var(--display);font-stretch:84%;font-size:clamp(20px,1.75vw,25px);line-height:1.3}
+.co-d dd a:not(.btn){text-decoration:underline;text-decoration-color:rgba(234,184,137,0);text-underline-offset:6px;transition:text-decoration-color .25s}.co-d dd a:not(.btn):hover{text-decoration-color:var(--lime)}
+.co-t{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px}.co-d .co-t>a:first-child{font-size:clamp(25px,2.4vw,35px);font-weight:700;line-height:1.1;white-space:nowrap}.co-t .btn{font-family:var(--sans,inherit)}
+.co-r{display:flex;flex-wrap:wrap;gap:4px 24px}
+.llegar{margin-top:clamp(80px,10vw,150px)}
+.ll-h{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 40px}.ll-h h2{font-size:clamp(32px,3.6vw,52px);line-height:1.05}.ll-h p{margin-left:auto;font-size:18px;color:var(--muted);align-self:center}
+.ll-f{position:relative;margin:clamp(24px,2.6vw,38px) 0 0;aspect-ratio:12/5;border-radius:var(--r);overflow:hidden;background:#27452F}.ll-f img{width:100%;height:100%;object-fit:cover}
+.ll-p{position:absolute;left:9.6%;bottom:14.5%;translate:-19px 0;background:var(--lime);color:#2B2118;font-weight:600;font-size:15px;line-height:1;padding:12px 18px;border-radius:99px;box-shadow:0 6px 22px rgba(27,22,17,.3)}
+.ll-p::before{content:"";position:absolute;left:19px;top:100%;width:2px;height:26px;margin-left:-1px;background:var(--lime)}.ll-p::after{content:"";position:absolute;left:19px;top:calc(100% + 20px);width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px rgba(234,184,137,.4)}
+.ll{display:grid;grid-template-columns:4fr 3fr 5fr;gap:28px clamp(24px,3.6vw,60px);margin-top:clamp(24px,2.6vw,38px)}
+.ll h3{font-size:23px;letter-spacing:-.008em;margin-bottom:8px}.ll p{font-size:16.5px;line-height:1.5;color:var(--muted);max-width:52ch}
+@media (max-width:1040px){.co{grid-template-columns:minmax(0,1fr)}.ll-h p{margin-left:0;width:100%;order:1}.ll-h .btn{margin-left:auto}}
+@media (max-width:760px){.co form.card{padding:18px 16px 22px}.co-d{padding:8px 20px 12px}.co-d dd{font-size:21px}.llegar{margin-top:72px}
+ .ll-h .btn{order:2;width:100%;margin:0}.ll-f{aspect-ratio:1}.ll-f img{object-position:0 50%}.ll-p{left:22%}.ll{grid-template-columns:minmax(0,1fr);gap:22px}}
 
 /* ---------- footer ---------- */
 footer{background:#1F3F27;color:#F5EFE4;border-radius:calc(var(--r) + 12px) calc(var(--r) + 12px) 0 0;margin:60px 10px 0;padding:70px 0 0;overflow:hidden}
@@ -577,7 +588,7 @@ main.enter{animation:vn .5s var(--ease) both}
   .tools{top:70px;gap:8px}.tools .find{flex:1 1 0;min-width:0}
   .tools .quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:100%;flex-basis:100%;margin-inline:-14px;padding-inline:14px;width:calc(100% + 28px);flex:none}
   .tools .quick::-webkit-scrollbar{display:none}.tools .quick .chip{flex:none;white-space:nowrap}
-  .fl,.info{grid-template-columns:1fr}
+  .fl{grid-template-columns:1fr}
   .prose{padding:26px}.photo{min-height:280px}
   dialog{width:100vw;border-radius:var(--r) var(--r) 0 0;height:92dvh;margin:auto 0 0}
   @keyframes sheet{from{translate:0 100%}to{translate:0 0}}
@@ -1020,34 +1031,31 @@ form.card .fld textarea{flex:1}
 <!-- ============ CONTACTO ============ -->
 <main data-page="contacto" hidden>
   <div class="wrap">
-    <header class="ph"><h1 data-ed="contacto.t1"><span class="it">Conversemos sobre</span> <span class="nb">tu proyecto</span></h1><p data-ed="contacto.t2">Te asesoramos sobre las especies más convenientes según tu zona, suelo, presupuesto y estética.</p></header>
-    <div class="two">
+    <header class="ph em-h"><h1 data-ed="contacto.t1"><span class="it">Conversemos sobre</span> <span class="nb">tu proyecto</span></h1><p data-ed="contacto.t2">Te asesoramos sobre las especies más convenientes según tu zona, suelo, presupuesto y estética.</p></header>
+    <div class="co">
       <form class="card" id="form">
         <div class="seg" id="form-tabs"><button data-ed="contacto.t3" type="button" data-k="min">Minorista</button><button data-ed="contacto.t4" type="button" data-k="pro">Proyecto</button><button data-ed="contacto.t5" type="button" data-k="ofi">Organismo</button><button data-ed="contacto.t6" type="button" data-k="exp">Comex</button></div>
         <div class="fl"><label class="fld"><span data-ed="contacto.t7">Nombre</span><input name="nombre" required maxlength="80" autocomplete="name"></label><label class="fld"><span id="f-extra">Localidad</span><input name="extra" maxlength="80"></label></div>
         <label class="fld"><span id="f-msg">¿Qué especies o qué espacio tenés en mente?</span><textarea name="msg" required maxlength="1500"></textarea></label>
-        <p id="form-list" style="font-size:14px;color:var(--muted);margin-bottom:14px"></p>
+        <p id="form-list"></p>
         <button data-ed="contacto.t8" class="btn b-ink">Enviar por WhatsApp <span class="ar"></span></button>
-        <p data-ed="contacto.t9" style="font-size:13px;color:var(--muted);margin-top:12px;text-align:center">Se abre WhatsApp con tu consulta ya escrita.</p>
+        <p data-ed="contacto.t9" class="co-n">Se abre WhatsApp con tu consulta ya escrita.</p>
       </form>
-      <div style="display:grid;gap:10px;align-content:start">
-        <div class="info">
-          <div><small data-ed="contacto.t10">Dirección</small><b data-ed-no="contacto.t11"><span data-dato="dir">Ruta 205 y Turdó</span><br><span data-dato="loc">Lobos, Bs. As.</span></b></div>
-          <div><small data-ed="contacto.t12">Horarios</small><b data-ed-no="contacto.t13"><span data-dato="hor1">Lun a Vie 9 a 17</span><br><span data-dato="hor2">Sábados 9 a 13</span></b></div>
-          <div><small data-ed="contacto.t14">Teléfono y WhatsApp</small><b data-ed-no="contacto.t15" data-dato="tel">+54 9 2227 52-0020</b></div>
-          <div><small data-ed="contacto.t16">Email</small><b data-ed-no="contacto.t17" data-dato="mail" style="font-size:17px">info@viverodelobos.com</b></div>
-        </div>
-        <a class="card c-photo" style="min-height:260px" target="_blank" rel="noopener" data-va="mapa" href="https://www.google.com/maps/place/Vivero+de+Lobos/@-35.1747072,-59.061706,15z"><img data-ed="contacto.f1" loading="lazy" src="img/vivero-de-lobos-vista-aerea-frente.webp" alt="El vivero desde el aire"><div class="foot"><h3 data-ed="contacto.t18">Visitanos</h3><span data-ed="contacto.t19" class="btn b-lime">Abrir en Google Maps</span></div></a>
-      </div>
+      <dl class="co-d">
+        <div><dt data-ed="contacto.t14">Teléfono y WhatsApp</dt><dd class="co-t"><a data-ed-no="contacto.t15" data-va="tel" href="tel:+5492227520020"><span data-dato="tel">+54 9 2227 52-0020</span></a><a data-ed="contacto.t29" class="btn b-lime b-sm" data-va="wa_ventas" target="_blank" rel="noopener" href="https://wa.me/5492227520020">WhatsApp</a></dd></div>
+        <div><dt data-ed="contacto.t16">Email</dt><dd><a data-ed-no="contacto.t17" data-va="mail" href="mailto:info@viverodelobos.com"><span data-dato="mail">info@viverodelobos.com</span></a></dd></div>
+        <div><dt data-ed="contacto.t12">Horarios</dt><dd data-ed-no="contacto.t13"><span data-dato="hor1">Lun a Vie 9 a 17</span><br><span data-dato="hor2">Sábados 9 a 13</span></dd></div>
+        <div><dt data-ed="contacto.t30">Redes</dt><dd class="co-r" data-ed-no="contacto.t31"><a data-va="instagram" target="_blank" rel="noopener" href="https://www.instagram.com/viverolobos/">Instagram</a><a data-va="facebook" target="_blank" rel="noopener" href="https://www.facebook.com/viverolobos">Facebook</a><a data-va="linkedin" target="_blank" rel="noopener" href="https://www.linkedin.com/company/vivero-de-lobos/">LinkedIn</a></dd></div>
+      </dl>
     </div>
-    <!-- cómo llegar: datos confirmados por el vivero el 04/12/2026 -->
+    <!-- cómo llegar: datos confirmados por el vivero el 04/12/2026. La marca de la foto señala el playón de la entrada -->
     <section class="llegar" aria-labelledby="ll-h">
-      <h2 id="ll-h" data-ed="contacto.t20"><span class="it">Cómo</span> llegar</h2>
+      <div class="ll-h"><h2 id="ll-h" data-ed="contacto.t20"><span class="it">Cómo</span> llegar</h2><p data-ed-no="contacto.t22"><span data-dato="dir">Ruta 205 y Turdó</span> (km 97,5), <span data-dato="loc">Lobos, Bs. As.</span></p><a data-ed="contacto.t19" class="btn b-ink" target="_blank" rel="noopener" data-va="mapa" href="https://www.google.com/maps/place/Vivero+de+Lobos/@-35.1747072,-59.061706,15z">Abrir en Google Maps</a></div>
+      <figure class="ll-f"><img data-ed="contacto.f1" loading="lazy" width="1920" height="800" src="img/vivero-de-lobos-vista-aerea-frente.webp" alt="El vivero desde el aire"><span class="ll-p" data-ed="contacto.t32">Estacionamiento</span></figure>
       <div class="ll">
-        <div><small data-ed="contacto.t21">Dirección</small><p data-ed-no="contacto.t22"><span data-dato="dir">Ruta 205 y Turdó</span> (km 97,5), <span data-dato="loc">Lobos, Bs. As.</span></p></div>
-        <div><small data-ed="contacto.t23">Entrada</small><p data-ed="contacto.t24">Sobre la mano derecha si venís desde Cañuelas, con un cartel que dice «Entrada».</p></div>
-        <div><small data-ed="contacto.t25">Estacionamiento</small><p data-ed="contacto.t26">En el playón de la entrada.</p></div>
-        <div><small data-ed="contacto.t27">Al llegar</small><p data-ed="contacto.t28">Pasá por la oficina y te asesoramos, o recorré el vivero por tu cuenta. La visita es libre y gratuita, sin turno. Escuelas, estudios y grupos: coordinemos la visita antes.</p></div>
+        <div><h3 data-ed="contacto.t23">Entrada</h3><p data-ed="contacto.t24">Sobre la mano derecha si venís desde Cañuelas, con un cartel que dice «Entrada».</p></div>
+        <div><h3 data-ed="contacto.t25">Estacionamiento</h3><p data-ed="contacto.t26">En el playón de la entrada.</p></div>
+        <div><h3 data-ed="contacto.t27">Al llegar</h3><p data-ed="contacto.t28">Pasá por la oficina y te asesoramos, o recorré el vivero por tu cuenta. La visita es libre y gratuita, sin turno. Escuelas, estudios y grupos: coordinemos la visita antes.</p></div>
       </div>
     </section>
   </div>
@@ -1227,7 +1235,7 @@ aplicarContenido('es');
    lo que se cambie desde el panel llega en CONTENIDO.datos. En la página: data-dato="clave" muestra el dato y data-va="clave" lo usa de enlace. */
 const DT0={"wa_ventas":"5492227520020","wa_comex":"5492227533094","tel":"+54 9 2227 52-0020","mail":"info@viverodelobos.com","dir":"Ruta 205 y Turdó","loc":"Lobos, Bs. As.","hor1":"Lun a Vie 9 a 17","hor2":"Sábados 9 a 13","abre_sem":"09:00","cierra_sem":"17:00","abre_sab":"09:00","cierra_sab":"13:00","mapa":"https://www.google.com/maps/place/Vivero+de+Lobos/@-35.1747072,-59.061706,15z","instagram":"https://www.instagram.com/viverolobos/","facebook":"https://www.facebook.com/viverolobos","linkedin":"https://www.linkedin.com/company/vivero-de-lobos/","ig_historias":"https://www.instagram.com/stories/highlights/17887100895538934/"};
 const dato=k=>CT.datos&&CT.datos[k]!=null?CT.datos[k]:DT0[k];
-function aplicarDatos(l){const d=CT.datos||{};for(const k in d){if(!(k in DT0))continue;const v=l==='en'&&d[k+'_en']?d[k+'_en']:d[k],h=k.slice(0,3)==='wa_'?'https://wa.me/'+v:v;
+function aplicarDatos(l){const d=CT.datos||{};for(const k in d){if(!(k in DT0))continue;const v=l==='en'&&d[k+'_en']?d[k+'_en']:d[k],h=k.slice(0,3)==='wa_'?'https://wa.me/'+v:k==='tel'?'tel:'+v.replace(/[^+\d]/g,''):k==='mail'?'mailto:'+v:v;
   $$('[data-dato="'+k+'"]').forEach(e=>{if(e.textContent!==v)e.textContent=v});
   $$('a[data-va="'+k+'"]').forEach(e=>{if(e.getAttribute('href')!==h)e.setAttribute('href',h)})}}
 const wa=(k,t)=>'https://wa.me/'+dato(k==='exp'?'wa_comex':'wa_ventas')+'?text='+encodeURIComponent(t);

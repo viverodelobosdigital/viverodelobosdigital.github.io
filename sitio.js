@@ -17,7 +17,7 @@ aplicarContenido('es');
    lo que se cambie desde el panel llega en CONTENIDO.datos. En la página: data-dato="clave" muestra el dato y data-va="clave" lo usa de enlace. */
 const DT0={"wa_ventas":"5492227520020","wa_comex":"5492227533094","tel":"+54 9 2227 52-0020","mail":"info@viverodelobos.com","dir":"Ruta 205 y Turdó","loc":"Lobos, Bs. As.","hor1":"Lun a Vie 9 a 17","hor2":"Sábados 9 a 13","abre_sem":"09:00","cierra_sem":"17:00","abre_sab":"09:00","cierra_sab":"13:00","mapa":"https://www.google.com/maps/place/Vivero+de+Lobos/@-35.1747072,-59.061706,15z","instagram":"https://www.instagram.com/viverolobos/","facebook":"https://www.facebook.com/viverolobos","linkedin":"https://www.linkedin.com/company/vivero-de-lobos/","ig_historias":"https://www.instagram.com/stories/highlights/17887100895538934/"};
 const dato=k=>CT.datos&&CT.datos[k]!=null?CT.datos[k]:DT0[k];
-function aplicarDatos(l){const d=CT.datos||{};for(const k in d){if(!(k in DT0))continue;const v=l==='en'&&d[k+'_en']?d[k+'_en']:d[k],h=k.slice(0,3)==='wa_'?'https://wa.me/'+v:v;
+function aplicarDatos(l){const d=CT.datos||{};for(const k in d){if(!(k in DT0))continue;const v=l==='en'&&d[k+'_en']?d[k+'_en']:d[k],h=k.slice(0,3)==='wa_'?'https://wa.me/'+v:k==='tel'?'tel:'+v.replace(/[^+\d]/g,''):k==='mail'?'mailto:'+v:v;
   $$('[data-dato="'+k+'"]').forEach(e=>{if(e.textContent!==v)e.textContent=v});
   $$('a[data-va="'+k+'"]').forEach(e=>{if(e.getAttribute('href')!==h)e.setAttribute('href',h)})}}
 const wa=(k,t)=>'https://wa.me/'+dato(k==='exp'?'wa_comex':'wa_ventas')+'?text='+encodeURIComponent(t);
